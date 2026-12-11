@@ -5,10 +5,9 @@ import { openPortfolio } from './helpers';
 test('home shows Felipe Veçoski and the profile photo, with projects in the navigation', async ({ page }) => {
   await openPortfolio(page);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Felipe Veçoski');
-  const avatar = page.locator('.hero-photo img');
-  await expect(avatar).toBeVisible();
-  expect(await avatar.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(0);
-  await expect(page.getByRole('img', { name: /GitHub avatar/ })).toBeVisible();
+  await expect(page.locator('.black-hole-canvas')).toBeVisible();
+  await expect(page.locator('.hero-profile-photo')).toBeVisible();
+  await expect(page.locator('.about-interest')).toHaveCount(5);
   await expect(page.getByRole('link', { name: 'View on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/#projects$/);

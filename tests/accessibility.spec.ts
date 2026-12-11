@@ -25,7 +25,7 @@ test('project drawer passes automated accessibility checks', async ({ page }, te
 test('command palette and mobile navigation pass automated accessibility checks', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openPortfolio(page);
-  await expect(page.locator('.hero-photo img')).toBeVisible();
+  await expect(page.locator('.black-hole-canvas')).toBeVisible();
   await page.getByRole('button', { name: /Open command center/ }).click();
   await expectNoViolations(page, testInfo, 'command-palette');
   await page.keyboard.press('Escape');

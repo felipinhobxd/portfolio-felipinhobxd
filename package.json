@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Felipe Veçoski's personal portfolio — projects, experiments and software engineering.",
+  "description": "Felipe Veçoski's personal profile — AI, technology, gaming, hardware and personal experiments.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

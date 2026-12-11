@@ -1,9 +1,10 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Zap } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { GITHUB_PROFILE_URL } from '../lib/github';
 import { useReveal } from '../hooks/useReveal';
 import { Constellation } from './Constellation';
 import { Github } from './GithubIcon';
+import { BlackHoleCanvas } from './BlackHoleCanvas';
 
 export function Hero() {
   const { t } = useLanguage();
@@ -20,6 +21,7 @@ export function Hero() {
 
       <div className="container hero-layout">
         <div className="hero-copy">
+          <p className="hero-badge electrician-glow"><Zap size={14} aria-hidden="true" />{t.hero.badge}</p>
           <p className="hero-role" data-reveal>{t.hero.role}</p>
           <h1 id="hero-title" className="hero-title" data-reveal ref={titleRef}>
             Felipe <span>Veçoski</span>
@@ -39,17 +41,28 @@ export function Hero() {
 
         <div className="hero-visual" data-reveal ref={visualRef}>
           <div className="hero-photo">
-            <span className="hero-photo__ring" aria-hidden="true" />
-            <span className="hero-photo__orbit hero-photo__orbit--one" aria-hidden="true" />
-            <span className="hero-photo__orbit hero-photo__orbit--two" aria-hidden="true" />
+            <BlackHoleCanvas />
+            <span className="hero-particle hero-particle--one" aria-hidden="true" />
+            <span className="hero-particle hero-particle--two" aria-hidden="true" />
+            <span className="hero-particle hero-particle--three" aria-hidden="true" />
+            <span className="hero-particle hero-particle--four" aria-hidden="true" />
+            <span className="hero-particle hero-particle--five" aria-hidden="true" />
+            <span className="hero-particle hero-particle--six" aria-hidden="true" />
             <img
+              className="hero-profile-photo"
               src={`${import.meta.env.BASE_URL}avatar.png`}
-              width="418"
-              height="418"
+              width="300"
+              height="300"
               fetchPriority="high"
               decoding="async"
               alt={t.hero.avatar}
             />
+          </div>
+          <div className="hero-profile-facts" aria-label={t.about.factsTitle}>
+            <p className="hero-profile-facts__title">{t.about.factsTitle}</p>
+            <dl>
+              {t.about.facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd className={fact.label === 'Ambition' ? 'electrician-glow' : undefined}>{fact.value}</dd></div>)}
+            </dl>
           </div>
         </div>
       </div>

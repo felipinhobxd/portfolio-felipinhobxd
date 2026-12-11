@@ -8,14 +8,14 @@ const content = {
   nav: { contact: 'Contact', mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', about: 'About', projects: 'Projects', process: 'Process', stack: 'Tech Stack', activity: 'Activity', github: 'GitHub', streaming: 'Content', menu: 'Open menu', closeMenu: 'Close menu' },
   actions: { clearSearch: 'Clear search', openDemo: 'Open demo', details: 'View details', demo: 'Open live demo', repository: 'Repository', github: 'GitHub', close: 'Close', search: 'Search', theme: 'Toggle theme', top: 'Back to top', refresh: 'Refresh data', openProject: 'Open project', copy: 'Copy', retry: 'Try again', next: 'Next project', previous: 'Previous project' },
   hero: {
-    badge: 'Systems Development student',
-    headline: 'Software made for',
-    headlineAccent: 'real use.',
-    role: 'Systems Development student',
-    typedPrefix: 'I build',
-    typed: ['web applications', 'desktop tools', 'livestream automation', 'interactive experiences'],
-    typedLabel: 'I build web applications, desktop tools, livestream automation and interactive experiences.',
-    description: 'I build tools to review chess games, interact through livestream chat, and map community reports. Open source, tested, and made for real use.',
+    badge: 'Curious mind · future electrician',
+    headline: 'Curious about',
+    headlineAccent: 'how things work.',
+    role: 'AI, technology, gaming and hardware enthusiast',
+    typedPrefix: 'I explore',
+    typed: ['artificial intelligence', 'new technologies', 'computer hardware', 'games and creative tools'],
+    typedLabel: 'I explore artificial intelligence, new technologies, computer hardware, games and creative tools.',
+    description: 'I am a 16-year-old high school student from Curitiba, Brazil. I enjoy understanding how technology and computer components work, while aiming for a future as an electrician.',
     github: 'View on GitHub',
     projects: 'View projects',
     avatar: 'Felipe Veçoski’s GitHub avatar',
@@ -26,19 +26,20 @@ const content = {
   about: {
     title: 'About me',
     eyebrow: 'About',
-    paragraphs: ['I like working on things I would use myself. That’s what led me to build tools for chess analysis, livestream automation and the web.', 'I start with a small working version, try it out and fix whatever still gets in the way. I’m also interested in algorithms, hardware and game development.'],
-    factsTitle: 'Quick facts',
+    paragraphs: ['I am naturally curious about the systems around me: artificial intelligence, new tools, computers and the hardware inside them. I like learning by looking closely at how components fit together and why a device behaves the way it does.', 'My professional ambition is to become an electrician. The software projects on this site are personal experiments from my learning journey, but they are not meant to define me as a professional developer.'],
+    factsTitle: 'Personal profile',
     facts: [
-      { label: 'Interests', value: 'Algorithms · Hardware · Games' },
-      { label: 'Focus', value: 'Web · Desktop · Automation' },
-      { label: 'Stack', value: 'TypeScript · React · Python' },
-      { label: 'Code', value: '@felipinhobxd' },
+      { label: 'Age', value: '16 years old' },
+      { label: 'Based in', value: 'Curitiba, Paraná, Brazil' },
+      { label: 'Currently', value: 'High school student' },
+      { label: 'Ambition', value: 'Become an electrician' },
     ],
-    principlesTitle: 'How I think',
-    principles: [
-      { title: 'Small versions', text: 'I would rather ship something simple and let it grow with real use than plan for months.' },
-      { title: 'Test early', text: 'Automated tests and build checks are part of the flow, not the final step.' },
-      { title: 'Learn by building', text: 'Every new project is an excuse to study a different technology or problem.' },
+    cards: [
+      { title: 'Artificial intelligence', text: 'I enjoy exploring AI tools and understanding how new technology can make ideas easier to test, explain and create.' },
+      { title: 'Computer hardware', text: 'I am interested in what happens inside a computer: the role of each component, how they communicate and how the whole system comes together.' },
+      { title: 'Games I enjoy', text: 'I like Dispatch, GTA V, Red Dead Redemption 2 and The Binding of Isaac: Repentance+. I also really want to play GTA VI.' },
+      { title: 'Right now', text: 'I am currently playing The Legend of Zelda: Ocarina of Time, taking my time with one of the classics I have wanted to experience.' },
+      { title: 'Hands-on curiosity', text: 'Whether it is a circuit, a computer component or a new AI tool, I like following the details until the way it works starts to make sense.' },
     ],
   },
   process: {
@@ -220,8 +221,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = 'en';
-    const title = 'Felipe Veçoski — Systems Development';
-    const description = 'Felipe Veçoski’s portfolio. Web applications, desktop tools, automation and real software projects.';
+    const title = 'Felipe Veçoski — AI, technology and hardware enthusiast';
+    const description = 'Felipe Veçoski’s personal profile: a 16-year-old high school student from Curitiba interested in AI, technology, gaming and computer hardware, with the ambition of becoming an electrician.';
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);

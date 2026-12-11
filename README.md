@@ -1,19 +1,23 @@
 # Felipe Veçoski — Portfolio
 
-I am a Systems Development student, and I use this site to bring together what I have been building, from chess analysis to livestream tools. The portfolio is a React SPA with an English interface, light and dark themes, and an interaction layer designed to explore the content without losing focus on what matters: the projects.
+I am Felipe Veçoski, a 16-year-old high school student from Curitiba, Brazil. I am interested in artificial intelligence, new technology, computer hardware and games, with the ambition of becoming an electrician. This React SPA keeps my personal profile and software experiments in one focused, English-language experience.
 
-![Dark home page with Felipe Veçoski's large name, circular portrait and smooth animated ring](docs/screenshots/home.webp)
+![Dark home page with Felipe Veçoski's large name and a real-time WebGL2 black hole](docs/screenshots/home.webp)
 
 ## What the site includes
 
-- A concise resume-style opening with Felipe Veçoski's name, role, short profile and a large circular portrait with nothing overlaid on the photo.
+- A concise resume-style opening with Felipe Veçoski's name, personal interests and a GPU-rendered black hole with gravitational lensing, a turbulent accretion disk and Doppler-inspired asymmetry.
 - Project search by name, description or technology, category filters and a featured card with key features.
 - A details drawer with overview, problem, features, technical decisions, technologies and links, navigable through the previous and next projects.
 - A stack explorer with tabs by area and the full list of tools used.
 - A GitHub dashboard with repositories, stars, forks, language distribution and latest push. Data comes from the public API, with a local cache and a verified fallback for when the API does not respond.
 - A command palette on **Ctrl+K** or **⌘K**, reading progress, back-to-top button, email copying and notifications.
-- Entrance, tilt and spotlight animations on cards, animated counters and a technology marquee, always respecting `prefers-reduced-motion`.
+- Entrance, tilt and spotlight animations on cards, animated counters and a technology marquee, always respecting `prefers-reduced-motion`. The WebGL renderer pauses offscreen and when the tab is inactive, adapts resolution, and falls back gracefully without WebGL2.
 - Accessibility verified with axe (WCAG A/AA) in both themes, in the drawer, the palette and the mobile menu.
+
+## About Felipe
+
+The About section covers Felipe's age, location, high-school status, ambition to become an electrician, interest in AI and hardware, favorite games, current game and favorite light comedy and animation. It does not present him as a professional developer or claim qualifications he does not have.
 
 ## Projects
 
@@ -35,7 +39,7 @@ The ORIGAMI, Move by Move and NoMeuBairro images were captured from the public d
 
 | Mobile home page | NoMeuBairro details |
 | --- | --- |
-| <img src="docs/screenshots/mobile.webp" width="270" alt="Mobile home page with the circular portrait, typed text, buttons and statistics"> | <img src="docs/screenshots/details.webp" width="600" alt="Open NoMeuBairro details drawer with links, a map screenshot and technical information"> |
+| <img src="docs/screenshots/mobile.webp" width="270" alt="Mobile home page with the WebGL2 black hole, typed text and buttons"> | <img src="docs/screenshots/details.webp" width="600" alt="Open NoMeuBairro details drawer with links, a map screenshot and technical information"> |
 
 ## Run locally
 
