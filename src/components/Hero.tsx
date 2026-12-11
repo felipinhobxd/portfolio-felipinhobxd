@@ -22,7 +22,11 @@ export function Hero() {
 
       <div className="container hero-layout">
         <div className="hero-copy">
-          <p className="hero-badge"><Zap size={14} aria-hidden="true" />{t.hero.badge}</p>
+          <p className="hero-badge">
+            <Zap size={14} aria-hidden="true" />
+            <span>{t.hero.badgeLead} ·</span>
+            <ElectricianEffect variant="badge">{t.hero.badgeAccent}</ElectricianEffect>
+          </p>
           <p className="hero-role" data-reveal>{t.hero.role}</p>
           <h1 id="hero-title" className="hero-title" data-reveal ref={titleRef}>
             Felipe <span>Veçoski</span>
