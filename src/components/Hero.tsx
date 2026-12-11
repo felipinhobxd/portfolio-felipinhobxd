@@ -5,6 +5,7 @@ import { useReveal } from '../hooks/useReveal';
 import { Constellation } from './Constellation';
 import { Github } from './GithubIcon';
 import { BlackHoleCanvas } from './BlackHoleCanvas';
+import { ElectricianEffect } from './ElectricianEffect';
 
 export function Hero() {
   const { t } = useLanguage();
@@ -21,7 +22,7 @@ export function Hero() {
 
       <div className="container hero-layout">
         <div className="hero-copy">
-          <p className="hero-badge electrician-glow"><Zap size={14} aria-hidden="true" />{t.hero.badge}</p>
+          <p className="hero-badge"><Zap size={14} aria-hidden="true" />{t.hero.badge}</p>
           <p className="hero-role" data-reveal>{t.hero.role}</p>
           <h1 id="hero-title" className="hero-title" data-reveal ref={titleRef}>
             Felipe <span>Veçoski</span>
@@ -42,12 +43,6 @@ export function Hero() {
         <div className="hero-visual" data-reveal ref={visualRef}>
           <div className="hero-photo">
             <BlackHoleCanvas />
-            <span className="hero-particle hero-particle--one" aria-hidden="true" />
-            <span className="hero-particle hero-particle--two" aria-hidden="true" />
-            <span className="hero-particle hero-particle--three" aria-hidden="true" />
-            <span className="hero-particle hero-particle--four" aria-hidden="true" />
-            <span className="hero-particle hero-particle--five" aria-hidden="true" />
-            <span className="hero-particle hero-particle--six" aria-hidden="true" />
             <img
               className="hero-profile-photo"
               src={`${import.meta.env.BASE_URL}avatar.png`}
@@ -55,13 +50,18 @@ export function Hero() {
               height="300"
               fetchPriority="high"
               decoding="async"
-              alt={t.hero.avatar}
+              alt="Portrait of Felipe Veçoski"
             />
           </div>
           <div className="hero-profile-facts" aria-label={t.about.factsTitle}>
             <p className="hero-profile-facts__title">{t.about.factsTitle}</p>
             <dl>
-              {t.about.facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd className={fact.label === 'Ambition' ? 'electrician-glow' : undefined}>{fact.value}</dd></div>)}
+              {t.about.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.label === 'Ambition' ? <ElectricianEffect>{fact.value}</ElectricianEffect> : fact.value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>

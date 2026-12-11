@@ -17,7 +17,7 @@ I am Felipe Veçoski, a 16-year-old high school student from Curitiba, Brazil. I
 
 ## About Felipe
 
-The About section covers Felipe's age, location, high-school status, ambition to become an electrician, interest in AI and hardware, favorite games, current game and favorite light comedy and animation. It does not present him as a professional developer or claim qualifications he does not have.
+The opening profile lists Felipe's age, location, high-school status and ambition to become an electrician. The About section focuses on artificial intelligence, emerging technology, computer hardware, games and hands-on curiosity. The software repositories are personal experiments, not claims of professional development experience or electrical qualifications.
 
 ## Projects
 
@@ -39,7 +39,7 @@ The ORIGAMI, Move by Move and NoMeuBairro images were captured from the public d
 
 | Mobile home page | NoMeuBairro details |
 | --- | --- |
-| <img src="docs/screenshots/mobile.webp" width="270" alt="Mobile home page with the WebGL2 black hole, typed text and buttons"> | <img src="docs/screenshots/details.webp" width="600" alt="Open NoMeuBairro details drawer with links, a map screenshot and technical information"> |
+| <img src="docs/screenshots/mobile.webp" width="270" alt="Mobile home page with the WebGL2 black hole visual, portrait and profile card"> | <img src="docs/screenshots/details.webp" width="600" alt="Open NoMeuBairro details drawer with links, a map screenshot and technical information"> |
 
 ## Run locally
 
