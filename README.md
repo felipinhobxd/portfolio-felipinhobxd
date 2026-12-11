@@ -45,8 +45,6 @@
 
 ## 🖼️ Capturas de Tela
 
-> **Adicione aqui seus prints** (arraste os arquivos para o README no GitHub ou use URLs do `raw.githubusercontent.com`).
-
 | Tema Escuro | Tema Claro |
 |---|---|
 | ![Home Dark](docs/screenshots/home-dark.png) | ![Home Light](docs/screenshots/home-light.png) |
@@ -59,55 +57,18 @@
 |---|---|
 | ![Mobile](docs/screenshots/mobile-nav.png) | ![Drawer](docs/screenshots/drawer.png) |
 
-> Pasta sugerida: `docs/screenshots/` — commite os PNGs lá e os caminhos acima funcionarão.
-
 ---
 
-## 🏗️ Stack & Arquitetura
+## 🏗️ Stack
 
-```mermaid
-graph TB
-  subgraph Runtime
-    Vite[Vite 8] --> React[React 19]
-    React --> TS[TypeScript 6]
-  end
-
-  subgraph Styling
-    CSS[CSS Moderno] --> Tokens[Design Tokens]
-    Tokens --> Grid[CSS Grid 12-col]
-    Tokens --> Fluid[Fluid clamp()]
-  end
-
-  subgraph Data
-    GH[GitHub API] --> Cache[(localStorage 6h)]
-    Cache --> Fallback[github-fallback.ts]
-    Projects[projects.ts] --> Curated[6 Destaques + Estudos]
-  end
-
-  subgraph Quality
-    Vitest[Vitest + RTL] --> Unit[26 Unit Tests]
-    Playwright[Playwright] --> E2E[15 E2E Tests]
-    Axe[axe-core] --> A11y[WCAG A/AA]
-    ESLint[ESLint] --> Lint[Zero Warnings]
-    TSC[tsc -b] --> Types[Strict Mode]
-  end
-
-  subgraph Deploy
-    Build[Build Estático] --> Vercel[Vercel / GitHub Pages]
-    Build --> SEO[generate-seo.mjs]
-    Build --> OG[generate-og.mjs]
-  end
-```
-
-### Dependências Principais
-
-| Categoria | Pacotes |
+| Camada | Tecnologias |
 |---|---|
-| **Core** | `react`, `react-dom`, `lucide-react` |
-| **Build** | `vite`, `@vitejs/plugin-react`, `typescript` |
-| **Test** | `vitest`, `@testing-library/react`, `@playwright/test`, `@axe-core/playwright`, `jsdom` |
-| **Lint/Format** | `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh` |
-| **Fonts** | WOFF2 servidos localmente (`public/fonts/`) |
+| **Runtime** | Vite 8, React 19, TypeScript 6 |
+| **Estilo** | CSS moderno, Grid 12-col, tokens, `clamp()` |
+| **Dados** | GitHub API pública, cache `localStorage` 6h, fallback estático |
+| **Qualidade** | Vitest + RTL (26), Playwright (15), axe-core (WCAG A/AA), ESLint, tsc strict |
+| **Deploy** | Build estático → Vercel ou GitHub Pages |
+| **Fonts** | Space Grotesk, Inter, JetBrains Mono — WOFF2 local (OFL) |
 
 ---
 
@@ -214,110 +175,62 @@ VITE_BASE_PATH=/
 
 ---
 
-## 📁 Estrutura do Projeto
+## 📁 Estrutura
 
-```text
-portfolio-felipinhobxd/
-├── public/                 # Assets estáticos servidos como estão
-│   ├── fonts/              # WOFF2 + licenças OFL
-│   ├── projects/           # Logos/avatares reais dos projetos
-│   ├── favicon.svg
-│   ├── og-image.png        # 1200×630 para Open Graph
-│   └── robots.txt
+```
+├── public/           # fonts (WOFF2/OFL), projects/, favicon, og-image, robots
 ├── src/
-│   ├── components/         # Seções, drawers, palette, terminal, previews
-│   ├── data/               # Curadoria (projects.ts), tecnologias, fallback GitHub
-│   ├── hooks/              # useGithub, useTheme
-│   ├── lib/                # Terminal logic, contato, GitHub helpers
-│   ├── styles/             # Tokens, base, sections, projects, interactive, responsive
-│   ├── App.tsx
-│   ├── i18n.tsx            # PT/EN + LocaleContext
-│   ├── main.tsx
-│   └── types.ts
-├── scripts/
-│   ├── generate-seo.mjs    # sitemap.xml, robots.txt, canonical, meta OG
-│   └── generate-og.mjs     # Gera og-image.png via HTML/CSS (Node + Puppeteer opcional)
-├── tests/
-│   ├── unit/               # Vitest + Testing Library
-│   ├── *.spec.ts           # Playwright + axe-core
-│   └── helpers.ts          # Mocks GitHub, navegação
-├── docs/
-│   ├── DESIGN_SYSTEM.md    # Tokens, tipografia, espaço, movimento, a11y
-│   ├── PROJECT_AUDIT.md    # Evidências dos 6 projetos + estudos
-│   ├── TESTING.md          # Estratégia, comandos, CI
-│   ├── GITHUB_PROFILE_README.md
-│   └── GITHUB_BIO_SUGGESTION.md
-├── .github/workflows/      # CI (adicione ci.yml se quiser)
-├── index.html
-├── package.json
-├── tsconfig*.json
-├── vite.config.ts
-├── playwright.config.ts
-└── README.md
+│   ├── components/   # sections, drawers, palette, terminal, previews
+│   ├── data/         # projects.ts, technologies, github-fallback
+│   ├── hooks/        # useGithub, useTheme
+│   ├── lib/          # terminal, contact, github helpers
+│   ├── styles/       # tokens, base, sections, projects, interactive, responsive
+│   ├── App.tsx, i18n.tsx, main.tsx, types.ts
+├── scripts/          # generate-seo.mjs, generate-og.mjs
+├── tests/            # unit/, *.spec.ts (playwright+axe), helpers.ts
+├── docs/             # DESIGN_SYSTEM, PROJECT_AUDIT, TESTING, GITHUB_*
+├── .github/workflows/ci.yml
+└── config files
 ```
 
 ---
 
-## 🔗 Integração GitHub — Detalhes Técnicos
+## 🔗 GitHub Integration
 
-- **Endpoint:** `https://api.github.com/users/felipinhobxd/repos?per_page=100&sort=updated`
-- **Linguagens:** Requisitadas apenas dos 6 projetos em destaque, agregadas por bytes
-- **Cache:** `localStorage` por 6 horas (`github-cache-{repos,langs}`)
-- **Timeout:** 10 s, tratamento de HTTP error / JSON inválido / rede
-- **Fallback:** `src/data/github-fallback.ts` — snapshot verificado em 11/12/2026
-- **Curadoria fixa:** A ordem da API **não** altera os 6 destaques; forks não viram projetos autorais
-- **OrganizaEstudo** excluído (README descreve Leilão Pokémon)
-- **ascendara** marcado como fork, nunca apresentado como original
+- **Endpoint:** `api.github.com/users/felipinhobxd/repos` (público, sem token)
+- **Cache:** `localStorage` 6h · **Fallback:** `github-fallback.ts` (verificado 11/12/2026)
+- **Curadoria fixa:** 6 projetos + Estudos; forks não viram destaques; ascendara = fork
 
 ---
 
-## ♿ Acessibilidade — Checklist Validado
+## ♿ Acessibilidade (validado axe-core)
 
-- [x] HTML semântico, **um `h1` por página**
-- [x] Skip link funcional
-- [x] Foco visível (`:focus-visible` com `--cyan`)
-- [x] Labels e regiões nomeadas (`aria-label`, `aria-labelledby`)
-- [x] `<dialog>` nativo → inert background, Escape, foco travado
-- [x] Command Palette: `role="combobox"` + `aria-activedescendant` + setas
-- [x] Terminal: `role="log"` + `aria-live="polite"`
-- [x] Contraste WCAG AA **nos dois temas** (axe-core)
-- [x] Alvos de toque ≥ 48×48 px no mobile
-- [x] `prefers-reduced-motion` remove animações/transições/smooth-scroll
-- [x] Sem overflow horizontal em 360, 390, 768, 1024, 1440, 1920 px
+- HTML semântico, 1 `h1`, skip link, foco visível, `aria-*`
+- `<dialog>` nativo (inert, Escape, focus trap)
+- Palette: `combobox` + `activedescendant` · Terminal: `role=log` + `live=polite`
+- Contraste WCAG AA **em ambos os temas**
+- Touch targets ≥ 48px · `prefers-reduced-motion` respeitado
+- Zero overflow horizontal (360–1920 px)
 
 ---
 
 ## 📄 Licença
 
-MIT — veja [LICENSE](LICENSE) (adicione se quiser).  
-**Fonts:** Space Grotesk, Inter, JetBrains Mono — licenças OFL em `public/fonts/*.txt`.  
-**Assets de projetos:** Logos/avatares são propriedade dos respectivos autores/repositórios; usados apenas para identificação visual no portfólio.
+MIT · Fonts OFL (`public/fonts/*.txt`) · Assets dos projetos pertencem aos autores.
 
----
+## 🤝 Contato
 
-## 🤝 Contato Público Confirmado
-
-| Canal | Link |
+| GitHub | E-mail |
 |---|---|
-| GitHub | [@felipinhobxd](https://github.com/felipinhobxd) |
-| E-mail | [felipinhovecoski@gmail.com](mailto:felipinhovecoski@gmail.com) |
+| [@felipinhobxd](https://github.com/felipinhobxd) | [felipinhovecoski@gmail.com](mailto:felipinhovecoski@gmail.com) |
 
-> O e-mail vem do README especial do perfil (`felipinhobxd/felipinhobxd`), portanto é público e confirmado.
+> E-mail confirmado no README do perfil `felipinhobxd/felipinhobxd`.
 
----
+## 📚 Docs
 
-## 📚 Documentação Complementar
-
-| Documento | Descrição |
-|---|---|
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Tokens, tipografia, grid, movimento, a11y |
-| [`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) | Evidências técnicas de cada projeto curado |
-| [`docs/TESTING.md`](docs/TESTING.md) | Estratégia, comandos, CI, mocks, coverage |
-| [`docs/GITHUB_PROFILE_README.md`](docs/GITHUB_PROFILE_README.md) | Sugestão de README de perfil do GitHub |
-| [`docs/GITHUB_BIO_SUGGESTION.md`](docs/GITHUB_BIO_SUGGESTION.md) | Bio curta para o perfil |
+- [`DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) · [`PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) · [`TESTING.md`](docs/TESTING.md)
+- [`GITHUB_PROFILE_README.md`](docs/GITHUB_PROFILE_README.md) · [`GITHUB_BIO_SUGGESTION.md`](docs/GITHUB_BIO_SUGGESTION.md)
 
 ---
 
-<p align="center">
-  <sub>Feito com curiosidade, método e código — por <a href="https://github.com/felipinhobxd">Felipe Veçoski</a>.</sub>
-</p>
+<p align="center"><sub>Feito com curiosidade, método e código — por <a href="https://github.com/felipinhobxd">Felipe Veçoski</a>.</sub></p>
