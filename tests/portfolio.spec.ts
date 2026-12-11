@@ -7,7 +7,13 @@ test('home shows Felipe Veçoski and the profile photo, with projects in the nav
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Felipe Veçoski');
   await expect(page.locator('.black-hole-canvas')).toBeVisible();
   await expect(page.locator('.hero-profile-photo')).toBeVisible();
+  await expect(page.locator('.hero-profile-photo')).toHaveCount(1);
+  await expect(page.locator('.site-header img')).toHaveCount(0);
+  await expect(page.locator('#about img')).toHaveCount(0);
+  await expect(page.getByText('Personal profile', { exact: true })).toBeVisible();
+  await expect(page.getByText('Become an electrician', { exact: true })).toBeVisible();
   await expect(page.locator('.about-interest')).toHaveCount(5);
+  await expect(page.locator('.about-interest').filter({ hasText: /movies|animation/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'View on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/#projects$/);
