@@ -19,6 +19,44 @@ test('home shows Felipe Veçoski and the profile photo, with projects in the nav
   await expect(page).toHaveURL(/#projects$/);
 });
 
+test('electrician labels animate their SVG current and respect reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openPortfolio(page);
+
+  const animatedLabels = [
+    page.locator('.hero-badge .electrician-energy'),
+    page.locator('.hero-profile-facts .electrician-energy'),
+  ];
+
+  for (const label of animatedLabels) {
+    await expect(label).toBeVisible();
+    const arc = label.locator('.electrician-energy__arc').first();
+    await expect(arc).toBeAttached();
+
+    const initial = await arc.evaluate((element) => {
+      const style = window.getComputedStyle(element);
+      return {
+        animationName: style.animationName,
+        animationDuration: style.animationDuration,
+        dashOffset: style.strokeDashoffset,
+      };
+    });
+
+    expect(initial.animationName).toContain('electrician-current-flow');
+    expect(initial.animationDuration).toContain('1.05s');
+
+    await page.waitForTimeout(220);
+    const nextDashOffset = await arc.evaluate((element) => window.getComputedStyle(element).strokeDashoffset);
+    expect(nextDashOffset).not.toBe(initial.dashOffset);
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const reducedDuration = await page.locator('.hero-badge .electrician-energy__arc').first()
+    .evaluate((element) => window.getComputedStyle(element).animationDuration.split(',')[0].trim());
+  const reducedMilliseconds = Number.parseFloat(reducedDuration) * (reducedDuration.endsWith('ms') ? 1 : 1000);
+  expect(reducedMilliseconds).toBeLessThanOrEqual(0.02);
+});
+
 test('project search, categories and empty state are functional', async ({ page }) => {
   await openPortfolio(page);
   const search = page.getByRole('searchbox', { name: 'Search projects' });
