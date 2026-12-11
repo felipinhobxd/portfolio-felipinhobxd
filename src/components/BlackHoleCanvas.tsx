@@ -347,8 +347,10 @@ export function BlackHoleCanvas() {
     const adaptQuality = (now: number) => {
       if (lastFrame > 0) {
         const delta = now - lastFrame;
-        if (delta > 0 && delta < 80) {
-          averageFrame = averageFrame * 0.88 + delta * 0.12;
+        if (delta > 0) {
+          // Clamp resumed-frame gaps, but keep genuinely slow frames in the sample
+          // so a struggling GPU can trigger a lower render scale.
+          averageFrame = averageFrame * 0.88 + Math.min(delta, 100) * 0.12;
           sampleCount++;
         }
       }
