@@ -8,11 +8,11 @@ I am Felipe Veçoski, a 16-year-old high school student from Curitiba, Brazil. I
 
 - A concise resume-style opening with Felipe Veçoski's name, personal interests and a GPU-rendered black hole with gravitational lensing, a turbulent accretion disk and Doppler-inspired asymmetry.
 - Project search by name, description or technology, category filters and a featured card with key features.
-- A details drawer with overview, problem, features, technical decisions, technologies and links, navigable through the previous and next projects.
-- A stack explorer with tabs by area and the full list of tools used.
-- A GitHub dashboard with repositories, stars, forks, language distribution and latest push. Data comes from the public API, with a local cache and a verified fallback for when the API does not respond.
+- Shareable project pages with a details drawer, case studies for the three main projects, and a copy-link action.
+- A stack explorer with tabs by area and examples drawn from the projects.
+- A GitHub dashboard that highlights recent activity and reports its data source. A local cache and a verified fallback keep the dashboard useful when an API request fails.
 - A command palette on **Ctrl+K** or **⌘K**, reading progress, back-to-top button, email copying and notifications.
-- Entrance, tilt and spotlight animations on cards, animated counters and a technology marquee, always respecting `prefers-reduced-motion`. The WebGL renderer pauses offscreen and when the tab is inactive, adapts resolution, and falls back gracefully without WebGL2.
+- Entrance, tilt and spotlight animations on cards, plus the portrait's WebGL disk and electric accents. The WebGL renderer pauses offscreen and when the tab is inactive, adapts resolution, and provides a static fallback without WebGL2. Reduced motion keeps the hero effects still.
 - Accessibility verified with axe (WCAG A/AA) in both themes, in the drawer, the palette and the mobile menu.
 
 ## About Felipe
@@ -31,7 +31,7 @@ The opening profile lists Felipe's age, location, high-school status and ambitio
 | Pokémon Auction | Organizes card auctions and automates WhatsApp notifications. | [Dashboard](https://leilaopokemon.vercel.app/) · [Code](https://github.com/felipinhobxd/leilao-Pokemon) |
 | ChatDeusApp | Uses chat messages and voice to animate characters during livestreams. | [Code](https://github.com/felipinhobxd/ChatDeusApp) |
 
-The ORIGAMI, Move by Move and NoMeuBairro images were captured from the public demos. The other projects use an abstract visual with the category color and icon. The portfolio features seven original projects, plus studies and experiments listed on the page.
+The ORIGAMI, Move by Move and NoMeuBairro images were captured from their public demos. Síndrome Chat Overlay and ChatPlays feature screenshots from Felipe, with local window details hidden in the ChatPlays cover. Pokémon Auction and ChatDeusApp show local previews. The Pokémon Auction preview uses fictional data. The portfolio features seven original projects, plus studies and experiments listed on the page.
 
 ## Portfolio screenshots
 
@@ -57,7 +57,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The static build is written to `dist/`. For deployment, set `VITE_SITE_URL` to the site's HTTPS origin. Use `VITE_BASE_PATH` if it lives in a subdirectory, such as `/portfolio-felipinhobxd/` on GitHub Pages. The [`.env.example`](.env.example) file shows both options. Public GitHub data is queried without a token and has a local fallback for when the API is unavailable.
+The static build is written to `dist/`, with an HTML entry for each `/projects/<id>/` URL. For deployment, set `VITE_SITE_URL` to the site's HTTPS origin so the canonical links, social previews and sitemap use the public address. Use `VITE_BASE_PATH` if it lives in a subdirectory, such as `/portfolio-felipinhobxd/` on GitHub Pages. The [`.env.example`](.env.example) file shows both options. Public GitHub data is queried without a token and has a local fallback for when the API is unavailable.
 
 Iteration captures and README images can be generated with the development server running:
 

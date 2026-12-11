@@ -58,7 +58,11 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
   }, []);
 
   const navigate = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    window.requestAnimationFrame(() => {
+      const section = document.getElementById(id);
+      section?.querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
+      section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
   };
 
   const items = useMemo<CommandItem[]>(() => {
@@ -67,6 +71,8 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
       { id: 'about', label: t.nav.about, description: t.about.title, icon: UserRound },
       { id: 'projects', label: t.nav.projects, description: t.projects.title, icon: FolderGit2 },
       { id: 'technologies', label: t.nav.stack, description: t.technologies.title, icon: Braces },
+      { id: 'github-data', label: t.github.title, description: t.github.intro, icon: Github },
+      { id: 'contact', label: t.nav.contact, description: t.footer.ctaTitle, icon: Mail },
     ].map((item): CommandItem => ({
       ...item,
       group: t.palette.navigation,
@@ -150,7 +156,7 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
                 {group.items.map(({ item, index }) => {
                   const Icon = item.icon;
                   return (
-                    <button id={`command-${item.id}`} key={item.id} type="button" role="option" aria-selected={selected === index} className={selected === index ? 'is-selected' : ''} onMouseEnter={() => setSelected(index)} onClick={() => execute(item)}>
+                    <button id={`command-${item.id}`} key={item.id} type="button" role="option" tabIndex={-1} aria-selected={selected === index} className={selected === index ? 'is-selected' : ''} onMouseEnter={() => setSelected(index)} onClick={() => execute(item)}>
                       <span className="command-icon"><Icon size={17} aria-hidden="true" /></span><span className="command-copy"><strong>{item.label}</strong><small>{item.description}</small></span>{selected === index ? <CornerDownLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={14} aria-hidden="true" />}
                     </button>
                   );

@@ -15,6 +15,7 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
   const [scrolled, setScrolled] = useState(false);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const shortcut = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
 
   useEffect(() => {
@@ -62,7 +63,11 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
 
   useEffect(() => {
     if (!menuOpen) return;
-    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
   }, [menuOpen]);
@@ -116,6 +121,7 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
             <Github size={18} aria-hidden="true" />
           </a>
           <button
+            ref={menuButtonRef}
             className="icon-button mobile-menu-trigger"
             type="button"
             onClick={() => setMenuOpen((open) => !open)}

@@ -15,8 +15,8 @@ export function Footer() {
       <div className="footer-glow" aria-hidden="true" />
       <div className="container">
         <div className="footer-cta" data-reveal ref={ctaRef}>
-          <p className="eyebrow"><span className="eyebrow__index">09</span><span>{t.footer.eyebrow}</span></p>
-          <h2>{t.footer.ctaTitle}</h2>
+          <p className="eyebrow"><span className="eyebrow__index">05</span><span>{t.footer.eyebrow}</span></p>
+          <h2 tabIndex={-1}>{t.footer.ctaTitle}</h2>
           <p className="footer-text">{t.footer.text}</p>
 
           <div className="footer-email">
@@ -45,7 +45,6 @@ export function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Felipe Veçoski</span>
           <span className="footer-bottom__built">{t.footer.builtWith}</span>
-          <a href="https://github.com/felipinhobxd/portfolio-felipinhobxd" target="_blank" rel="noreferrer">{t.footer.source}<ArrowUpRight size={14} aria-hidden="true" /></a>
           <a href="#top">{t.footer.backToTop}<ArrowUp size={14} aria-hidden="true" /></a>
         </div>
       </div>

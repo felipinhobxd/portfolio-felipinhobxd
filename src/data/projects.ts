@@ -9,8 +9,17 @@ export const projects: Project[] = [
     name: 'ORIGAMI',
     screenshot: {
       file: 'origami.webp',
-      alt: { 'pt-BR': 'Editor de código e visualização de execução do ORIGAMI', en: 'ORIGAMI code editor and execution visualization' },
+      width: 1360,
+      height: 810,
+      alt: { 'pt-BR': 'Replay do Bubble Sort no ORIGAMI com dois valores destacados, código e linha do tempo', en: 'ORIGAMI Bubble Sort replay showing two highlighted values alongside the source code and timeline' },
     },
+    gallery: [{
+      file: 'origami-editor.webp',
+      width: 1380,
+      height: 860,
+      alt: { 'pt-BR': 'Editor do ORIGAMI com a lista de arquivos e o exemplo Bubble Sort', en: 'ORIGAMI editor with the file list and Bubble Sort example' },
+      caption: { 'pt-BR': 'Editor antes de executar', en: 'The editor before running the example' },
+    }],
     categories: ['web'],
     description: {
       'pt-BR': 'Um laboratório visual de Python: execute o código, pause a reprodução e veja o que mudou em cada passo.',
@@ -23,6 +32,20 @@ export const projects: Project[] = [
     problem: {
       'pt-BR': 'Tornar visível o que acontece dentro de um algoritmo, em vez de depender apenas da saída final do terminal.',
       en: 'Make what happens inside an algorithm visible, instead of relying only on the final terminal output.',
+    },
+    caseStudy: {
+      contribution: {
+        'pt-BR': 'Criei o editor, a reprodução passo a passo e as visualizações das estruturas de dados.',
+        en: 'I built the editor, the step-by-step replay, and the views that show how arrays, queues and the call stack change during a run.',
+      },
+      decision: {
+        'pt-BR': 'Usei Pyodide em um Web Worker para o código Python rodar sem travar o editor.',
+        en: 'I put the Python runtime in a Web Worker so a running example can leave the editor responsive. The trace records changes for replay at the reader’s pace.',
+      },
+      tryIt: {
+        'pt-BR': 'Abra a demo, execute Bubble Sort e avance um passo por vez para ver as comparações e trocas.',
+        en: 'Open the demo, run Bubble Sort, then step through the replay to follow a comparison and the resulting swap.',
+      },
     },
     features: {
       'pt-BR': ['Reprodução passo a passo com pausa e avanço', 'Visualizações de array, pilha, fila, lista ligada e pilha de chamadas', 'Exemplos como Bubble Sort, Quicksort, factorial e BFS', 'Arquivos salvos localmente no navegador'],
@@ -58,6 +81,20 @@ export const projects: Project[] = [
       'pt-BR': 'Entender onde uma partida mudou de rumo e quais decisões merecem revisão, sem depender apenas do resultado final.',
       en: 'Understand where a game changed course and which decisions deserve review, without relying only on the final result.',
     },
+    caseStudy: {
+      contribution: {
+        'pt-BR': 'Criei uma interface de revisão que reúne tabuleiro, gráfico de avaliação e classificação de lances.',
+        en: 'I built a review flow that brings the board, evaluation graph and move classifications together so you can find a turning point and inspect the position.',
+      },
+      decision: {
+        'pt-BR': 'Mantive o Stockfish no navegador para permitir a análise local da partida.',
+        en: 'I run Stockfish in the browser so the game can be analyzed locally. The interface translates engine evaluations into a review you can navigate move by move.',
+      },
+      tryIt: {
+        'pt-BR': 'Abra a demo, analise uma partida e volte ao lance em que a avaliação mais mudou.',
+        en: 'Open the demo and analyze a game. Jump to a move where the evaluation changes sharply, then compare the played move with the suggested line.',
+      },
+    },
     features: {
       'pt-BR': ['Análise e classificação de jogadas', 'Avaliação de precisão e oportunidades perdidas', 'Gráficos de avaliação e variações', 'Puzzles e treinamento', 'Perfis do Stockfish e suporte a múltiplos idiomas'],
       en: ['Move analysis and classification', 'Accuracy evaluation and missed opportunities', 'Evaluation graphs and variations', 'Puzzles and training', 'Stockfish profiles and multilingual support'],
@@ -92,6 +129,21 @@ export const projects: Project[] = [
       'pt-BR': 'Centralizar informações da comunidade que normalmente ficam dispersas: relatos, comentários, eventos, vagas e negócios locais.',
       en: 'Centralize community information that is usually scattered: reports, comments, events, jobs and local businesses.',
     },
+    caseStudy: {
+      team: true,
+      contribution: {
+        'pt-BR': 'Em equipe, reunimos relatos, eventos e vagas em um feed e um mapa de Curitiba.',
+        en: 'Our team built a community feed and map where people can find local reports, events and job opportunities. The project credits name all five contributors.',
+      },
+      decision: {
+        'pt-BR': 'Usamos Supabase e PostgreSQL para reunir tipos de publicação e manter regras de acesso no banco.',
+        en: 'We used Supabase and PostgreSQL to support several kinds of posts with shared profiles, while keeping access rules in the database.',
+      },
+      tryIt: {
+        'pt-BR': 'Abra a versão pública, vá ao mapa e alterne entre relatos, eventos e vagas.',
+        en: 'Open the public site, go to the map and switch between reports, events and jobs to see how each category is presented.',
+      },
+    },
     features: {
       'pt-BR': ['Feed comunitário, relatos e comentários', 'Mapa interativo, eventos e vagas', 'Empresas, perfis, notificações e busca global', 'Administração e moderação', 'PWA e monitoramento da aplicação'],
       en: ['Community feed, reports and comments', 'Interactive map, events and jobs', 'Businesses, profiles, notifications and global search', 'Administration and moderation', 'PWA and application monitoring'],
@@ -113,6 +165,28 @@ export const projects: Project[] = [
     id: 'sindrome-overlay',
     repoName: 'Sindrome-Chat-Overlay',
     name: 'Síndrome Chat Overlay',
+    screenshot: {
+      file: 'sindrome-overlay.webp',
+      width: 1152,
+      height: 720,
+      alt: { 'pt-BR': 'Chat do Twitch e YouTube em dois modos do Síndrome Chat Overlay no Windows', en: 'Twitch and YouTube chat side by side in two display modes of Síndrome Chat Overlay for Windows' },
+    },
+    gallery: [
+      {
+        file: 'sindrome-overlay-transparent.webp',
+        width: 434,
+        height: 644,
+        alt: { 'pt-BR': 'Mensagens do Twitch e YouTube sobrepostas a um fundo de ondas', en: 'Twitch and YouTube messages over a dark wave background' },
+        caption: { 'pt-BR': 'Overlay transparente', en: 'Transparent overlay' },
+      },
+      {
+        file: 'sindrome-overlay-dark.webp',
+        width: 440,
+        height: 654,
+        alt: { 'pt-BR': 'Painel escuro do chat com mensagens, emotes e selos', en: 'Dark chat panel with messages, emotes and badges' },
+        caption: { 'pt-BR': 'Painel com fundo escuro', en: 'Dark chat panel' },
+      },
+    ],
     categories: ['desktop', 'android', 'automation'],
     description: {
       'pt-BR': 'Chat transparente da Twitch e YouTube sobre jogos, no Windows e Android.',
@@ -146,6 +220,28 @@ export const projects: Project[] = [
     id: 'chat-plays',
     repoName: 'ChatPlays',
     name: 'ChatPlays',
+    screenshot: {
+      file: 'chat-plays.webp',
+      width: 1152,
+      height: 440,
+      alt: { 'pt-BR': 'Seleção de jogo no ChatPlays, com os detalhes das janelas locais ocultos', en: 'ChatPlays game selection with local window details hidden' },
+    },
+    gallery: [
+      {
+        file: 'chat-plays-profiles.webp',
+        width: 1280,
+        height: 316,
+        alt: { 'pt-BR': 'Lista de perfis do ChatPlays com Minecraft e Pokémon', en: 'ChatPlays game profile list showing Minecraft and Pokémon' },
+        caption: { 'pt-BR': 'Perfis por jogo', en: 'Game profiles' },
+      },
+      {
+        file: 'chat-plays-connections.webp',
+        width: 1280,
+        height: 397,
+        alt: { 'pt-BR': 'Formulário de conexão do ChatPlays para Twitch e YouTube Live', en: 'ChatPlays connection form for Twitch and YouTube Live' },
+        caption: { 'pt-BR': 'Conexões com Twitch e YouTube', en: 'Twitch and YouTube connections' },
+      },
+    ],
     categories: ['desktop', 'automation'],
     description: {
       'pt-BR': 'Controle de jogos e emuladores pelo chat, com comandos direcionados à janela certa.',
@@ -179,6 +275,10 @@ export const projects: Project[] = [
     id: 'leilao-pokemon',
     repoName: 'leilao-Pokemon',
     name: 'Pokémon Auction',
+    screenshot: {
+      file: 'leilao-pokemon.webp',
+      alt: { 'pt-BR': 'Assistente de criação de leilão com dados fictícios', en: 'Pokémon Auction creation wizard in the local preview with fictional data' },
+    },
     categories: ['web', 'automation'],
     description: {
       'pt-BR': 'Gestão administrativa de leilões de cartas com automação de eventos e WhatsApp.',
@@ -213,6 +313,10 @@ export const projects: Project[] = [
     id: 'chat-deus',
     repoName: 'ChatDeusApp',
     name: 'ChatDeusApp',
+    screenshot: {
+      file: 'chat-deus.webp',
+      alt: { 'pt-BR': 'Painel local do ChatDeusApp com três jogadores e controles de voz', en: 'Local ChatDeusApp control panel with three player slots and voice controls' },
+    },
     categories: ['desktop', 'automation'],
     description: {
       'pt-BR': 'Personagens animados, TTS e comandos da Twitch integrados ao OBS.',

@@ -8,6 +8,15 @@ test('home shows Felipe Veçoski and the profile photo, with projects in the nav
   await expect(page.locator('.black-hole-canvas')).toBeVisible();
   await expect(page.locator('.hero-profile-photo')).toBeVisible();
   await expect(page.locator('.hero-profile-photo')).toHaveCount(1);
+  const portrait = await page.locator('.hero-profile-photo').boundingBox();
+  const stage = await page.locator('.black-hole').boundingBox();
+  expect(portrait).not.toBeNull();
+  expect(stage).not.toBeNull();
+  if (portrait && stage) {
+    expect(portrait.width / stage.width).toBeGreaterThan(.6);
+    expect(portrait.x + portrait.width / 2).toBeCloseTo(stage.x + stage.width / 2, 0);
+    expect(portrait.y + portrait.height / 2).toBeCloseTo(stage.y + stage.height / 2, 0);
+  }
   await expect(page.locator('.site-header img')).toHaveCount(0);
   await expect(page.locator('#about img')).toHaveCount(0);
   await expect(page.getByText('Personal profile', { exact: true })).toBeVisible();
@@ -19,44 +28,94 @@ test('home shows Felipe Veçoski and the profile photo, with projects in the nav
   await expect(page).toHaveURL(/#projects$/);
 });
 
-test('electrician labels animate their SVG current and respect reduced motion', async ({ page }) => {
+test('electrician labels generate changing discharges and respect motion changes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await openPortfolio(page);
 
-  const animatedLabels = [
-    page.locator('.hero-badge .electrician-energy'),
-    page.locator('.hero-profile-facts .electrician-energy'),
-  ];
-
-  for (const label of animatedLabels) {
-    await expect(label).toBeVisible();
-    const arc = label.locator('.electrician-energy__arc').first();
-    await expect(arc).toBeAttached();
-
-    const initial = await arc.evaluate((element) => {
-      const style = window.getComputedStyle(element);
-      return {
-        animationName: style.animationName,
-        animationDuration: style.animationDuration,
-        dashOffset: style.getPropertyValue('stroke-dashoffset'),
-      };
-    });
-
-    expect(initial.animationName).toContain('electrician-current-flow');
-    expect(initial.animationDuration).toContain('1.05s');
-
-    await page.waitForTimeout(220);
-    const nextDashOffset = await arc.evaluate((element) => window.getComputedStyle(element).getPropertyValue('stroke-dashoffset'));
-    expect(nextDashOffset).not.toBe(initial.dashOffset);
+  for (const region of ['.hero-badge', '.hero-profile-facts']) {
+    const label = page.locator(`${region} .electrician-energy`);
+    await expect(label).toHaveCSS('color', 'rgb(121, 221, 255)');
+    await expect(label).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(label).toHaveCSS('border-top-width', '0px');
+    const arc = page.locator(`${region} .electrician-energy__arcs`);
+    await arc.scrollIntoViewIfNeeded();
+    await expect(arc).toBeVisible();
+    await expect(arc).toHaveAttribute('aria-hidden', 'true');
+    const frames = new Set<string>();
+    await expect.poll(async () => {
+      const frame = await arc.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+      frames.add(frame);
+      return frames.size;
+    }).toBeGreaterThan(3);
   }
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const reducedDuration = await page.locator('.hero-badge .electrician-energy__arc').first()
-    .evaluate((element) => window.getComputedStyle(element).animationDuration.split(',')[0].trim());
-  const reducedMilliseconds = Number.parseFloat(reducedDuration) * (reducedDuration.endsWith('ms') ? 1 : 1000);
-  expect(reducedMilliseconds).toBeLessThanOrEqual(0.02);
+  for (const arc of await page.locator('.electrician-energy__arcs').all()) {
+    await expect(arc).toBeHidden();
+    await expect.poll(() => arc.evaluate((canvas: HTMLCanvasElement) => {
+      const bytes = canvas.getContext('2d')?.getImageData(0, 0, canvas.width, canvas.height).data;
+      return bytes?.some((byte) => byte !== 0);
+    })).toBe(false);
+  }
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  for (const label of await page.locator('.electrician-energy').all()) {
+    await expect(label).toHaveCSS('color', 'rgb(0, 88, 135)');
+    await expect(label).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
 });
 
+test('black hole renders, pauses offscreen and draws only a still with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    const original = WebGL2RenderingContext.prototype.drawArrays;
+    WebGL2RenderingContext.prototype.drawArrays = function (...args) {
+      if (this.canvas instanceof HTMLCanvasElement && this.canvas.matches('.black-hole-canvas')) {
+        this.canvas.dataset.draws = String(Number(this.canvas.dataset.draws ?? 0) + 1);
+      }
+      original.apply(this, args);
+    };
+  });
+  await openPortfolio(page);
+  const scene = page.locator('.black-hole-canvas');
+  const draws = async () => Number(await scene.getAttribute('data-draws'));
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute('data-ready', 'true');
+  await expect.poll(draws).toBeGreaterThan(3);
+  const previous = await draws();
+  await expect.poll(draws).toBeGreaterThan(previous);
+
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect.poll(async () => {
+    const before = await draws();
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    return await draws() - before;
+  }).toBe(0);
+
+  const paused = await draws();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await scene.scrollIntoViewIfNeeded();
+  await expect.poll(draws).toBeGreaterThan(paused);
+  await expect.poll(async () => {
+    const before = await draws();
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    return await draws() - before;
+  }).toBe(0);
+});
+
+test('black hole keeps an accessible fallback when WebGL2 is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+      apply(target, canvas, args) {
+        if (args[0] === 'webgl2') return null;
+        return Reflect.apply(target, canvas, args);
+      },
+    });
+  });
+  await openPortfolio(page);
+  await expect(page.getByRole('img', { name: /black hole with a lensed accretion disk/i })).toBeVisible();
+  await expect(page.locator('.black-hole-fallback')).toBeVisible();
+  await expect(page.locator('.black-hole-canvas')).toHaveAttribute('data-ready', 'false');
+});
 test('project search, categories and empty state are functional', async ({ page }) => {
   await openPortfolio(page);
   const search = page.getByRole('searchbox', { name: 'Search projects' });
@@ -103,6 +162,55 @@ test('project dialog has working links and keyboard dismissal', async ({ page })
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+});
+
+test('project addresses work on reload and closing restores focus', async ({ page }) => {
+  await openPortfolio(page);
+  const opener = page.getByRole('button', { name: 'View details: ORIGAMI' });
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'ORIGAMI' });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/projects\/origami\/$/);
+  await expect(dialog.getByRole('heading', { name: 'Case study' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Close project details' })).toBeFocused();
+  await dialog.getByRole('button', { name: 'Copy project link' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('Project link copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+  const sharedAddress = page.url();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+
+  await page.goto(sharedAddress);
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveTitle('ORIGAMI | Felipe Veçoski');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'ORIGAMI | Felipe Veçoski');
+  await page.reload();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeFocused();
+});
+
+test('the new screenshot galleries expose the individual captures at full size', async ({ page }) => {
+  await openPortfolio(page);
+  const captures = {
+    origami: ['origami-editor.webp'],
+    'sindrome-overlay': ['sindrome-overlay-transparent.webp', 'sindrome-overlay-dark.webp'],
+    'chat-plays': ['chat-plays-profiles.webp', 'chat-plays-connections.webp'],
+  };
+
+  for (const [project, files] of Object.entries(captures)) {
+    await page.goto(`/projects/${project}/`);
+    const gallery = page.getByRole('region', { name: 'Screenshots' });
+    const links = gallery.getByRole('link', { name: /Open full-size screenshot/ });
+    await expect(links).toHaveCount(files.length);
+    for (const [index, file] of files.entries()) {
+      const path = `/projects/${file}`;
+      await expect(links.nth(index)).toHaveAttribute('href', path);
+      expect((await page.request.get(path)).ok()).toBe(true);
+    }
+  }
 });
 
 test('dark/light theme persists and the document stays in English', async ({ page }) => {
@@ -154,7 +262,7 @@ test('mobile navigation opens, navigates and closes', async ({ page }) => {
 });
 
 test('layout has no horizontal overflow at required viewport widths', async ({ page }, testInfo) => {
-  for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+  for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 1000 });
     await openPortfolio(page);
     const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));

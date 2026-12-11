@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUpRight, Zap } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { GITHUB_PROFILE_URL } from '../lib/github';
-import { useReveal } from '../hooks/useReveal';
 import { Constellation } from './Constellation';
 import { Github } from './GithubIcon';
 import { BlackHoleCanvas } from './BlackHoleCanvas';
@@ -9,10 +8,6 @@ import { ElectricianEffect } from './ElectricianEffect';
 
 export function Hero() {
   const { t } = useLanguage();
-  const titleRef = useReveal<HTMLHeadingElement>(50);
-  const descriptionRef = useReveal<HTMLParagraphElement>(120);
-  const actionsRef = useReveal<HTMLDivElement>(180);
-  const visualRef = useReveal<HTMLDivElement>(260);
 
   return (
     <section className="hero hero--resume" id="top" aria-labelledby="hero-title">
@@ -27,14 +22,13 @@ export function Hero() {
             <span>{t.hero.badgeLead} ·</span>
             <ElectricianEffect variant="badge">{t.hero.badgeAccent}</ElectricianEffect>
           </p>
-          <p className="hero-role" data-reveal>{t.hero.role}</p>
-          <h1 id="hero-title" className="hero-title" data-reveal ref={titleRef}>
+          <h1 id="hero-title" className="hero-title" tabIndex={-1}>
             Felipe <span>Veçoski</span>
           </h1>
           <p className="hero-tagline">{t.hero.headline} <span>{t.hero.headlineAccent}</span></p>
-          <p className="hero-description" data-reveal ref={descriptionRef}>{t.hero.description}</p>
+          <p className="hero-description">{t.hero.description}</p>
 
-          <div className="hero-actions" data-reveal ref={actionsRef}>
+          <div className="hero-actions">
             <a className="button button-primary" href="#projects">
               {t.hero.projects}<ArrowDown size={17} aria-hidden="true" />
             </a>
@@ -44,7 +38,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-visual" data-reveal ref={visualRef}>
+        <div className="hero-visual">
           <div className="hero-photo">
             <BlackHoleCanvas />
             <img

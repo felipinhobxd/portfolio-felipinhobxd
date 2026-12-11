@@ -23,18 +23,25 @@ try {
       .copy, .photo { position: relative; }
       .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid rgba(140, 180, 255, .25); border-radius: 999px; background: rgba(10, 20, 38, .7); color: #a8bdd8; font: 500 15px Mono, monospace; letter-spacing: .08em; text-transform: uppercase; }
       .dot { width: 7px; height: 7px; border-radius: 50%; background: #7de2d1; box-shadow: 0 0 12px #7de2d1; }
-      h1 { margin: 28px 0 0; font-size: 88px; line-height: .94; letter-spacing: -.065em; font-weight: 600; }
-      h1 span { display: block; background: linear-gradient(110deg, #7fb2ff, #7de2d1 60%, #b9a7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      h1 { margin: 28px 0 0; font-size: 88px; line-height: 1.04; letter-spacing: -.065em; font-weight: 600; }
+      h1 span { display: block; padding-inline-end: .065em; padding-block-end: .16em; margin-block-end: -.16em; background: linear-gradient(110deg, #7fb2ff, #7de2d1 60%, #b9a7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
       p { margin: 26px 0 0; color: #a8bdd8; font: 400 22px/1.5 Mono, monospace; }
       .meta { display: flex; gap: 26px; margin-top: 38px; color: #7187a3; font: 400 15px Mono, monospace; }
       .meta b { color: #dfe9ff; font-weight: 500; }
-      .photo { width: 430px; height: 430px; padding: 7px; border-radius: 50%; background: conic-gradient(from 210deg, #7fb2ff, #7de2d1, #b9a7ff, #7fb2ff); box-shadow: 0 0 0 14px rgba(127, 178, 255, .07), 0 40px 110px rgba(60, 130, 255, .28); }
-      img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 34%; border: 5px solid #05070e; }
+      .photo { width: 430px; height: 430px; display: grid; place-items: center; isolation: isolate; }
+      .photo::before, .photo::after { content: ''; position: absolute; inset: 0; z-index: -1; }
+      .photo::before { inset: 17% -10% 8%; transform: rotate(-18deg); filter: blur(5px);
+        background: radial-gradient(ellipse, transparent 46%, #643383 54%, #ffad74 58%, #af75f7 61%, #334093 65%, transparent 73%); }
+      .photo::after { border-radius: 50%; background:
+        radial-gradient(circle closest-side, #060511 68%, #a879be 70%, #ffd0a2 72%, #7444ad 73%, #4b358d 77%, transparent 90%);
+        mask-image: conic-gradient(from 60deg, #0008, #000 56%, #0008); }
+      img { display: block; width: 70%; height: 70%; border-radius: 50%; object-fit: cover; object-position: center;
+        border: 1px solid #583675; background: radial-gradient(ellipse at 54% 82%, #18112a, #060711 72%); }
     </style><main>
       <div class="copy">
-        <div class="eyebrow"><span class="dot"></span>Systems Development student</div>
+        <div class="eyebrow"><span class="dot"></span>Curious mind · Future electrician</div>
         <h1>Felipe <span>Veçoski</span></h1>
-        <p>Web applications · Desktop tools<br>Automation · Interactive experiences</p>
+        <p>Software experiments, computer hardware<br>and a curiosity for electricity.</p>
         <div class="meta"><span><b>@felipinhobxd</b> GitHub</span><span>Brazil</span></div>
       </div>
       <div class="photo"><img src="data:image/png;base64,${avatar}" width="418" height="418" alt=""></div>

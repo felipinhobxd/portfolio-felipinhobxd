@@ -28,6 +28,7 @@ export const technologyGroups: TechnologyGroup[] = [
       { name: 'Next.js', note: { 'pt-BR': 'Aplicação administrativa', en: 'Administrative application' } },
       { name: 'HTML & CSS', note: { 'pt-BR': 'Estrutura e apresentação', en: 'Structure and presentation' } },
       { name: 'PWA', note: { 'pt-BR': 'Experiência instalável', en: 'Installable experience' } },
+      { name: 'Pyodide', note: { 'pt-BR': 'Python no navegador', en: 'Python in the browser' } },
     ],
   },
   {

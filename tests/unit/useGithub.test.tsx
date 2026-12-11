@@ -14,7 +14,8 @@ describe('GitHub integration resilience', () => {
     await waitFor(() => expect(result.current.source).toBe('live'));
     expect(result.current.repos).toHaveLength(1);
     expect(result.current.languages.FreeChessAnalysis.JavaScript).toBe(123);
-    expect(fetchMock).toHaveBeenCalledTimes(7);
+    expect(fetchMock).toHaveBeenCalledTimes(8);
+    expect(result.current.languages.ORIGAMI.JavaScript).toBe(123);
     expect(localStorage.getItem('fv-github-v1')).not.toBeNull();
   });
 

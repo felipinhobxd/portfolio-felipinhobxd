@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- Provider and hook form one public context API. */
-import { createContext, useContext, useEffect, useMemo } from 'react';
+import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { Language } from './types';
 
@@ -12,11 +12,10 @@ const content = {
     badgeAccent: 'future electrician',
     headline: 'Curious about',
     headlineAccent: 'how things work.',
-    role: 'AI, technology, gaming and hardware enthusiast',
     typedPrefix: 'I explore',
     typed: ['artificial intelligence', 'new technologies', 'computer hardware', 'games and creative tools'],
     typedLabel: 'I explore artificial intelligence, new technologies, computer hardware, games and creative tools.',
-    description: 'I am a 16-year-old high school student from Curitiba, Brazil. I enjoy understanding how technology and computer components work, while aiming for a future as an electrician.',
+    description: 'I’m a high school student from Curitiba, Brazil. I build small software experiments and like figuring out how things work, from computer parts to circuits.',
     github: 'View on GitHub',
     projects: 'View projects',
     avatar: 'Felipe Veçoski’s GitHub avatar',
@@ -27,7 +26,7 @@ const content = {
   about: {
     title: 'About me',
     eyebrow: 'About',
-    paragraphs: ['I am drawn to the meeting point between digital intelligence and physical systems. I enjoy exploring artificial intelligence tools and emerging technology, and I am equally interested in what happens inside a computer: how its components connect and why the system behaves the way it does.', 'My professional ambition is to become an electrician. The software projects featured here are personal experiments driven by curiosity. They document subjects I have explored, not professional software-development experience or electrical qualifications.'],
+    paragraphs: ['When I study an algorithm, I want to see what changes at each step. That’s the idea behind ORIGAMI, my visual Python lab. I bring the same curiosity to computer hardware and to what I’m learning about electricity.'],
     factsTitle: 'Personal profile',
     facts: [
       { label: 'Age', value: '16 years old' },
@@ -82,7 +81,7 @@ const content = {
   projects: {
     title: 'Selected projects',
     eyebrow: 'Projects',
-    intro: 'Applications, tools and experiments with public source code. Seven authored projects, each solving a concrete problem.',
+    intro: 'Explore my apps, tools and experiments. Each project includes public source code and notes on how it works.',
     search: 'Find a project',
     searchLabel: 'Search projects',
     filtersLabel: 'Filter projects by category',
@@ -110,11 +109,20 @@ const content = {
     close: 'Close project details',
     stack: 'Stack',
     status: 'Status',
+    caseStudy: 'Case study',
+    contribution: 'What I built',
+    decision: 'Design decision',
+    tryIt: 'How to try it',
+    copyLink: 'Copy project link',
+    copiedLink: 'Project link copied',
+    copyFailed: 'Could not copy. You can copy the address from your browser.',
+    screenshots: 'Screenshots',
+    openScreenshot: 'Open full-size screenshot',
   },
   github: {
-    title: 'Repositories in numbers',
-    eyebrow: 'Live data',
-    intro: 'Stats from my public repositories, updated straight from the GitHub API.',
+    title: 'GitHub activity',
+    eyebrow: 'GitHub',
+    intro: 'Recent work and languages across my public projects.',
     repositories: 'Public repositories',
     stars: 'Stars received',
     forks: 'Forks',
@@ -123,9 +131,10 @@ const content = {
     cache: 'Local cache',
     fallback: 'Verified snapshot',
     loading: 'Contacting GitHub',
-    error: 'The API did not respond. Showing the latest verified snapshot; navigation remains available.',
+    error: 'GitHub did not respond. The data source below shows which saved data is displayed.',
     languages: 'Languages in core projects',
-    languagesNote: 'Share of code by language, measured in bytes across the six core repositories with language data.',
+    languagesNote: 'Share of code by bytes across the featured repositories with available language data.',
+    savedLanguages: 'Some language figures come from saved data.',
     viewAll: 'View all on GitHub',
     refreshed: 'Data updated from GitHub.',
     noDescription: 'Description available in the repository.',
@@ -140,9 +149,7 @@ const content = {
     eyebrow: 'Stack',
     intro: 'Languages and tools from my projects, organised by where they are used.',
     tabsLabel: 'Technology groups',
-    all: 'All tools',
     usedIn: 'across projects',
-    counter: 'items',
   },
   activity: {
     title: 'GitHub activity',
@@ -199,7 +206,7 @@ const content = {
   footer: {
     title: 'Contact',
     eyebrow: 'Contact',
-    ctaTitle: 'Let’s build something together?',
+    ctaTitle: 'Get in touch',
     text: 'Want to talk about a project, swap ideas or invite me to collaborate? Find me on GitHub or send an email.',
     emailLabel: 'Email',
     githubLabel: 'GitHub',
@@ -216,26 +223,9 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
+const value: LanguageContextValue = { language: 'en', t: content };
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const value = useMemo<LanguageContextValue>(() => ({ language: 'en', t: content }), []);
-
-  useEffect(() => {
-    document.documentElement.lang = 'en';
-    const title = 'Felipe Veçoski | AI, Technology & Hardware Enthusiast';
-    const description = 'The personal portfolio of Felipe Veçoski, a high school student from Curitiba, Brazil, interested in artificial intelligence, emerging technology, gaming and computer hardware, with the ambition of becoming an electrician.';
-    document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', 'en_US');
-    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
-    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
-    const imageAlt = 'Felipe Veçoski’s portrait framed by a real-time gravitational black hole visual.';
-    document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', imageAlt);
-    document.querySelector('meta[name="twitter:image:alt"]')?.setAttribute('content', imageAlt);
-  }, []);
-
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

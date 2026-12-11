@@ -46,7 +46,7 @@ function ProjectCard({ project, index, featured, onOpen }: { project: Project; i
     >
       <div className={`project-card__visual${project.screenshot ? '' : ' project-card__visual--abstract'}`}>
         {project.screenshot ? (
-          <ProjectScreenshot project={project} />
+          <ProjectScreenshot screenshot={project.screenshot} />
         ) : (
           <div className="abstract-visual" aria-hidden="true">
             <span className="abstract-visual__grid" />
@@ -126,6 +126,7 @@ export function Projects({ onOpenProject }: { onOpenProject: (project: Project) 
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector('dialog[open]')) return;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       event.preventDefault();
       document.getElementById('project-search')?.focus();
@@ -143,7 +144,6 @@ export function Projects({ onOpenProject }: { onOpenProject: (project: Project) 
           index="02"
           title={t.projects.title}
           intro={t.projects.intro}
-          aside={<span className="section-counter">{String(results.length).padStart(2, '0')} {results.length === 1 ? t.projects.showingSingle : t.projects.showing}</span>}
         />
 
         <div className="project-controls">
@@ -166,7 +166,7 @@ export function Projects({ onOpenProject }: { onOpenProject: (project: Project) 
           </div>
         </div>
 
-        <p className={isDefault ? 'sr-only' : 'results-count'} role="status">{results.length} {results.length === 1 ? t.projects.showingSingle : t.projects.showing}</p>
+        <p className="results-count" role="status">{results.length} {results.length === 1 ? t.projects.showingSingle : t.projects.showing}</p>
 
         {results.length > 0 ? (
           <div className="projects-grid">
@@ -175,7 +175,7 @@ export function Projects({ onOpenProject }: { onOpenProject: (project: Project) 
                 key={project.id}
                 project={project}
                 index={index}
-                featured={index === 0 && results.length > 1}
+                featured={project.id === 'origami' && results.length > 1}
                 onOpen={() => onOpenProject(project)}
               />
             ))}

@@ -72,8 +72,7 @@
   .process-panels { min-height: 0; }
   .process-panel { padding: 26px; }
   .process-panel__number { font-size: 6.5rem; }
-  .stack-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .stack-tabs::-webkit-scrollbar { display: none; }
+  .stack-tabs { width: 100%; flex-wrap: wrap; }
   .stack-tabs button { flex: none; }
   .stack-panel { padding: 24px; }
   .stack-panel__head { grid-template-columns: 46px 1fr; gap: 14px; }
@@ -149,7 +148,6 @@
   .stack-panel { padding: 20px; }
   .stack-panel__head { padding-bottom: 20px; }
   .stack-items li { padding: 12px; }
-  .stack-all { gap: 10px; }
   .stream-integration { grid-template-columns: 1fr; gap: 16px; padding: 22px; }
   .stream-integration__cta { grid-column: 1; justify-self: stretch; }
   .github-stats { gap: 10px; }
@@ -184,8 +182,9 @@
   .projects-cta strong { font-size: 1.35rem; max-width: 18ch; }
   .projects-cta__arrow { right: 18px; bottom: 18px; width: 40px; height: 40px; }
 
-  .dialog-actions { display: grid; grid-template-columns: 1fr; }
-  .dialog-actions .button { min-height: 48px; }
+  .dialog-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dialog-actions .button { min-height: 46px; padding-inline: 8px; gap: 6px; font-size: .76rem; }
+  .dialog-actions .button-primary { grid-column: 1 / -1; }
   .dialog-content section { padding: 20px; }
   .dialog-topbar__counter { display: none; }
   .dialog-nav { width: 100%; }

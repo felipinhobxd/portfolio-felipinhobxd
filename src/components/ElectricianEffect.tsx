@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { createStrike, drawStrike } from '../lib/electricArcs';
 
 type ElectricianEffectProps = {
   children: ReactNode;
@@ -6,27 +7,88 @@ type ElectricianEffectProps = {
 };
 
 export function ElectricianEffect({ children, variant = 'profile' }: ElectricianEffectProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const surface = canvas;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const badge = variant === 'badge';
+    let ctx: CanvasRenderingContext2D | null = null;
+    let visible = typeof IntersectionObserver === 'undefined';
+    let frame = 0;
+    let nextPaint = 0;
+    let width = 0;
+    let height = 0;
+    let nextStrike = 0;
+    let strikes: ReturnType<typeof createStrike>[] = [];
+
+    const clear = () => ctx?.clearRect(0, 0, width, height);
+
+    function paint(now: number) {
+      if (!ctx) return;
+      if (now + 1.5 >= nextPaint) {
+        nextPaint = nextPaint === 0 ? now + 1000 / 30 : Math.max(nextPaint + 1000 / 30, now + 2);
+        if (now >= nextStrike) {
+          strikes.push(createStrike(now, width, height, badge));
+          nextStrike = now + 390 + Math.random() * (badge ? 850 : 650);
+        }
+        strikes = strikes.filter((strike) => now - strike.start <= Math.max(.81, strike.duration) * 1000);
+        clear();
+        for (const strike of strikes) drawStrike(ctx, strike, now);
+      }
+      frame = window.requestAnimationFrame(paint);
+    }
+
+    function update() {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      strikes = [];
+      nextPaint = 0;
+      nextStrike = 0;
+      clear();
+      if (!visible || document.hidden || motion.matches) return;
+      ctx ??= surface.getContext('2d');
+      if (!ctx) return;
+      width = surface.clientWidth;
+      height = surface.clientHeight;
+      if (width < 1 || height < 1) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      surface.width = Math.round(width * dpr);
+      surface.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      frame = window.requestAnimationFrame(paint);
+    }
+
+    const intersection = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      update();
+    });
+    const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    intersection?.observe(surface);
+    resize?.observe(surface);
+    if (!resize) window.addEventListener('resize', update);
+    motion.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    update();
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      intersection?.disconnect();
+      resize?.disconnect();
+      window.removeEventListener('resize', update);
+      motion.removeEventListener('change', update);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [variant]);
+
   return (
     <span className={`electrician-energy electrician-energy--${variant}`}>
+      <canvas ref={canvasRef} className="electrician-energy__arcs" aria-hidden="true" />
       <span className="electrician-energy__text">{children}</span>
-      <svg
-        className="electrician-energy__arcs"
-        viewBox="0 0 280 64"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path className="electrician-energy__arc electrician-energy__arc--violet" d="M7 30 16 22 23 26 32 9 40 17 53 7 63 11" />
-        <path className="electrician-energy__arc electrician-energy__arc--blue" d="M5 47 16 39 26 43 34 29 43 35 56 22 68 25" />
-        <path className="electrician-energy__arc electrician-energy__arc--gold" d="M213 40 224 31 231 36 241 18 251 24 265 7 274 12" />
-        <path className="electrician-energy__arc electrician-energy__arc--violet" d="M209 55 220 46 228 50 239 36 248 40 263 26 274 29" />
-        <path className="electrician-energy__arc electrician-energy__arc--blue electrician-energy__arc--fork" d="M49 10 58 17 65 12 72 19 82 13 M65 12 69 4 79 7" />
-        <path className="electrician-energy__arc electrician-energy__arc--gold electrician-energy__arc--fork" d="M198 55 207 47 214 51 221 42 231 45 M214 51 217 59 227 57" />
-        <circle className="electrician-energy__spark electrician-energy__spark--one" cx="75" cy="11" r="1.8" />
-        <circle className="electrician-energy__spark electrician-energy__spark--two" cx="194" cy="51" r="1.6" />
-        <circle className="electrician-energy__spark electrician-energy__spark--three" cx="267" cy="43" r="1.4" />
-        <circle className="electrician-energy__spark electrician-energy__spark--four" cx="35" cy="55" r="1.3" />
-      </svg>
     </span>
   );
 }

@@ -7,7 +7,7 @@ test('live GitHub data is calculated from the mocked API response', async ({ pag
   const stats = page.locator('.github-stats');
   await expect(stats.locator('.stat-card').nth(0)).toContainText('12');
   await expect(stats.locator('.stat-card').nth(1)).toContainText('10');
-  await expect(stats.locator('.stat-card').nth(2)).toContainText('03');
+  await expect(stats.locator('.stat-card').nth(2)).toContainText('3');
   await expect(page.locator('.language-chart')).toContainText('TypeScript');
 });
 
@@ -32,4 +32,23 @@ test('fresh GitHub cache avoids a second repository request', async ({ page }) =
   await page.reload();
   await expect(page.locator('.data-source')).toContainText('Local cache');
   expect(repoRequests).toBeLessThanOrEqual(2);
+});
+
+test('a slow language endpoint keeps the live repository list and clears refresh', async ({ page }) => {
+  await mockGithub(page);
+  await page.goto('/');
+  await expect(page.locator('.data-source')).toHaveText('Live');
+
+  await page.clock.install();
+  await page.route('**/repos/felipinhobxd/ORIGAMI/languages', () => {
+    // Leave this request pending until the portfolio's timeout aborts it.
+  });
+  const origiRequest = page.waitForRequest('**/repos/felipinhobxd/ORIGAMI/languages');
+  await page.locator('.data-source').click();
+  await origiRequest;
+  await expect(page.locator('.data-source')).toBeDisabled();
+  await page.clock.fastForward(10_500);
+  await expect(page.locator('.data-source')).toBeEnabled();
+  await expect(page.locator('.data-source')).toHaveText('Live');
+  await expect(page.getByText('Some language figures come from saved data.')).toBeVisible();
 });

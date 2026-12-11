@@ -1,15 +1,25 @@
 /* ---------- Resume-style hero refinement ---------- */
-.hero--resume { min-height: auto; padding: clamp(74px, 9vw, 126px) 0 clamp(74px, 9vw, 120px); text-align: center; }
-.hero--resume .hero-layout { display: flex; flex-direction: column; gap: clamp(30px, 4vw, 52px); align-items: center; }
+.hero--resume { min-height: auto; padding: clamp(28px, 5vw, 74px) 0 clamp(48px, 6vw, 86px); text-align: center; }
+.hero--resume .hero-layout { display: flex; flex-direction: column; gap: 18px; align-items: center; }
 .hero--resume .hero-copy { display: flex; flex-direction: column; align-items: center; max-width: 820px; }
-.hero-role { color: var(--accent-2); font: .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-.hero--resume .hero-title { max-width: none; margin-top: 16px; font-size: clamp(4rem, 10vw, 8.6rem); line-height: .88; letter-spacing: -.085em; }
-.hero--resume .hero-title span { color: var(--accent); background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.hero-tagline { margin-top: 24px; color: var(--text-2); font: 500 clamp(1.05rem, 1.8vw, 1.45rem) var(--mono); }
+.hero--resume .hero-title { max-width: none; margin-top: 16px; font-size: clamp(4rem, 10vw, 8.6rem); line-height: 1.02; letter-spacing: -.085em; }
+.hero--resume .hero-title span {
+  display: inline-block;
+  padding-inline-end: .085em;
+  /* The clipped background must extend past the font's descenders. */
+  padding-block-end: .16em;
+  margin-block-end: -.16em;
+  color: var(--accent);
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-tagline { margin-top: 20px; color: var(--text-2); font: 500 clamp(1.05rem, 1.8vw, 1.45rem) var(--mono); }
 .hero-tagline span { color: var(--accent-2); }
-.hero--resume .hero-description { max-width: 60ch; margin-top: 18px; }
-.hero--resume .hero-actions { justify-content: center; margin-top: 26px; }
-.hero--resume .hero-visual { order: 2; width: min(88vw, 580px); margin-inline: auto; }
+.hero--resume .hero-description { max-width: 46ch; margin-top: 14px; }
+.hero--resume .hero-actions { justify-content: center; margin-top: 20px; }
+.hero--resume .hero-visual { order: 2; width: min(88vw, 460px); margin-inline: auto; }
 .hero--resume .hero-photo { animation: none; }
 .hero-scroll { display: none; }
 .hero-profile-facts { margin-inline: auto; }
@@ -19,21 +29,37 @@
 .about-copy .section-heading h2 { font-size: clamp(2.3rem, 4vw, 3.6rem); }
 .about-paragraph { max-width: 76ch; margin-top: 16px; color: var(--text-2); font-size: 1.02rem; line-height: 1.8; text-wrap: pretty; }
 
-@keyframes black-hole-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (min-width: 900px) {
+  .hero--resume { text-align: left; }
+  .hero--resume .hero-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 76px); }
+  .hero--resume .hero-copy { align-items: flex-start; }
+  .hero--resume .hero-title { font-size: clamp(4.4rem, 7.6vw, 7.65rem); }
+  .hero--resume .hero-title span { display: block; }
+  .hero--resume .hero-visual { width: 100%; max-width: 510px; }
+  .hero--resume .hero-badge { padding-inline-start: 0; }
+  .hero--resume .hero-actions { justify-content: flex-start; }
+}
+
+@media (min-width: 900px) and (max-height: 800px) {
+  .hero--resume { padding-block: 30px 44px; }
+  .hero--resume .hero-photo { max-width: 442px; margin-inline: auto; }
+}
 
 @media (max-width: 768px) {
-  .hero--resume { padding-top: 42px; }
+  .hero--resume { padding-top: 29px; }
   .hero--resume .hero-visual { width: min(88vw, 420px); }
   .hero--resume .hero-title { font-size: clamp(3.2rem, 11vw, 5.6rem); }
   .about-layout { width: calc(100% - 32px); }
 }
 
 @media (max-width: 560px) {
-  .hero--resume { padding-top: 34px; }
+  .hero--resume { padding-top: 22px; }
   .hero--resume .hero-visual { width: min(90vw, 380px); }
   .hero--resume .hero-copy { padding-inline: 2px; }
   .hero--resume .hero-title { font-size: clamp(2.8rem, 12vw, 4.3rem); }
-  .hero-tagline { max-width: 28ch; line-height: 1.55; }
+  .hero-tagline { max-width: 28ch; margin-top: 16px; line-height: 1.45; }
+  .hero--resume .hero-actions { display: flex; gap: 8px; width: auto; }
+  .hero--resume .hero-actions .button { width: auto; padding-inline: 12px; font-size: .76rem; }
   .hero-profile-facts { width: 100%; }
 }
 

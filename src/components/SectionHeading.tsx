@@ -20,7 +20,7 @@ export function SectionHeading({ id, eyebrow, index, title, intro, aside }: {
             <span>{eyebrow}</span>
           </p>
         )}
-        <h2 id={id}>{title}</h2>
+      <h2 id={id} tabIndex={-1}>{title}</h2>
         {intro && <p className="section-intro">{intro}</p>}
       </div>
       {aside && <div className="section-heading__aside">{aside}</div>}

@@ -11,14 +11,15 @@ export function Constellation() {
     const context = canvas.getContext('2d');
     if (!context) return;
 
-    const reduced = typeof window.matchMedia === 'function'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = window.matchMedia('(pointer: coarse), (max-width: 768px)');
 
     let width = 0;
     let height = 0;
     let frame = 0;
     let running = false;
     let onScreen = true;
+    let nextDraw = 0;
     let dotColor = 'rgba(150, 190, 255, 0.55)';
     let lineColor = 'rgba(120, 170, 255, 0.16)';
     let particles: Particle[] = [];
@@ -94,35 +95,40 @@ export function Constellation() {
       }
     };
 
-    const loop = () => {
+    const loop = (now: number) => {
       if (!running) return;
-      step();
-      draw();
+      if (now + 1.5 >= nextDraw) {
+        const interval = 1000 / (compact.matches ? 30 : 60);
+        nextDraw = nextDraw === 0 ? now + interval : Math.max(nextDraw + interval, now + 2);
+        step();
+        draw();
+      }
       frame = requestAnimationFrame(loop);
     };
 
     const start = () => {
-      if (running || document.hidden || !onScreen) return;
+      if (running || document.hidden || !onScreen || motion.matches) return;
       running = true;
       frame = requestAnimationFrame(loop);
     };
 
     const stop = () => {
       running = false;
+      nextDraw = 0;
       cancelAnimationFrame(frame);
     };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, compact.matches ? 1.25 : 1.75);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.round(Math.min(84, Math.max(22, (width * height) / 22000)));
+      const count = Math.round(Math.min(compact.matches ? 36 : 70, Math.max(18, (width * height) / 22000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -145,16 +151,9 @@ export function Constellation() {
     readColors();
     resize();
 
-    const themeObserver = new MutationObserver(readColors);
+    const themeObserver = new MutationObserver(() => { readColors(); draw(); });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('resize', resize);
-
-    if (reduced) {
-      return () => {
-        themeObserver.disconnect();
-        window.removeEventListener('resize', resize);
-      };
-    }
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('pointerleave', onPointerLeave);
@@ -170,7 +169,10 @@ export function Constellation() {
     }
 
     const onVisibility = () => { if (document.hidden) stop(); else start(); };
+    const onMotionChange = () => { if (motion.matches) stop(); else start(); };
     document.addEventListener('visibilitychange', onVisibility);
+    motion.addEventListener('change', onMotionChange);
+    compact.addEventListener('change', resize);
     start();
 
     return () => {
@@ -181,6 +183,8 @@ export function Constellation() {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      motion.removeEventListener('change', onMotionChange);
+      compact.removeEventListener('change', resize);
       canvas.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);

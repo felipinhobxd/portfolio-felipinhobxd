@@ -13,6 +13,7 @@ export function ScrollUI() {
 
   useEffect(() => {
     let frame = 0;
+    const footer = document.getElementById('contact');
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -20,7 +21,7 @@ export function ScrollUI() {
       if (progress.current) progress.current.style.transform = `scaleX(${ratio})`;
       if (ring.current) ring.current.style.strokeDashoffset = `${CIRCUMFERENCE * (1 - ratio)}`;
       setShowTop((current) => {
-        const next = window.scrollY > 700;
+        const next = window.scrollY > 700 && (!footer || footer.getBoundingClientRect().top >= window.innerHeight - 104);
         return current === next ? current : next;
       });
     };
@@ -46,7 +47,10 @@ export function ScrollUI() {
         aria-label={t.actions.top}
         title={t.actions.top}
         tabIndex={showTop ? 0 : -1}
-        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+        onClick={() => {
+          document.getElementById('hero-title')?.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }}
       >
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle className="back-to-top__track" cx="24" cy="24" r={RADIUS} />

@@ -4,15 +4,24 @@ export type Localized = Record<Language, string>;
 
 export type ProjectCategory = 'web' | 'desktop' | 'android' | 'automation' | 'studies';
 
+export interface ProjectImage {
+  file: string;
+  alt: Localized;
+  width?: number;
+  height?: number;
+}
+
 export interface Project {
   id: string;
   repoName: string;
   name: string;
   categories: ProjectCategory[];
-  screenshot?: { file: string; alt: Localized };
+  screenshot?: ProjectImage;
+  gallery?: (ProjectImage & { caption: Localized })[];
   description: Localized;
   overview: Localized;
   problem: Localized;
+  caseStudy?: { contribution: Localized; decision: Localized; tryIt: Localized; team?: boolean };
   features: Record<Language, string[]>;
   technical: Record<Language, string[]>;
   technologies: string[];
@@ -48,6 +57,7 @@ export type GithubSource = 'loading' | 'live' | 'cache' | 'fallback';
 export interface GithubData {
   repos: GithubRepo[];
   languages: GithubLanguages;
+  savedLanguages: boolean;
   source: GithubSource;
   updatedAt: string | null;
   error: boolean;

@@ -50,6 +50,7 @@ export const fallbackRepos: GithubRepo[] = [
 ];
 
 export const fallbackLanguages: GithubLanguages = {
+  ORIGAMI: { TypeScript: 135565, CSS: 23639, Python: 16907, HTML: 958, JavaScript: 553 },
   FreeChessAnalysis: { JavaScript: 457416, PLpgSQL: 77251, Java: 31884, Shell: 6551, Python: 2586, C: 286, TypeScript: 86 },
   'Sindrome-Chat-Overlay': { Python: 637740, Java: 255698, Batchfile: 3179, 'Inno Setup': 2783, PowerShell: 1515 },
   'leilao-Pokemon': { PLpgSQL: 713365, JavaScript: 553708, TypeScript: 422951, CSS: 40445, Python: 9787, PowerShell: 5760 },

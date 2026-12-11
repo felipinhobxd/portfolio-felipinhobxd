@@ -1,11 +1,12 @@
-import { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ExternalLink, Layers3, Lightbulb, ListChecks, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, ExternalLink, Layers3, Lightbulb, ListChecks, X } from 'lucide-react';
 import { Github } from './GithubIcon';
 import { useLanguage } from '../i18n';
 import type { Project } from '../types';
 import { categoryLabels, projects } from '../data/projects';
 import { ProjectScreenshot } from './ProjectScreenshot';
 import { TechnologyLogo } from './BrandIcon';
+import { copyTextToClipboard } from '../lib/contact';
 
 export function ProjectDialog({ project, onClose, onNavigate }: {
   project: Project;
@@ -15,6 +16,9 @@ export function ProjectDialog({ project, onClose, onNavigate }: {
   const { language, t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const [copiedProject, setCopiedProject] = useState<{ id: string; success: boolean } | null>(null);
+  const study = project.caseStudy;
 
   const index = projects.findIndex((item) => item.id === project.id);
   const previous = index > 0 ? projects[index - 1] : projects[projects.length - 1];
@@ -27,13 +31,22 @@ export function ProjectDialog({ project, onClose, onNavigate }: {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
-    if (panelRef.current) panelRef.current.scrollTop = 0;
     return () => {
       document.body.style.overflow = previousOverflow;
       if (dialog.open) dialog.close();
-      previousFocus?.focus({ preventScroll: true });
+      if (previousFocus?.isConnected && previousFocus !== document.body) previousFocus.focus({ preventScroll: true });
     };
   }, []);
+
+  useEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+    closeRef.current?.focus({ preventScroll: true });
+  }, [project.id]);
+
+  const copyLink = async () => {
+    const success = await copyTextToClipboard(window.location.href);
+    setCopiedProject({ id: project.id, success });
+  };
 
   return (
     <dialog
@@ -49,7 +62,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: {
           <span className="dialog-topbar__status"><i className="status-dot" aria-hidden="true" />{project.status[language]}</span>
           <div className="dialog-topbar__actions">
             <span className="dialog-topbar__counter">{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
-            <button className="icon-button dialog-close" type="button" onClick={onClose} aria-label={t.dialog.close} autoFocus>
+            <button ref={closeRef} className="icon-button dialog-close" type="button" onClick={onClose} aria-label={t.dialog.close} autoFocus>
               <X size={20} aria-hidden="true" />
             </button>
           </div>
@@ -71,10 +84,44 @@ export function ProjectDialog({ project, onClose, onNavigate }: {
               <a className="button button-ghost" href={project.repo} target="_blank" rel="noreferrer">
                 <Github size={16} aria-hidden="true" />{t.actions.repository}<ArrowUpRight size={14} aria-hidden="true" />
               </a>
+              <button className="button button-ghost" type="button" onClick={copyLink}>
+                <Copy size={16} aria-hidden="true" />{t.dialog.copyLink}
+              </button>
             </div>
+            <p className="dialog-share-status" role="status">
+              {copiedProject?.id === project.id && (copiedProject.success ? t.dialog.copiedLink : t.dialog.copyFailed)}
+            </p>
           </div>
-          {project.screenshot && <div className="dialog-preview"><ProjectScreenshot project={project} /></div>}
+          {project.screenshot && <div className="dialog-preview"><ProjectScreenshot screenshot={project.screenshot} /></div>}
         </div>
+
+        {study && <section className="case-study" aria-labelledby="case-study-title">
+          <h3 id="case-study-title">{t.dialog.caseStudy}</h3>
+          <dl>
+            <div><dt>{study.team ? 'What we built' : t.dialog.contribution}</dt><dd>{study.contribution[language]}</dd></div>
+            <div><dt>{t.dialog.decision}</dt><dd>{study.decision[language]}</dd></div>
+            <div><dt>{t.dialog.tryIt}</dt><dd>{study.tryIt[language]}</dd></div>
+          </dl>
+        </section>}
+
+        {project.gallery && <section className="project-gallery" aria-labelledby="project-gallery-title">
+          <h3 id="project-gallery-title">{t.dialog.screenshots}</h3>
+          <div className={`project-gallery__images${project.gallery.every((image) => (image.height ?? 0) > (image.width ?? 0)) ? ' project-gallery__images--portrait' : ''}`}>
+            {project.gallery.map((image) => (
+              <figure key={image.file}>
+                <a
+                  href={`${import.meta.env.BASE_URL}projects/${image.file}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${t.dialog.openScreenshot} — ${image.caption[language]}`}
+                >
+                  <ProjectScreenshot screenshot={image} />
+                </a>
+                <figcaption>{image.caption[language]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>}
 
         <div className="dialog-content">
           <section className="dialog-overview">
