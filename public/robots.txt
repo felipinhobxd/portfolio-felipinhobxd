@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# O endereço absoluto do sitemap é adicionado pelo script de publicação
+# quando VITE_SITE_URL estiver configurado com o domínio definitivo.
