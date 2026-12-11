@@ -1,59 +1,41 @@
-# MIDNIGHT BLUE / DEVELOPER COMMAND CENTER
+# Design do portfólio
 
-## Princípios
+O site é uma página única com uma abertura de impacto e seções que alternam ritmo visual: hero com rede de partículas, marquee de tecnologias, projetos, sobre, processo, stack, dados do GitHub, atividade, terminal e um fechamento com chamada para contato. A navegação é fixa, encolhe ao rolar e ganha um indicador que acompanha a seção ativa.
 
-1. **Software em primeiro plano.** Projetos e evidências têm mais peso que adjetivos.
-2. **Editorial, não administrativo.** Composição assimétrica, tipografia ampla e blocos de diferentes proporções.
-3. **Luz controlada.** Azul luminoso marca ação e estado; não contorna cada superfície.
-4. **Movimento com função.** Reveals discretos, feedback de execução e transições curtas. Nada essencial depende de animação.
-5. **Honestidade visual.** Preview autoral é identificado; logos reais são distinguíveis de ilustrações.
+## Cores e tipografia
 
-## Tokens cromáticos
-
-| Token | Hex | Uso |
+| Elemento | Tema escuro | Tema claro |
 | --- | --- | --- |
-| Background principal | `#050914` | Base do tema escuro |
-| Background secundário | `#081426` | Seções alternadas e terminal |
-| Superfícies | `#0B1730` | Cards e drawers |
-| Azul profundo | `#12366A` | Estruturas, grids e estados |
-| Azul principal | `#2563EB` | Ação primária |
-| Azul luminoso | `#3B82F6` | Hover e ênfase |
-| Azul claro | `#60A5FA` | Links e detalhes |
-| Ciano discreto | `#7DD3FC` | Sucesso e foco |
-| Branco azulado | `#EAF2FF` | Texto principal |
-| Texto secundário | `#9AABC4` | Conteúdo de apoio |
+| Fundo | `#05070e` | `#f4f7fc` |
+| Fundo suave | `#080d18` | `#e9eff9` |
+| Superfície sólida | `#0a1220` | `#ffffff` |
+| Texto | `#eef4ff` | `#0a1526` |
+| Texto secundário | `#b6c5dd` | `#3b4d69` |
+| Ação e destaque | `#7fb2ff` | `#1d5cc8` |
+| Apoio | `#7de2d1` (verde-água) e `#b9a7ff` (violeta) | `#0a8478` e `#6847d6` |
 
-O tema claro deriva os mesmos papéis semânticos para `#F3F7FD`, `#E9F0F9`, branco e texto `#10203A`. Verde e roxo não são usados como destaque.
+Space Grotesk nos títulos, Inter no texto corrido e JetBrains Mono em metadados, atalhos e terminal. As fontes são servidas localmente em `public/fonts`. O fundo tem ruído sutil, halos radiais e uma grade que aparece com máscara, sem atrapalhar a leitura.
 
-## Tipografia
+## Layout e componentes
 
-- **Space Grotesk:** display, nomes, headings e números.
-- **Inter:** texto, controles e descrição.
-- **JetBrains Mono:** código, índices, metadados e terminal.
-
-Escala fluida com `clamp()`, `text-wrap: balance` em headings e medida limitada para leitura. Não se usam pesos de habilidade ou métricas arbitrárias.
-
-## Espaço e forma
-
-- Container máximo: 1320 px; 1420 px em telas muito largas.
-- Seções: 140 px desktop, 110 px notebook, 88/76 px mobile.
-- Grid editorial: 12 colunas; bento com spans 4, 5, 6, 7 e 8.
-- Raios: 8 px controles, 14 px cards, 22 px destaques.
-- Bordas: `rgba(96,165,250,.14)` e variação forte apenas em foco/hover.
+- O hero usa duas colunas (texto e composição visual) e passa para uma coluna abaixo de 900px. A composição tem retrato em cartão, cartão de código, chips flutuantes e órbita tracejada.
+- As seções usam `SectionHeading` com sobrancelha, índice, título, introdução e um slot de ação (contador de projetos ou fonte dos dados).
+- Os cards de projeto têm imagem ou visual abstrato com a cor da categoria, inclinação e holofote que seguem o ponteiro. O primeiro projeto ocupa a largura toda, com funcionalidades em destaque.
+- A gaveta de detalhes é um `<dialog>` com navegação anterior/próximo, links reais e fechamento por Esc.
+- O processo é um stepper vertical com abas, painel de detalhes e navegação por setas do teclado.
+- A stack é um explorador com abas por área e uma lista completa de ferramentas.
+- O painel do GitHub combina contadores animados, barra de linguagens com destaque no hover e o repositório atualizado mais recentemente.
+- O terminal tem comandos reais, histórico com setas, projetos clicáveis e atalhos rápidos.
+- A central de comandos (Ctrl+K) agrupa navegação, ações e projetos, com busca tolerante a acentos.
+- O rodapé tem uma chamada grande em gradiente, e-mail copiável e links de navegação.
 
 ## Movimento
 
-- Reveal: 700 ms, deslocamento de 24 px, executado uma vez por `IntersectionObserver`.
-- Hover: 180–300 ms e no máximo 5 px de deslocamento.
-- Drawer: 350 ms; palette: 220 ms.
-- `prefers-reduced-motion`: remove animações, transições e smooth scroll.
+As entradas usam `IntersectionObserver` (`useReveal`) e a propriedade `translate`, para não competir com `transform` dos cards. Os contadores usam `useCountUp`. A rede de partículas pausa quando sai da tela e desenha menos nós em telas pequenas. Todas as animações são desligadas ou reduzidas em `prefers-reduced-motion: reduce`.
 
 ## Acessibilidade
 
-- HTML semântico e um `h1` por página.
-- Skip link, foco visível, labels e regiões nomeadas.
-- `<dialog>` nativo para inert background, Escape e contenção de foco.
-- Command Palette com combobox/listbox, `aria-activedescendant` e setas.
-- Terminal usa `role=log`; projetos e contatos são botões/links reais.
-- Contraste validado automaticamente com axe-core nos principais estados.
-- Alvos de toque ampliados em mobile e ausência de overflow nos seis viewports testados.
+- Contraste verificado com axe nos temas claro e escuro.
+- Foco visível, atalho para o conteúdo, rótulos ARIA em botões icônicos e navegação por teclado em diálogos, paleta, abas e terminal.
+- Diálogos com `aria-labelledby`, foco preso e retorno ao elemento que os abriu.
+- Testes de layout garantem ausência de rolagem horizontal em 360, 390, 768, 1024, 1440 e 1920px.

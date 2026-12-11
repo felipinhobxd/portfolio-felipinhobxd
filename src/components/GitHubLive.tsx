@@ -1,62 +1,137 @@
+import { useState } from 'react';
+import type { ComponentType, SVGProps } from 'react';
 import { Activity, ArrowUpRight, GitFork, RefreshCw, Star } from 'lucide-react';
 import { Github } from './GithubIcon';
 import { useLanguage } from '../i18n';
 import type { GithubData } from '../types';
-import { aggregateLanguages, formatRepositoryDate, getGithubStats, GITHUB_PROFILE_URL } from '../lib/github';
-import { Reveal } from './Reveal';
+import { aggregateLanguages, formatRepositoryDate, getGithubStats } from '../lib/github';
+import { useCountUp } from '../hooks/useCountUp';
+import { useReveal } from '../hooks/useReveal';
 import { SectionHeading } from './SectionHeading';
 
 const languageColors: Record<string, string> = {
-  TypeScript: '#60A5FA', JavaScript: '#7DD3FC', Python: '#3B82F6', PLpgSQL: '#2563EB', Java: '#8AB4F8', CSS: '#60A5FA', HTML: '#7DD3FC',
+  TypeScript: '#6b9eee', JavaScript: '#d5b548', Python: '#50978b', PLpgSQL: '#ae87c5', Java: '#ba7648', CSS: '#ad91db', HTML: '#d28467',
 };
+
+function StatCard({ icon: Icon, value, label, index }: {
+  icon: ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
+  value: number;
+  label: string;
+  index: number;
+}) {
+  const revealRef = useReveal<HTMLDivElement>(index * 70);
+  const { ref: countRef, value: display } = useCountUp(value);
+
+  return (
+    <div className="stat-card" data-reveal ref={revealRef}>
+      <span className="stat-card__top"><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><Icon size={17} aria-hidden="true" /></span>
+      <strong ref={countRef}>{String(display).padStart(2, '0')}</strong>
+      <span className="stat-card__caption">{label}</span>
+    </div>
+  );
+}
 
 export function GitHubLive({ data }: { data: GithubData }) {
   const { language, t } = useLanguage();
+  const [hovered, setHovered] = useState<string | null>(null);
   const stats = getGithubStats(data.repos);
   const languages = aggregateLanguages(data.languages).slice(0, 6);
-  const recent = [...data.repos].filter((repo) => repo.name !== 'felipinhobxd').sort((a, b) => b.pushed_at.localeCompare(a.pushed_at)).slice(0, 3);
   const sourceLabel = data.source === 'live' ? t.github.live : data.source === 'cache' ? t.github.cache : data.source === 'fallback' ? t.github.fallback : t.github.loading;
+  const latestRepo = [...data.repos]
+    .filter((repo) => repo.name !== 'felipinhobxd')
+    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))[0];
+  const latestRef = useReveal<HTMLDivElement>(80);
 
   return (
     <section className="section github-section" id="github-data" aria-labelledby="github-title">
-      <div className="github-grid-bg" aria-hidden="true" />
       <div className="container">
-        <Reveal>
-          <SectionHeading
-            id="github-title"
-            kicker={t.github.kicker}
-            title={t.github.title}
-            intro={t.github.intro}
-            aside={<button className="data-source" type="button" onClick={data.refresh} disabled={data.refreshing} title={t.actions.refresh}><span className={`status-dot ${data.source === 'fallback' ? 'is-muted' : ''}`} /><span>{data.refreshing ? t.github.loading : sourceLabel}</span><RefreshCw size={14} className={data.refreshing ? 'is-spinning' : ''} aria-hidden="true" /></button>}
-          />
-        </Reveal>
+        <SectionHeading
+          id="github-title"
+          eyebrow={t.github.eyebrow}
+          index="05"
+          title={t.github.title}
+          intro={t.github.intro}
+          aside={(
+            <button className="data-source" type="button" onClick={data.refresh} disabled={data.refreshing} title={t.actions.refresh}>
+              <span className={`status-dot ${data.source === 'fallback' ? 'is-muted' : ''}`} aria-hidden="true" />
+              <span>{data.refreshing ? t.github.loading : sourceLabel}</span>
+              <RefreshCw size={14} className={data.refreshing ? 'is-spinning' : ''} aria-hidden="true" />
+            </button>
+          )}
+        />
+
         {data.error && <p className="data-error" role="status">{t.github.error}</p>}
+
         <div className="github-stats">
-          <Reveal delay={0}><div className="stat-card"><span><Github size={17} aria-hidden="true" />01</span><strong>{String(stats.repositories).padStart(2, '0')}</strong><p>{t.github.repositories}</p></div></Reveal>
-          <Reveal delay={70}><div className="stat-card"><span><Star size={17} aria-hidden="true" />02</span><strong>{String(stats.stars).padStart(2, '0')}</strong><p>{t.github.stars}</p></div></Reveal>
-          <Reveal delay={140}><div className="stat-card"><span><GitFork size={17} aria-hidden="true" />03</span><strong>{String(stats.forks).padStart(2, '0')}</strong><p>{t.github.forks}</p></div></Reveal>
-          <Reveal delay={210}><div className="stat-card stat-card--date"><span><Activity size={17} aria-hidden="true" />04</span><strong>{formatRepositoryDate(stats.latestPush, language)}</strong><p>{t.github.latest}</p></div></Reveal>
+          <StatCard icon={Github} value={stats.repositories} label={t.github.repositories} index={0} />
+          <StatCard icon={Star} value={stats.stars} label={t.github.stars} index={1} />
+          <StatCard icon={GitFork} value={stats.forks} label={t.github.forks} index={2} />
+          <div className="stat-card stat-card--date">
+            <span className="stat-card__top"><span aria-hidden="true">04</span><Activity size={17} aria-hidden="true" /></span>
+            <strong>{formatRepositoryDate(stats.latestPush, language)}</strong>
+            <span className="stat-card__caption">{t.github.latest}</span>
+          </div>
         </div>
+
         <div className="github-data-grid">
-          <Reveal className="language-panel">
-            <div className="panel-heading"><div><span>API / LANGUAGES</span><h3>{t.github.languages}</h3></div><Github size={20} strokeWidth={1.4} aria-hidden="true" /></div>
+          <div className="language-panel">
+            <div className="panel-heading">
+              <div>
+                <span className="panel-heading__eyebrow">{t.github.eyebrow}</span>
+                <h3>{t.github.languages}</h3>
+              </div>
+              <Github size={20} strokeWidth={1.4} aria-hidden="true" />
+            </div>
+
             <div className="language-chart">
               <div className="language-stacked-bar" role="img" aria-label={languages.map((item) => `${item.name}: ${item.percentage.toFixed(1)}%`).join(', ')}>
-                {languages.map((item) => <span key={item.name} style={{ width: `${item.percentage}%`, backgroundColor: languageColors[item.name] || '#12366A' }} />)}
+                {languages.map((item, index) => (
+                  <span
+                    key={item.name}
+                    className={hovered && hovered !== item.name ? 'is-dimmed' : ''}
+                    style={{ width: `${item.percentage}%`, backgroundColor: languageColors[item.name] || '#6b9eee', animationDelay: `${index * 80}ms` }}
+                  />
+                ))}
               </div>
-              <ul>{languages.map((item, index) => <li key={item.name}><span className="language-rank">0{index + 1}</span><i style={{ backgroundColor: languageColors[item.name] || '#12366A' }} /><strong>{item.name}</strong><span>{item.percentage.toFixed(1)}%</span></li>)}</ul>
+              <ul>
+                {languages.map((item) => (
+                  <li
+                    key={item.name}
+                    className={hovered === item.name ? 'is-active' : ''}
+                    onMouseEnter={() => setHovered(item.name)}
+                    onMouseLeave={() => setHovered(null)}
+                  >
+                    <i style={{ backgroundColor: languageColors[item.name] || '#6b9eee' }} aria-hidden="true" />
+                    <strong>{item.name}</strong>
+                    <span>{item.percentage.toFixed(1)}%</span>
+                  </li>
+                ))}
+              </ul>
             </div>
             <p className="panel-note">{t.github.languagesNote}</p>
-          </Reveal>
-          <Reveal className="recent-panel" delay={100}>
-            <div className="panel-heading"><div><span>API / RECENT</span><h3>{t.github.recent}</h3></div><Activity size={20} strokeWidth={1.4} aria-hidden="true" /></div>
-            <ul className="recent-repos">
-              {recent.map((repo) => <li key={repo.id}><a href={repo.html_url} target="_blank" rel="noreferrer"><span className="repo-indicator" aria-hidden="true" /><div><strong>{repo.name}</strong><span>{repo.language || 'Markdown'}{repo.fork ? ` · ${t.github.forkLabel}` : ''}</span></div><time dateTime={repo.pushed_at}>{formatRepositoryDate(repo.pushed_at, language)}</time><ArrowUpRight size={15} aria-hidden="true" /></a></li>)}
-            </ul>
-            <a className="text-link" href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer">{t.github.viewAll}<ArrowUpRight size={15} aria-hidden="true" /></a>
-          </Reveal>
+          </div>
+
+          {latestRepo && (
+            <div className="latest-repo" data-reveal ref={latestRef}>
+              <span className="latest-repo__eyebrow">{t.github.latestRepo}</span>
+              <h3>{latestRepo.name}</h3>
+              <p>{latestRepo.description || t.github.noDescription}</p>
+              <div className="latest-repo__meta">
+                <span>{t.github.pushed} {formatRepositoryDate(latestRepo.pushed_at, language)}</span>
+                {latestRepo.language && <span className="latest-repo__lang">{latestRepo.language}</span>}
+                <span><Star size={13} aria-hidden="true" />{latestRepo.stargazers_count}</span>
+              </div>
+              <a className="latest-repo__link" href={latestRepo.html_url} target="_blank" rel="noreferrer">
+                {t.github.openRepo}<ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          )}
         </div>
-        <p className="data-timestamp" aria-live="polite">{data.refreshing ? t.github.loading : `${sourceLabel} · ${data.updatedAt ? formatRepositoryDate(data.updatedAt, language) : ''}`}</p>
+
+        <div className="github-footer">
+          <p className="data-timestamp" aria-live="polite">{data.refreshing ? t.github.loading : `${sourceLabel} · ${data.updatedAt ? formatRepositoryDate(data.updatedAt, language) : ''}`}</p>
+          <a className="text-link" href="https://github.com/felipinhobxd?tab=repositories" target="_blank" rel="noreferrer">{t.github.viewAll}<ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
       </div>
     </section>
   );

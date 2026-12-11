@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config';
+import { loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
-  base: process.env.VITE_BASE_PATH || '/',
+  base: loadEnv(mode, process.cwd()).VITE_BASE_PATH || '/',
   build: {
     target: 'es2022',
     cssCodeSplit: true,
@@ -22,4 +23,4 @@ export default defineConfig({
     css: true,
     include: ['tests/unit/**/*.test.{ts,tsx}'],
   },
-});
+}));

@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { About } from './components/About';
+import { TechMarquee } from './components/TechMarquee';
 import { Projects } from './components/Projects';
-import { ProjectDialog } from './components/ProjectDialog';
-import { GitHubLive } from './components/GitHubLive';
+import { About } from './components/About';
+import { Process } from './components/Process';
 import { Technologies } from './components/Technologies';
+import { GitHubLive } from './components/GitHubLive';
 import { Activity } from './components/Activity';
 import { Terminal } from './components/Terminal';
+import { ProjectDialog } from './components/ProjectDialog';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
 import { ScrollUI } from './components/ScrollUI';
+import { Toast } from './components/Toast';
 import { useGithub } from './hooks/useGithub';
 import { useTheme } from './hooks/useTheme';
 import { useLanguage } from './i18n';
@@ -40,44 +43,33 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyboard);
   }, []);
 
-  useEffect(() => {
-    const siteUrl = import.meta.env.VITE_SITE_URL?.replace(/\/$/, '');
-    if (!siteUrl) return;
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = `${siteUrl}/`;
-    document.querySelector('meta[property="og:image"]')?.setAttribute('content', `${siteUrl}/og-image.png`);
-    document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', `${siteUrl}/og-image.png`);
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute('content', `${siteUrl}/`);
-  }, []);
-
   return (
     <>
       <a className="skip-link" href="#main-content">{t.skip}</a>
       <ScrollUI />
       <Header theme={theme} onToggleTheme={toggleTheme} onOpenPalette={() => { setSelectedProject(null); setPaletteOpen(true); }} />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero repos={github.repos.length} />
+        <TechMarquee />
+        <Projects onOpenProject={openProject} />
         <About />
-        <Projects repos={github.repos} onOpenProject={openProject} />
-        <GitHubLive data={github} />
+        <Process />
         <Technologies />
+        <GitHubLive data={github} />
         <Activity repos={github.repos} />
         <Terminal onOpenProject={openProject} />
       </main>
       <Footer />
-      {selectedProject && <ProjectDialog key={selectedProject.id} project={selectedProject} onClose={() => setSelectedProject(null)} />}
+      {selectedProject && (
+        <ProjectDialog
+          key={selectedProject.id}
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onNavigate={setSelectedProject}
+        />
+      )}
       {paletteOpen && <CommandPalette theme={theme} onClose={() => setPaletteOpen(false)} onToggleTheme={toggleTheme} onOpenProject={openProject} />}
+      <Toast />
     </>
   );
 }

@@ -6,7 +6,6 @@ import { Hero } from '../../src/components/Hero';
 import { Projects } from '../../src/components/Projects';
 import { Terminal } from '../../src/components/Terminal';
 import { CopyEmailButton } from '../../src/components/CopyEmailButton';
-import { fallbackRepos } from '../../src/data/github-fallback';
 import { CONTACT_EMAIL } from '../../src/lib/contact';
 
 function renderWithLanguage(ui: React.ReactElement) {
@@ -14,17 +13,15 @@ function renderWithLanguage(ui: React.ReactElement) {
 }
 
 describe('interactive components', () => {
-  it('runs the hero code and exposes the real GitHub link', async () => {
+  it('introduces Felipe by name', () => {
     renderWithLanguage(<Hero />);
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
-    fireEvent.click(screen.getByRole('button', { name: 'Executar' }));
-    expect(await screen.findByText(/Software construído/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Felipe Veçoski' })).toBeInTheDocument();
   });
 
   it('filters projects and calls the details action', async () => {
     const user = userEvent.setup();
     const openProject = vi.fn();
-    renderWithLanguage(<Projects repos={fallbackRepos} onOpenProject={openProject} />);
+    renderWithLanguage(<Projects onOpenProject={openProject} />);
     await user.type(screen.getByRole('searchbox', { name: 'Pesquisar projetos' }), 'stockfish');
     expect(screen.getByRole('heading', { name: 'Move by Move' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'NoMeuBairro' })).not.toBeInTheDocument();

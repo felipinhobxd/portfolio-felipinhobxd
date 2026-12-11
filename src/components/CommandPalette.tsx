@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpRight, Braces, Code2, CornerDownLeft, ExternalLink, FolderGit2, Home, Languages, Mail, Moon, Search, Sun, TerminalSquare, UserRound, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, Braces, Code2, Copy, CornerDownLeft, ExternalLink, FolderGit2, Home, Languages, Mail, Moon, Route, Search, Sun, TerminalSquare, UserRound, X } from 'lucide-react';
 import { Github } from './GithubIcon';
 import type { ComponentType, SVGProps } from 'react';
 import { useLanguage } from '../i18n';
 import { projects } from '../data/projects';
 import type { Project, Theme } from '../types';
 import { GITHUB_PROFILE_URL } from '../lib/github';
-import { CONTACT_EMAIL } from '../lib/contact';
+import { CONTACT_EMAIL, copyTextToClipboard } from '../lib/contact';
+import { notify } from '../lib/toast';
 
 interface CommandItem {
   id: string;
@@ -63,11 +64,12 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
   const items = useMemo<CommandItem[]>(() => {
     const navigation = [
       { id: 'top', label: 'Home', description: 'Felipe Veçoski', icon: Home },
-      { id: 'about', label: t.nav.about, description: t.about.kicker, icon: UserRound },
-      { id: 'projects', label: t.nav.projects, description: t.projects.kicker, icon: FolderGit2 },
-      { id: 'technologies', label: t.nav.stack, description: t.technologies.kicker, icon: Braces },
-      { id: 'activity', label: t.nav.activity, description: t.activity.kicker, icon: Code2 },
-      { id: 'terminal', label: 'Terminal', description: t.terminal.kicker, icon: TerminalSquare },
+      { id: 'about', label: t.nav.about, description: t.about.title, icon: UserRound },
+      { id: 'projects', label: t.nav.projects, description: t.projects.title, icon: FolderGit2 },
+      { id: 'process', label: t.nav.process, description: t.process.title, icon: Route },
+      { id: 'technologies', label: t.nav.stack, description: t.technologies.title, icon: Braces },
+      { id: 'activity', label: t.nav.activity, description: t.activity.title, icon: Code2 },
+      { id: 'terminal', label: 'Terminal', description: t.terminal.intro, icon: TerminalSquare },
     ].map((item): CommandItem => ({
       ...item,
       group: t.palette.navigation,
@@ -90,7 +92,7 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
         id: `demo-${project.id}`,
         label: `${t.actions.demo} — ${project.name}`,
         description: project.demo,
-        group: t.palette.actions,
+        group: t.palette.projects,
         keywords: `demo live ${project.repoName}`,
         icon: ExternalLink,
         action: () => openExternal(project.demo!),
@@ -99,11 +101,12 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
 
     const actions: CommandItem[] = [
       { id: 'github', label: t.actions.github, description: '@felipinhobxd', group: t.palette.actions, keywords: 'profile perfil repository repositório', icon: Github, action: () => openExternal(GITHUB_PROFILE_URL) },
-      { id: 'email', label: CONTACT_EMAIL, description: t.footer.contact, group: t.palette.actions, keywords: 'email e-mail contato contact mail', icon: Mail, action: () => { window.location.href = `mailto:${CONTACT_EMAIL}`; } },
+      { id: 'email', label: CONTACT_EMAIL, description: t.footer.title, group: t.palette.actions, keywords: 'email e-mail contato contact mail', icon: Mail, action: () => { window.location.href = `mailto:${CONTACT_EMAIL}`; } },
+      { id: 'copy-email', label: t.palette.copyEmail, description: CONTACT_EMAIL, group: t.palette.actions, keywords: 'copiar clipboard email e-mail', icon: Copy, action: () => { void copyTextToClipboard(CONTACT_EMAIL).then((copied) => { if (copied) notify(t.palette.emailCopied); }); } },
       { id: 'theme', label: theme === 'dark' ? t.palette.light : t.palette.dark, description: t.actions.theme, group: t.palette.actions, keywords: 'dark light tema claro escuro', icon: theme === 'dark' ? Sun : Moon, action: onToggleTheme },
       { id: 'language', label: language === 'pt-BR' ? t.palette.english : t.palette.portuguese, description: 'Português / English', group: t.palette.actions, keywords: 'idioma language english português pt en', icon: Languages, action: () => setLanguage(language === 'pt-BR' ? 'en' : 'pt-BR') },
     ];
-    return [...navigation, ...projectCommands, ...actions];
+    return [...navigation, ...actions, ...projectCommands];
   }, [language, onOpenProject, onToggleTheme, setLanguage, t, theme]);
 
   const filtered = useMemo(() => {

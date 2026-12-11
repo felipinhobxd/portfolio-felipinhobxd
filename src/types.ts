@@ -3,17 +3,13 @@ export type Theme = 'dark' | 'light';
 export type Localized = Record<Language, string>;
 
 export type ProjectCategory = 'web' | 'desktop' | 'android' | 'automation' | 'studies';
-export type PreviewKind = 'chess' | 'community' | 'overlay' | 'controller' | 'auction' | 'characters' | 'website' | 'code' | 'logic';
-export type ProjectSize = 'hero' | 'large' | 'medium' | 'compact';
 
 export interface Project {
   id: string;
   repoName: string;
   name: string;
-  number: string;
   categories: ProjectCategory[];
-  size: ProjectSize;
-  preview: PreviewKind;
+  screenshot?: { file: string; alt: Localized };
   description: Localized;
   overview: Localized;
   problem: Localized;

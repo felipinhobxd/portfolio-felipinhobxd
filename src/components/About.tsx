@@ -1,42 +1,71 @@
-import { Boxes, Cpu, GitBranch, ScanSearch, Telescope, UserRound } from 'lucide-react';
+import { ArrowUpRight, Blocks, FlaskConical, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../i18n';
-import { Reveal } from './Reveal';
+import { GITHUB_PROFILE_URL } from '../lib/github';
+import { useReveal } from '../hooks/useReveal';
+import { Github } from './GithubIcon';
 import { SectionHeading } from './SectionHeading';
 
-const icons = [UserRound, Boxes, Cpu, GitBranch, Telescope];
+const principleIcons = [Blocks, FlaskConical, GraduationCap];
+
+function Principle({ title, text, index }: { title: string; text: string; index: number }) {
+  const ref = useReveal<HTMLLIElement>(index * 90);
+  const Icon = principleIcons[index] ?? Blocks;
+  return (
+    <li className="principle" data-reveal ref={ref}>
+      <span className="principle__icon"><Icon size={18} strokeWidth={1.6} aria-hidden="true" /></span>
+      <span className="principle__index" aria-hidden="true">0{index + 1}</span>
+      <h4>{title}</h4>
+      <p>{text}</p>
+    </li>
+  );
+}
 
 export function About() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
+  const cardRef = useReveal<HTMLElement>(0);
+  const copyRef = useReveal<HTMLDivElement>(80);
+
   return (
     <section className="section about-section" id="about" aria-labelledby="about-title">
-      <div className="container">
-        <Reveal>
-          <SectionHeading id="about-title" kicker={t.about.kicker} title={t.about.title} intro={t.about.intro} />
-        </Reveal>
-        <div className="about-grid">
-          {t.about.blocks.map((block, index) => {
-            const Icon = icons[index];
-            return (
-              <Reveal key={block.number} className={`about-card about-card--${index + 1}`} delay={index * 70}>
-                <article>
-                  <div className="about-card__top"><span>{block.number}</span><Icon size={20} strokeWidth={1.5} aria-hidden="true" /></div>
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
-                  {index === 0 && <div className="about-signature" aria-hidden="true">FV<span>—</span>dev</div>}
-                  {index === 2 && (
-                    <ul className="interest-tags" aria-label="Interesses">
-                      {(language === 'pt-BR' ? ['Software', 'Algoritmos', 'Automação', 'Hardware', 'Xadrez'] : ['Software', 'Algorithms', 'Automation', 'Hardware', 'Chess']).map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                  )}
-                </article>
-              </Reveal>
-            );
-          })}
-          <Reveal className="about-principle" delay={350}>
-            <div><ScanSearch size={24} strokeWidth={1.4} aria-hidden="true" /><span>{t.about.principle}</span></div>
-            <p>{t.about.principleText}</p>
-            <div className="principle-track" aria-hidden="true"><span /><span /><span /><span /></div>
-          </Reveal>
+      <div className="container about-layout">
+        <aside className="about-card" data-reveal ref={cardRef}>
+          <div className="about-card__glow" aria-hidden="true" />
+          <div className="about-card__head">
+            <span className="about-card__avatar">
+              <img src={`${import.meta.env.BASE_URL}avatar.png`} width="76" height="76" loading="lazy" alt="" />
+            </span>
+            <div>
+              <strong>Felipe Veçoski</strong>
+              <span>@felipinhobxd</span>
+            </div>
+          </div>
+          <p className="about-card__role">{t.hero.badge}</p>
+          <p className="about-card__label">{t.about.factsTitle}</p>
+          <dl className="about-facts">
+            {t.about.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a className="about-card__link" href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer">
+            <Github size={17} aria-hidden="true" />
+            <span>github.com/felipinhobxd</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </aside>
+
+        <div className="about-copy" data-reveal ref={copyRef}>
+          <SectionHeading id="about-title" eyebrow={t.about.eyebrow} index="02" title={t.about.title} />
+          {t.about.paragraphs.map((paragraph) => <p key={paragraph} className="about-paragraph">{paragraph}</p>)}
+
+          <h3 className="about-subtitle">{t.about.principlesTitle}</h3>
+          <ul className="principles">
+            {t.about.principles.map((principle, index) => (
+              <Principle key={principle.title} title={principle.title} text={principle.text} index={index} />
+            ))}
+          </ul>
         </div>
       </div>
     </section>

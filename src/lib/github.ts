@@ -34,12 +34,17 @@ export function formatRepositoryDate(value: string | null, language: Language) {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return new Intl.DateTimeFormat(language === 'pt-BR' ? 'pt-BR' : 'en-US', {
+  const parts = new Intl.DateTimeFormat(language === 'pt-BR' ? 'pt-BR' : 'en-US', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
     timeZone: 'UTC',
-  }).format(date);
+  }).formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? '';
+  const day = part('day');
+  const month = part('month').replace('.', '');
+  const year = part('year');
+  return language === 'pt-BR' ? `${day} ${month} ${year}` : `${month} ${day}, ${year}`;
 }
 
 export function isGithubRepoList(value: unknown): value is GithubRepo[] {

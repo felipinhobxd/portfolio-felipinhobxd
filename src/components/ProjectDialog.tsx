@@ -1,13 +1,23 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Check, ExternalLink, Layers3, Lightbulb, ListChecks, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ExternalLink, Layers3, Lightbulb, ListChecks, X } from 'lucide-react';
 import { Github } from './GithubIcon';
 import { useLanguage } from '../i18n';
 import type { Project } from '../types';
-import { ProjectPreview } from './ProjectPreview';
+import { categoryLabels, projects } from '../data/projects';
+import { ProjectScreenshot } from './ProjectScreenshot';
 
-export function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+export function ProjectDialog({ project, onClose, onNavigate }: {
+  project: Project;
+  onClose: () => void;
+  onNavigate?: (project: Project) => void;
+}) {
   const { language, t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const index = projects.findIndex((item) => item.id === project.id);
+  const previous = index > 0 ? projects[index - 1] : projects[projects.length - 1];
+  const next = index < projects.length - 1 ? projects[index + 1] : projects[0];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -16,6 +26,7 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
+    if (panelRef.current) panelRef.current.scrollTop = 0;
     return () => {
       document.body.style.overflow = previousOverflow;
       if (dialog.open) dialog.close();
@@ -32,24 +43,38 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
-      <div className="project-dialog__panel">
+      <div className="project-dialog__panel" ref={panelRef}>
         <div className="dialog-topbar">
-          <span className="dialog-index">PROJECT / {project.number}</span>
-          <button className="icon-button dialog-close" type="button" onClick={onClose} aria-label={t.dialog.close} autoFocus><X size={20} aria-hidden="true" /></button>
+          <span className="dialog-topbar__status"><i className="status-dot" aria-hidden="true" />{project.status[language]}</span>
+          <div className="dialog-topbar__actions">
+            <span className="dialog-topbar__counter">{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+            <button className="icon-button dialog-close" type="button" onClick={onClose} aria-label={t.dialog.close} autoFocus>
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
         </div>
-        <div className="dialog-hero">
+
+        <div className={`dialog-hero${project.screenshot ? ' dialog-hero--with-image' : ''}`}>
           <div>
-            <div className="project-categories">{project.categories.slice(0, 3).map((category) => <span key={category}>{category}</span>)}</div>
+            <div className="project-categories">
+              {project.categories.slice(0, 3).map((category) => <span key={category}>{categoryLabels[category][language]}</span>)}
+            </div>
             <h2 id="project-dialog-title">{project.name}</h2>
-            <p className="dialog-repo-name">{project.repoName}</p>
             <p id="project-dialog-description" className="dialog-lead">{project.description[language]}</p>
             <div className="dialog-actions">
-              {project.demo && <a className="button button-primary" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" />{t.actions.demo}<ArrowUpRight size={14} aria-hidden="true" /></a>}
-              <a className="button button-secondary" href={project.repo} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />{t.actions.repository}<ArrowUpRight size={14} aria-hidden="true" /></a>
+              {project.demo && (
+                <a className="button button-primary" href={project.demo} target="_blank" rel="noreferrer">
+                  <ExternalLink size={16} aria-hidden="true" />{t.actions.demo}<ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+              <a className="button button-ghost" href={project.repo} target="_blank" rel="noreferrer">
+                <Github size={16} aria-hidden="true" />{t.actions.repository}<ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <div className="dialog-preview"><ProjectPreview kind={project.preview} /><span>{t.projects.preview}</span></div>
+          {project.screenshot && <div className="dialog-preview"><ProjectScreenshot project={project} /></div>}
         </div>
+
         <div className="dialog-content">
           <section className="dialog-overview">
             <p className="dialog-label"><Layers3 size={16} aria-hidden="true" />{t.dialog.overview}</p>
@@ -65,7 +90,7 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
           </section>
           <section className="dialog-technical">
             <p className="dialog-label">{t.dialog.technical}</p>
-            <ol>{project.technical[language].map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ol>
+            <ol>{project.technical[language].map((item, itemIndex) => <li key={item}><span>0{itemIndex + 1}</span>{item}</li>)}</ol>
           </section>
           <section className="dialog-technologies">
             <p className="dialog-label">{t.dialog.technologies}</p>
@@ -73,9 +98,19 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
           </section>
           {project.credit && <aside className="dialog-credit"><strong>{t.dialog.credit}</strong><p>{project.credit[language]}</p></aside>}
         </div>
+
         <div className="dialog-footer">
-          <span>{project.status[language]}</span>
           <a href={project.repo} target="_blank" rel="noreferrer">github.com/felipinhobxd/{project.repoName}<ArrowUpRight size={14} aria-hidden="true" /></a>
+          {onNavigate && (
+            <div className="dialog-nav">
+              <button type="button" className="dialog-nav__button" onClick={() => onNavigate(previous)} aria-label={`${t.actions.previous}: ${previous.name}`}>
+                <ArrowLeft size={16} aria-hidden="true" /><span>{previous.name}</span>
+              </button>
+              <button type="button" className="dialog-nav__button" onClick={() => onNavigate(next)} aria-label={`${t.actions.next}: ${next.name}`}>
+                <span>{next.name}</span><ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </dialog>

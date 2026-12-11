@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { ArrowUpRight, ChevronRight, CircleHelp, Mail, RotateCcw, TerminalSquare } from 'lucide-react';
 import { Github } from './GithubIcon';
 import { CopyEmailButton } from './CopyEmailButton';
@@ -6,10 +7,10 @@ import { CONTACT_EMAIL } from '../lib/contact';
 import { useLanguage } from '../i18n';
 import { projects } from '../data/projects';
 import { technologyGroups } from '../data/technologies';
-import type { Project } from '../types';
+import type { Language, Project } from '../types';
 import { executeTerminalCommand } from '../lib/terminal';
 import { GITHUB_PROFILE_URL } from '../lib/github';
-import { Reveal } from './Reveal';
+import { useReveal } from '../hooks/useReveal';
 import { SectionHeading } from './SectionHeading';
 
 interface TerminalEntry {
@@ -18,21 +19,29 @@ interface TerminalEntry {
   text: string;
 }
 
+function buildHelp(language: Language) {
+  return language === 'pt-BR'
+    ? 'Comandos disponíveis:\n  help       lista comandos\n  about      apresenta Felipe e abre a seção\n  projects   lista projetos clicáveis\n  skills     mostra tecnologias verificadas\n  github     abre o perfil no GitHub\n  contact    mostra o canal de contato\n  clear      limpa o terminal'
+    : 'Available commands:\n  help       list commands\n  about      introduce Felipe and open the section\n  projects   list clickable projects\n  skills     show verified technologies\n  github     open GitHub profile\n  contact    show contact channel\n  clear      clear the terminal';
+}
+
 export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) => void }) {
   const { language, t } = useLanguage();
-  const [entries, setEntries] = useState<TerminalEntry[]>([{ id: 0, type: 'output', text: t.terminal.welcome }]);
+  const [entries, setEntries] = useState<TerminalEntry[]>(() => [
+    { id: 0, type: 'output', text: t.terminal.welcome },
+    { id: -1, type: 'output', text: buildHelp(language) },
+  ]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const nextId = useRef(1);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const shellRef = useReveal<HTMLDivElement>(40);
 
   const messages = useMemo(() => ({
-    help: language === 'pt-BR'
-      ? 'Comandos disponíveis:\n  help       lista comandos\n  about      apresenta Felipe e abre a seção\n  projects   lista projetos clicáveis\n  skills     mostra tecnologias verificadas\n  github     abre o perfil no GitHub\n  contact    mostra o canal de contato\n  clear      limpa o terminal'
-      : 'Available commands:\n  help       list commands\n  about      introduce Felipe and open the section\n  projects   list clickable projects\n  skills     show verified technologies\n  github     open GitHub profile\n  contact    show contact channel\n  clear      clear the terminal',
-    about: t.about.blocks[0].text,
+    help: buildHelp(language),
+    about: t.about.paragraphs[0],
     projects: language === 'pt-BR' ? 'Selecione um projeto para abrir seus detalhes:' : 'Select a project to open its details:',
     skills: technologyGroups.map((group) => `${group.title[language]}: ${group.items.map((item) => item.name).join(', ')}`).join('\n'),
     github: language === 'pt-BR' ? 'Abrindo github.com/felipinhobxd em uma nova aba…' : 'Opening github.com/felipinhobxd in a new tab…',
@@ -65,7 +74,7 @@ export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) 
     }
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowUp') {
       event.preventDefault();
       if (!history.length) return;
@@ -84,17 +93,49 @@ export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) 
   return (
     <section className="section terminal-section" id="terminal" aria-labelledby="terminal-title">
       <div className="container">
-        <Reveal><SectionHeading id="terminal-title" kicker={t.terminal.kicker} title={t.terminal.title} intro={t.terminal.intro} /></Reveal>
-        <Reveal className="terminal-shell" delay={100}>
-          <div className="terminal-topbar"><div className="window-dots" aria-hidden="true"><span /><span /><span /></div><span><TerminalSquare size={14} aria-hidden="true" />felipe@portfolio: ~/explore</span><button className="icon-button" type="button" onClick={() => setEntries([])} aria-label={t.terminal.clearLabel} title={t.terminal.clearLabel}><RotateCcw size={15} aria-hidden="true" /></button></div>
+        <SectionHeading id="terminal-title" eyebrow={t.terminal.eyebrow} index="07" title={t.terminal.title} intro={t.terminal.intro} />
+
+        <div className="terminal-shell" data-reveal ref={shellRef}>
+          <div className="terminal-topbar">
+            <div className="window-dots" aria-hidden="true"><span /><span /><span /></div>
+            <span className="terminal-topbar__title"><TerminalSquare size={14} aria-hidden="true" />felipe@portfolio: ~/explore</span>
+            <div className="terminal-topbar__actions">
+              <span className="terminal-status"><i aria-hidden="true" />online</span>
+              <button className="icon-button" type="button" onClick={() => setEntries([])} aria-label={t.terminal.clearLabel} title={t.terminal.clearLabel}>
+                <RotateCcw size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
           <div className="terminal-body" onClick={(event) => { if (!(event.target as HTMLElement).closest('button, a')) inputRef.current?.focus(); }}>
             <div className="terminal-log" ref={logRef} role="log" aria-live="polite" aria-label={t.terminal.history}>
               {entries.map((entry) => (
                 <div key={entry.id} className={`terminal-entry terminal-entry--${entry.type}`}>
-                  {entry.type === 'command' ? <><span className="terminal-prompt">felipe@fv <b>~</b> $</span><code>{entry.text}</code></> : <div className="terminal-output"><span>{entry.text}</span>
-                    {entry.type === 'projects' && <div className="terminal-projects">{projects.map((project) => <button key={project.id} type="button" onClick={() => onOpenProject(project)}><ChevronRight size={13} aria-hidden="true" /><span>{project.name}</span><small>{project.repoName}</small><ArrowUpRight size={13} aria-hidden="true" /></button>)}</div>}
-                    {entry.type === 'contact' && <div className="terminal-contact-links"><a href={`mailto:${CONTACT_EMAIL}`}><Mail size={14} aria-hidden="true" />{CONTACT_EMAIL}<ArrowUpRight size={13} aria-hidden="true" /></a><CopyEmailButton compact /><a href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer"><Github size={14} aria-hidden="true" />github.com/felipinhobxd<ArrowUpRight size={13} aria-hidden="true" /></a></div>}
-                  </div>}
+                  {entry.type === 'command' ? (
+                    <><span className="terminal-prompt">felipe@fv <b>~</b> $</span><code>{entry.text}</code></>
+                  ) : (
+                    <div className="terminal-output">
+                      <span>{entry.text}</span>
+                      {entry.type === 'projects' && (
+                        <div className="terminal-projects">
+                          {projects.map((project) => (
+                            <button key={project.id} type="button" onClick={() => onOpenProject(project)}>
+                              <ChevronRight size={13} aria-hidden="true" />
+                              <span>{project.name}</span>
+                              <small>{project.repoName}</small>
+                              <ArrowUpRight size={13} aria-hidden="true" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      {entry.type === 'contact' && (
+                        <div className="terminal-contact-links">
+                          <a href={`mailto:${CONTACT_EMAIL}`}><Mail size={14} aria-hidden="true" />{CONTACT_EMAIL}<ArrowUpRight size={13} aria-hidden="true" /></a>
+                          <CopyEmailButton compact />
+                          <a href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer"><Github size={14} aria-hidden="true" />github.com/felipinhobxd<ArrowUpRight size={13} aria-hidden="true" /></a>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -104,8 +145,11 @@ export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) 
               <button type="submit" aria-label={t.terminal.execute}><ChevronRight size={18} aria-hidden="true" /></button>
             </form>
           </div>
-          <div className="terminal-quick"><span><CircleHelp size={13} aria-hidden="true" />{t.terminal.quick}</span><div>{['help', 'projects', 'skills', 'contact'].map((command) => <button key={command} type="button" onClick={() => { runCommand(command); inputRef.current?.focus(); }}>{command}</button>)}</div></div>
-        </Reveal>
+          <div className="terminal-quick">
+            <span><CircleHelp size={13} aria-hidden="true" />{t.terminal.quick}</span>
+            <div>{['help', 'projects', 'skills', 'contact'].map((command) => <button key={command} type="button" onClick={() => { runCommand(command); inputRef.current?.focus(); }}>{command}</button>)}</div>
+          </div>
+        </div>
       </div>
     </section>
   );

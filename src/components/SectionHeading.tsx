@@ -1,10 +1,25 @@
 import type { ReactNode } from 'react';
+import { useReveal } from '../hooks/useReveal';
 
-export function SectionHeading({ id, kicker, title, intro, aside }: { id?: string; kicker: string; title: string; intro?: string; aside?: ReactNode }) {
+export function SectionHeading({ id, eyebrow, index, title, intro, aside }: {
+  id?: string;
+  eyebrow?: string;
+  index?: string;
+  title: string;
+  intro?: string;
+  aside?: ReactNode;
+}) {
+  const ref = useReveal<HTMLDivElement>();
+
   return (
-    <div className="section-heading">
-      <div>
-        <p className="kicker"><span aria-hidden="true" />{kicker}</p>
+    <div className="section-heading" data-reveal ref={ref}>
+      <div className="section-heading__main">
+        {eyebrow && (
+          <p className="eyebrow">
+            {index && <span className="eyebrow__index">{index}</span>}
+            <span>{eyebrow}</span>
+          </p>
+        )}
         <h2 id={id}>{title}</h2>
         {intro && <p className="section-intro">{intro}</p>}
       </div>

@@ -1,236 +1,71 @@
-<p align="center">
-  <img src="public/favicon.svg" alt="Felipe Veçoski Logo" width="96" height="96" />
-</p>
+# Felipe Veçoski — Portfólio
 
-<h1 align="center">Felipe Veçoski — Portfólio</h1>
+Sou estudante de Desenvolvimento de Sistemas e uso este site para reunir o que venho criando, de análise de xadrez a ferramentas para lives. O portfólio é uma SPA em React com versões em português e inglês, temas claro e escuro e uma camada de interação pensada para explorar o conteúdo sem perder o foco no que importa: os projetos.
 
-<p align="center">
-  <strong>Portfólio pessoal bilíngue</strong> de <strong>Felipe Veçoski</strong>, estudante de Desenvolvimento de Sistemas.<br>
-  Uma experiência editorial em <em>Midnight Blue</em> com projetos reais, integração pública com GitHub, terminal funcional e Command Palette.
-</p>
+![Página inicial escura com o nome Felipe Veçoski em gradiente, texto digitado, retrato ilustrado e estatísticas dos projetos](docs/screenshots/home.webp)
 
-<p align="center">
-  <!-- Badges -->
-  <a href="https://github.com/felipinhobxd/portfolio-felipinhobxd/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/felipinhobxd/portfolio-felipinhobxd/ci.yml?label=CI&logo=githubactions&style=flat-square" /></a>
-  <a href="https://github.com/felipinhobxd/portfolio-felipinhobxd/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/felipinhobxd/portfolio-felipinhobxd?style=flat-square" /></a>
-  <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6.0-blue?logo=typescript&logoColor=white&style=flat-square" /></a>
-  <a href="https://react.dev/"><img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=flat-square" /></a>
-  <a href="https://vitejs.dev/"><img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=flat-square" /></a>
-  <a href="https://playwright.dev/"><img alt="Playwright" src="https://img.shields.io/badge/Playwright-1.66-2EAD33?logo=playwright&logoColor=white&style=flat-square" /></a>
-  <a href="https://vitest.dev/"><img alt="Vitest" src="https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white&style=flat-square" /></a>
-  <a href="https://axe-core.org/"><img alt="axe-core" src="https://img.shields.io/badge/axe--core-4.14-8A2BE2?logo=axe&logoColor=white&style=flat-square" /></a>
-  <a href="https://vercel.com/"><img alt="Deploy Vercel" src="https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel&logoColor=white&style=flat-square" /></a>
-  <a href="https://pages.github.com/"><img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-ready-222?logo=github&logoColor=white&style=flat-square" /></a>
-</p>
+## O que tem no site
 
----
+- Abertura com rede de partículas em canvas, título em gradiente, texto digitado, retrato em cartão e um cartão de código com a stack.
+- Busca de projetos por nome, descrição ou tecnologia, filtros por categoria e um card de destaque com funcionalidades principais.
+- Gaveta de detalhes com visão geral, problema, funcionalidades, decisões técnicas, tecnologias e links, navegável pelos projetos anteriores e seguintes.
+- Processo de trabalho em quatro etapas, com abas acessíveis por teclado.
+- Explorador de stack com abas por área e a lista completa de ferramentas usadas.
+- Painel do GitHub com repositórios, estrelas, forks, distribuição de linguagens e último push. Os dados vêm da API pública, com cache local e uma cópia verificada para quando a API não responde.
+- Linha do tempo de atividade e um terminal funcional com `help`, `about`, `projects`, `skills`, `github`, `contact` e `clear`.
+- Central de comandos em **Ctrl+K** ou **⌘K**, progresso de leitura, botão de voltar ao topo, cópia do e-mail e notificações.
+- Animações de entrada, inclinação e holofote nos cards, contadores animados e marquee de tecnologias, sempre respeitando `prefers-reduced-motion`.
+- Acessibilidade verificada com axe (WCAG A/AA) nos dois temas, na gaveta, na paleta e no menu mobile.
 
-## ✨ Destaques
+## Projetos
 
-| Funcionalidade | Descrição |
-|---|---|
-| **Bento Grid** | 6 projetos em destaque + área separada de Estudos, spans 4–8 colunas |
-| **Project Drawer** | `<dialog>` nativo com visão geral, problema, features, stack, créditos |
-| **GitHub Live** | API pública, cache 6h no `localStorage`, fallback estático verificado |
-| **Terminal** | `help`, `about`, `projects`, `skills`, `github`, `contact`, `clear`, histórico |
-| **Command Palette** | <kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>⌘</kbd>+<kbd>K</kbd>, busca, setas, ações |
-| **Busca & Filtros** | Instantânea + categorias Web, Desktop, Android, Automação, Estudos |
-| **i18n** | Português 🇧🇷 / English 🇺🇸 persistente |
-| **Tema** | Dark 🌙 / Light ☀️ persistente, `prefers-color-scheme` |
-| **Acessibilidade** | Skip link, foco visível, `aria-*`, `<dialog>`, `prefers-reduced-motion` |
-| **SEO** | Meta PT/EN, Open Graph, Twitter Cards, sitemap, robots, canonical |
-| **Fonts** | Space Grotesk, Inter, JetBrains Mono — WOFF2 local, licenças OFL |
+| Projeto | O que faz | Links |
+| --- | --- | --- |
+| Move by Move | Revisa partidas de xadrez com Stockfish no navegador. | [Demo](https://freechessanalysis.vercel.app/) · [Código](https://github.com/felipinhobxd/FreeChessAnalysis) |
+| NoMeuBairro | Reúne relatos comunitários e um mapa dos bairros de Curitiba. | [Demo](https://nomeubairro.vercel.app/) · [Código](https://github.com/felipinhobxd/NoMeuBairro) |
+| Síndrome Chat Overlay | Mostra o chat de uma live em uma sobreposição para Windows e Android. | [Código](https://github.com/felipinhobxd/Sindrome-Chat-Overlay) |
+| ChatPlays | Converte mensagens do chat em comandos para jogos. | [Código](https://github.com/felipinhobxd/ChatPlays) |
+| Leilão Pokémon | Organiza leilões de cartas e automatiza avisos pelo WhatsApp. | [Painel](https://leilaopokemon.vercel.app/) · [Código](https://github.com/felipinhobxd/leilao-Pokemon) |
+| ChatDeusApp | Usa mensagens e voz do chat para animar personagens em lives. | [Código](https://github.com/felipinhobxd/ChatDeusApp) |
 
----
+As imagens de Move by Move e NoMeuBairro foram capturadas nas demos públicas. Os demais projetos usam um visual abstrato com a cor e o ícone da categoria. O portfólio reúne seis projetos autorais em destaque, além de estudos e experimentos listados na página.
 
-## 🖼️ Capturas de Tela
+## Capturas do portfólio
 
-| Tema Escuro | Tema Claro |
-|---|---|
-| ![Home Dark](docs/screenshots/home-dark.png) | ![Home Light](docs/screenshots/home-light.png) |
+![Seção de projetos no tema claro, com filtros, busca e o card em destaque do Move by Move](docs/screenshots/projects.webp)
 
-| Projetos | Terminal | Command Palette |
-|---|---|---|
-| ![Projects](docs/screenshots/projects.png) | ![Terminal](docs/screenshots/terminal.png) | ![Palette](docs/screenshots/palette.png) |
+| Página inicial no celular | Detalhes do NoMeuBairro |
+| --- | --- |
+| <img src="docs/screenshots/mobile.webp" width="270" alt="Página inicial no celular com o nome, o texto digitado, os botões e as estatísticas"> | <img src="docs/screenshots/details.webp" width="600" alt="Gaveta de detalhes do NoMeuBairro aberta, com links, captura do mapa e informações técnicas"> |
 
-| Mobile Nav | Project Drawer |
-|---|---|
-| ![Mobile](docs/screenshots/mobile-nav.png) | ![Drawer](docs/screenshots/drawer.png) |
+## Rodar localmente
 
----
+Use Node.js 24 e npm. O site é feito com React, TypeScript, Vite e CSS.
 
-## 🏗️ Stack
-
-| Camada | Tecnologias |
-|---|---|
-| **Runtime** | Vite 8, React 19, TypeScript 6 |
-| **Estilo** | CSS moderno, Grid 12-col, tokens, `clamp()` |
-| **Dados** | GitHub API pública, cache `localStorage` 6h, fallback estático |
-| **Qualidade** | Vitest + RTL (26), Playwright (15), axe-core (WCAG A/AA), ESLint, tsc strict |
-| **Deploy** | Build estático → Vercel ou GitHub Pages |
-| **Fonts** | Space Grotesk, Inter, JetBrains Mono — WOFF2 local (OFL) |
-
----
-
-## 🚀 Executar Localmente
-
-**Requisitos:** Node.js ≥ 20.19 (recomendado 24+), npm.
-
-```bash
-# Instala dependências exatas do lockfile
+```sh
 npm ci
-
-# Dev server com HMR
 npm run dev
-# → http://localhost:5173
 ```
 
-### Build & Preview de Produção
+Abra [localhost:5173](http://localhost:5173/). Rode `npm run check` para validar tipos, lint, testes unitários e build. Para os testes de navegador e acessibilidade, instale o Chromium na primeira vez.
 
-```bash
-# Build otimizado + geração de SEO (sitemap, robots, canonical, OG)
-npm run build
-
-# Preview do build final
-npm run preview
-# → http://127.0.0.1:4173
+```sh
+npx playwright install chromium
+npm run test:e2e
 ```
 
-> O script `postbuild` roda `scripts/generate-seo.mjs` automaticamente.  
-> `VITE_SITE_URL` define URLs absolutas no sitemap/canonical/OG.  
-> `VITE_BASE_PATH` ajusta o base path (ex.: `/portfolio-felipinhobxd/` no GitHub Pages).
+O build estático fica em `dist/`. Para publicação, configure `VITE_SITE_URL` com a origem HTTPS do site. Use `VITE_BASE_PATH` se ele ficar em um subdiretório, como `/portfolio-felipinhobxd/` no GitHub Pages. O arquivo [`.env.example`](.env.example) mostra as duas opções. Os dados públicos do GitHub são consultados sem token e têm uma cópia local para quando a API estiver indisponível.
 
----
+As capturas de iteração e as imagens do README podem ser geradas com o servidor de desenvolvimento em execução:
 
-## ✅ Verificações (Quality Gate)
-
-```bash
-# Tipo + Lint + Unit + Build (usado no CI)
-npm run check
-
-# Individualmente
-npm run typecheck   # tsc --noEmit
-npm run lint        # ESLint
-npm run test        # Vitest (26 testes)
-npm run test:watch  # Vitest watch mode
-
-# E2E + Acessibilidade
-npx playwright install chromium   # primeira vez
-npm run test:e2e                  # 15 fluxos reais no Chromium
-npm run test:a11y                 # axe-core nos estados principais
+```sh
+node scripts/capture.mjs 5193 dark
+node scripts/capture-docs.mjs 5193
 ```
 
-### Cobertura Atual
+## Sobre o repositório
 
-| Suite | Testes | Status |
-|---|---|---|
-| Unit (Vitest + RTL) | 26 | ✅ |
-| E2E (Playwright) | 15 | ✅ |
-| Acessibilidade (axe-core) | 3 cenários × 2 temas | ✅ WCAG A/AA |
-| Lint | 0 warnings | ✅ |
-| TypeScript | Strict, noEmit | ✅ |
-
----
-
-## 🌐 Publicação
-
-### Vercel (Recomendado)
-
-1. Importe o repositório no painel da Vercel
-2. **Build Command:** `npm run build`  
-   **Output Directory:** `dist`
-3. Configure `VITE_SITE_URL=https://seu-dominio.dev` (sem barra final)
-4. Deploy — pronto.
-
-### GitHub Pages
-
-```bash
-# Build com base path do repositório
-VITE_BASE_PATH=/portfolio-felipinhobxd/ npm run build
-
-# Publique a pasta dist/ via Settings → Pages → GitHub Actions
-# Ou use um workflow (ex.: peaceiris/actions-gh-pages)
-```
-
-> O projeto usa **navegação por âncoras** (`#about`, `#projects`…), sem rotas SPA adicionais.
-
----
-
-## 🔧 Configuração (`.env.local`)
-
-Copie `.env.example` → `.env.local` **apenas se precisar sobrescrever**.
-
-| Variável | Obrigatória? | Uso |
-|---|---|---|
-| `VITE_SITE_URL` | Só após ter domínio | Canonical, OG absolute URLs, sitemap |
-| `VITE_BASE_PATH` | Não | `/` (Vercel) ou `/repo-name/` (GH Pages) |
-
-```env
-# Exemplo — NÃO use esta URL, coloque a sua
-VITE_SITE_URL=https://felipevecoski.dev
-VITE_BASE_PATH=/
-```
-
-**Nenhuma variável contém segredo.** A integração GitHub usa API pública sem token.
-
----
-
-## 📁 Estrutura
-
-```
-├── public/           # fonts (WOFF2/OFL), projects/, favicon, og-image, robots
-├── src/
-│   ├── components/   # sections, drawers, palette, terminal, previews
-│   ├── data/         # projects.ts, technologies, github-fallback
-│   ├── hooks/        # useGithub, useTheme
-│   ├── lib/          # terminal, contact, github helpers
-│   ├── styles/       # tokens, base, sections, projects, interactive, responsive
-│   ├── App.tsx, i18n.tsx, main.tsx, types.ts
-├── scripts/          # generate-seo.mjs, generate-og.mjs
-├── tests/            # unit/, *.spec.ts (playwright+axe), helpers.ts
-├── docs/             # DESIGN_SYSTEM, PROJECT_AUDIT, TESTING, GITHUB_*
-├── .github/workflows/ci.yml
-└── config files
-```
-
----
-
-## 🔗 GitHub Integration
-
-- **Endpoint:** `api.github.com/users/felipinhobxd/repos` (público, sem token)
-- **Cache:** `localStorage` 6h · **Fallback:** `github-fallback.ts` (verificado 11/12/2026)
-- **Curadoria fixa:** 6 projetos + Estudos; forks não viram destaques; ascendara = fork
-
----
-
-## ♿ Acessibilidade (validado axe-core)
-
-- HTML semântico, 1 `h1`, skip link, foco visível, `aria-*`
-- `<dialog>` nativo (inert, Escape, focus trap)
-- Palette: `combobox` + `activedescendant` · Terminal: `role=log` + `live=polite`
-- Contraste WCAG AA **em ambos os temas**
-- Touch targets ≥ 48px · `prefers-reduced-motion` respeitado
-- Zero overflow horizontal (360–1920 px)
-
----
-
-## 📄 Licença
-
-MIT · Fonts OFL (`public/fonts/*.txt`) · Assets dos projetos pertencem aos autores.
-
-## 🤝 Contato
-
-| GitHub | E-mail |
-|---|---|
-| [@felipinhobxd](https://github.com/felipinhobxd) | [felipinhovecoski@gmail.com](mailto:felipinhovecoski@gmail.com) |
-
-> E-mail confirmado no README do perfil `felipinhobxd/felipinhobxd`.
-
-## 📚 Docs
-
-- [`DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) · [`PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) · [`TESTING.md`](docs/TESTING.md)
-- [`GITHUB_PROFILE_README.md`](docs/GITHUB_PROFILE_README.md) · [`GITHUB_BIO_SUGGESTION.md`](docs/GITHUB_BIO_SUGGESTION.md)
-
----
-
-<p align="center"><sub>Feito com curiosidade, método e código — por <a href="https://github.com/felipinhobxd">Felipe Veçoski</a>.</sub></p>
+- [Lista de projetos e capturas](src/data/projects.ts)
+- [Design do portfólio](docs/DESIGN_SYSTEM.md)
+- [Notas sobre os projetos públicos](docs/PROJECT_AUDIT.md)
+- [Perfil do Felipe no GitHub](https://github.com/felipinhobxd) · [E-mail](mailto:felipinhovecoski@gmail.com)

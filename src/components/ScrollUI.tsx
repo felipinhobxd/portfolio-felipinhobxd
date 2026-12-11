@@ -2,8 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
+const RADIUS = 21;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
 export function ScrollUI() {
   const progress = useRef<HTMLDivElement>(null);
+  const ring = useRef<SVGCircleElement>(null);
   const [showTop, setShowTop] = useState(false);
   const { t } = useLanguage();
 
@@ -12,8 +16,9 @@ export function ScrollUI() {
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       if (progress.current) progress.current.style.transform = `scaleX(${ratio})`;
+      if (ring.current) ring.current.style.strokeDashoffset = `${CIRCUMFERENCE * (1 - ratio)}`;
       setShowTop((current) => {
         const next = window.scrollY > 700;
         return current === next ? current : next;
@@ -36,14 +41,18 @@ export function ScrollUI() {
     <>
       <div className="scroll-progress" aria-hidden="true"><div ref={progress} /></div>
       <button
-        className={`back-to-top icon-button ${showTop ? 'is-visible' : ''}`}
+        className={`back-to-top ${showTop ? 'is-visible' : ''}`}
         type="button"
         aria-label={t.actions.top}
         title={t.actions.top}
         tabIndex={showTop ? 0 : -1}
         onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
       >
-        <ArrowUp size={19} aria-hidden="true" />
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle className="back-to-top__track" cx="24" cy="24" r={RADIUS} />
+          <circle ref={ring} className="back-to-top__ring" cx="24" cy="24" r={RADIUS} strokeDasharray={CIRCUMFERENCE} strokeDashoffset={CIRCUMFERENCE} />
+        </svg>
+        <ArrowUp size={18} aria-hidden="true" />
       </button>
     </>
   );

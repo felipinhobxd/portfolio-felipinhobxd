@@ -10,7 +10,7 @@ async function expectNoViolations(page: Parameters<typeof openPortfolio>[0], tes
 
 test('home page passes automated WCAG A/AA checks in both themes', async ({ page }, testInfo) => {
   await openPortfolio(page);
-  await expect(page.locator('.palette-trigger')).toHaveAccessibleName(/⌘K/);
+  await expect(page.locator('.palette-trigger')).toHaveAccessibleName(/Ctrl K|⌘K/);
   await expectNoViolations(page, testInfo, 'home-dark');
   await page.getByRole('button', { name: 'Alternar tema' }).click();
   await expectNoViolations(page, testInfo, 'home-light');

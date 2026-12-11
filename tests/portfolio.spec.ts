@@ -2,13 +2,15 @@ import { expect, test } from '@playwright/test';
 import { CONTACT_EMAIL } from '../src/lib/contact';
 import { openPortfolio } from './helpers';
 
-test('hero, code execution and project navigation work', async ({ page }) => {
+test('home shows the name and profile photo, with projects in the navigation', async ({ page }) => {
   await openPortfolio(page);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Felipe');
-  await page.getByRole('button', { name: 'Executar', exact: true }).click();
-  await expect(page.getByText(/Software construído com lógica/)).toBeVisible();
-  await expect(page.locator('#top').getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
-  await page.getByRole('link', { name: 'Explorar projetos' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Felipe Veçoski');
+  const avatar = page.locator('.site-header .brand img');
+  await expect(avatar).toBeVisible();
+  expect(await avatar.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(0);
+  await expect(page.getByRole('img', { name: 'Avatar de Felipe Veçoski no GitHub' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver no GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
+  await page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Projetos', exact: true }).click();
   await expect(page).toHaveURL(/#projects$/);
 });
 
@@ -48,7 +50,7 @@ test('dark/light theme and Portuguese/English persist across reloads', async ({ 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: /Mudar para English/ }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('link', { name: 'Explore projects' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Projects', exact: true })).toBeVisible();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
