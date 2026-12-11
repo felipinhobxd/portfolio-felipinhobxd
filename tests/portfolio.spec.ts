@@ -38,7 +38,7 @@ test('electrician labels animate their SVG current and respect reduced motion', 
       return {
         animationName: style.animationName,
         animationDuration: style.animationDuration,
-        dashOffset: style.strokeDashoffset,
+        dashOffset: style.getPropertyValue('stroke-dashoffset'),
       };
     });
 
@@ -46,7 +46,7 @@ test('electrician labels animate their SVG current and respect reduced motion', 
     expect(initial.animationDuration).toContain('1.05s');
 
     await page.waitForTimeout(220);
-    const nextDashOffset = await arc.evaluate((element) => window.getComputedStyle(element).strokeDashoffset);
+    const nextDashOffset = await arc.evaluate((element) => window.getComputedStyle(element).getPropertyValue('stroke-dashoffset'));
     expect(nextDashOffset).not.toBe(initial.dashOffset);
   }
 
