@@ -26,7 +26,7 @@ const content = {
   about: {
     title: 'About me',
     eyebrow: 'About',
-    paragraphs: ['I am naturally curious about the systems around me: artificial intelligence, new tools, computers and the hardware inside them. I like learning by looking closely at how components fit together and why a device behaves the way it does.', 'My professional ambition is to become an electrician. The software projects on this site are personal experiments from my learning journey, but they are not meant to define me as a professional developer.'],
+    paragraphs: ['I am drawn to the meeting point between digital intelligence and physical systems. I enjoy exploring artificial intelligence tools and emerging technology, and I am equally interested in what happens inside a computer: how its components connect and why the system behaves the way it does.', 'My professional ambition is to become an electrician. The software projects featured here are personal experiments driven by curiosity. They document subjects I have explored, not professional software-development experience or electrical qualifications.'],
     factsTitle: 'Personal profile',
     facts: [
       { label: 'Age', value: '16 years old' },
@@ -221,8 +221,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = 'en';
-    const title = 'Felipe Veçoski — AI, technology and hardware enthusiast';
-    const description = 'Felipe Veçoski’s personal profile: a 16-year-old high school student from Curitiba interested in AI, technology, gaming and computer hardware, with the ambition of becoming an electrician.';
+    const title = 'Felipe Veçoski | AI, Technology & Hardware Enthusiast';
+    const description = 'The personal portfolio of Felipe Veçoski, a high school student from Curitiba, Brazil, interested in artificial intelligence, emerging technology, gaming and computer hardware, with the ambition of becoming an electrician.';
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
@@ -230,6 +230,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', 'en_US');
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
+    const imageAlt = 'Felipe Veçoski’s portrait framed by a real-time gravitational black hole visual.';
+    document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', imageAlt);
+    document.querySelector('meta[name="twitter:image:alt"]')?.setAttribute('content', imageAlt);
   }, []);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
