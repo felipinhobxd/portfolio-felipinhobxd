@@ -15,17 +15,17 @@ function renderWithLanguage(ui: React.ReactElement) {
 describe('interactive components', () => {
   it('introduces Felipe by name', () => {
     renderWithLanguage(<Hero />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Felipe Veçoski' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Felipe Veçoski/ })).toBeInTheDocument();
   });
 
   it('filters projects and calls the details action', async () => {
     const user = userEvent.setup();
     const openProject = vi.fn();
     renderWithLanguage(<Projects onOpenProject={openProject} />);
-    await user.type(screen.getByRole('searchbox', { name: 'Pesquisar projetos' }), 'stockfish');
+    await user.type(screen.getByRole('searchbox', { name: 'Search projects' }), 'stockfish');
     expect(screen.getByRole('heading', { name: 'Move by Move' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'NoMeuBairro' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Ver detalhes: Move by Move' }));
+    await user.click(screen.getByRole('button', { name: 'View details: Move by Move' }));
     expect(openProject).toHaveBeenCalledWith(expect.objectContaining({ repoName: 'FreeChessAnalysis' }));
   });
 
@@ -33,30 +33,30 @@ describe('interactive components', () => {
     const user = userEvent.setup();
     const openProject = vi.fn();
     renderWithLanguage(<Terminal onOpenProject={openProject} />);
-    const input = screen.getByRole('textbox', { name: 'Digite um comando no terminal' });
+    const input = screen.getByRole('textbox', { name: 'Type a command in the terminal' });
     await user.type(input, 'projects{enter}');
     await user.click(screen.getByRole('button', { name: /ChatPlaysChatPlays/ }));
     expect(openProject).toHaveBeenCalledWith(expect.objectContaining({ id: 'chat-plays' }));
-    await user.type(input, 'invalido{enter}');
-    expect(screen.getByText(/Comando não encontrado: invalido/)).toBeInTheDocument();
+    await user.type(input, 'invalid{enter}');
+    expect(screen.getByText(/Command not found: invalid/)).toBeInTheDocument();
     await user.type(input, 'clear{enter}');
-    expect(screen.queryByText(/Comando não encontrado/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Command not found/)).not.toBeInTheDocument();
   });
 
   it('shows confirmed contact channels in the terminal', async () => {
     const user = userEvent.setup();
     renderWithLanguage(<Terminal onOpenProject={vi.fn()} />);
-    await user.type(screen.getByRole('textbox', { name: 'Digite um comando no terminal' }), 'contact{enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Type a command in the terminal' }), 'contact{enter}');
     expect(screen.getByRole('link', { name: new RegExp(CONTACT_EMAIL) })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
-    expect(screen.getByRole('button', { name: 'Copiar e-mail' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy email' })).toBeInTheDocument();
   });
 
   it('copies the confirmed public email', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     renderWithLanguage(<CopyEmailButton />);
-    fireEvent.click(screen.getByRole('button', { name: 'Copiar e-mail' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'E-mail copiado' })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Copy email' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Email copied' })).toBeInTheDocument());
     expect(writeText).toHaveBeenCalledWith(CONTACT_EMAIL);
   });
 });

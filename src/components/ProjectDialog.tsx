@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n';
 import type { Project } from '../types';
 import { categoryLabels, projects } from '../data/projects';
 import { ProjectScreenshot } from './ProjectScreenshot';
+import { TechnologyLogo } from './BrandIcon';
 
 export function ProjectDialog({ project, onClose, onNavigate }: {
   project: Project;
@@ -94,7 +95,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: {
           </section>
           <section className="dialog-technologies">
             <p className="dialog-label">{t.dialog.technologies}</p>
-            <ul>{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+            <ul>{project.technologies.map((technology) => <li key={technology}><TechnologyLogo name={technology} size={16} />{technology}</li>)}</ul>
           </section>
           {project.credit && <aside className="dialog-credit"><strong>{t.dialog.credit}</strong><p>{project.credit[language]}</p></aside>}
         </div>

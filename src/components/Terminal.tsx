@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from '../lib/contact';
 import { useLanguage } from '../i18n';
 import { projects } from '../data/projects';
 import { technologyGroups } from '../data/technologies';
-import type { Language, Project } from '../types';
+import type { Project } from '../types';
 import { executeTerminalCommand } from '../lib/terminal';
 import { GITHUB_PROFILE_URL } from '../lib/github';
 import { useReveal } from '../hooks/useReveal';
@@ -19,17 +19,15 @@ interface TerminalEntry {
   text: string;
 }
 
-function buildHelp(language: Language) {
-  return language === 'pt-BR'
-    ? 'Comandos disponíveis:\n  help       lista comandos\n  about      apresenta Felipe e abre a seção\n  projects   lista projetos clicáveis\n  skills     mostra tecnologias verificadas\n  github     abre o perfil no GitHub\n  contact    mostra o canal de contato\n  clear      limpa o terminal'
-    : 'Available commands:\n  help       list commands\n  about      introduce Felipe and open the section\n  projects   list clickable projects\n  skills     show verified technologies\n  github     open GitHub profile\n  contact    show contact channel\n  clear      clear the terminal';
+function buildHelp() {
+  return 'Available commands:\n  help       list commands\n  about      introduce Felipe and open the section\n  projects   list clickable projects\n  skills     show verified technologies\n  github     open GitHub profile\n  contact    show contact channel\n  clear      clear the terminal';
 }
 
 export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) => void }) {
   const { language, t } = useLanguage();
   const [entries, setEntries] = useState<TerminalEntry[]>(() => [
     { id: 0, type: 'output', text: t.terminal.welcome },
-    { id: -1, type: 'output', text: buildHelp(language) },
+    { id: -1, type: 'output', text: buildHelp() },
   ]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -40,13 +38,13 @@ export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) 
   const shellRef = useReveal<HTMLDivElement>(40);
 
   const messages = useMemo(() => ({
-    help: buildHelp(language),
+    help: buildHelp(),
     about: t.about.paragraphs[0],
-    projects: language === 'pt-BR' ? 'Selecione um projeto para abrir seus detalhes:' : 'Select a project to open its details:',
+    projects: 'Select a project to open its details:',
     skills: technologyGroups.map((group) => `${group.title[language]}: ${group.items.map((item) => item.name).join(', ')}`).join('\n'),
-    github: language === 'pt-BR' ? 'Abrindo github.com/felipinhobxd em uma nova aba…' : 'Opening github.com/felipinhobxd in a new tab…',
-    contact: language === 'pt-BR' ? 'Canais públicos confirmados: felipinhovecoski@gmail.com e GitHub @felipinhobxd.' : 'Confirmed public channels: felipinhovecoski@gmail.com and GitHub @felipinhobxd.',
-    invalid: (command: string) => language === 'pt-BR' ? `Comando não encontrado: ${command}\nDigite help para ver os comandos disponíveis.` : `Command not found: ${command}\nType help to see available commands.`,
+    github: 'Opening github.com/felipinhobxd in a new tab…',
+    contact: 'Confirmed public channels: felipinhovecoski@gmail.com and GitHub @felipinhobxd.',
+    invalid: (command: string) => `Command not found: ${command}\nType help to see available commands.`,
   }), [language, t]);
 
   const runCommand = (raw: string) => {
@@ -93,7 +91,7 @@ export function Terminal({ onOpenProject }: { onOpenProject: (project: Project) 
   return (
     <section className="section terminal-section" id="terminal" aria-labelledby="terminal-title">
       <div className="container">
-        <SectionHeading id="terminal-title" eyebrow={t.terminal.eyebrow} index="07" title={t.terminal.title} intro={t.terminal.intro} />
+        <SectionHeading id="terminal-title" eyebrow={t.terminal.eyebrow} index="08" title={t.terminal.title} intro={t.terminal.intro} />
 
         <div className="terminal-shell" data-reveal ref={shellRef}>
           <div className="terminal-topbar">

@@ -15,7 +15,7 @@ export function Footer() {
       <div className="footer-glow" aria-hidden="true" />
       <div className="container">
         <div className="footer-cta" data-reveal ref={ctaRef}>
-          <p className="eyebrow"><span className="eyebrow__index">08</span><span>{t.footer.eyebrow}</span></p>
+          <p className="eyebrow"><span className="eyebrow__index">09</span><span>{t.footer.eyebrow}</span></p>
           <h2>{t.footer.ctaTitle}</h2>
           <p className="footer-text">{t.footer.text}</p>
 

@@ -1,0 +1,76 @@
+/* ---------- Main portrait: black-hole accretion disk ---------- */
+.header-spacer { display: block; min-width: 1px; }
+
+.hero--resume .hero-visual { isolation: isolate; }
+.hero--resume .hero-visual::before,
+.hero--resume .hero-visual::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132%;
+  height: 36%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: center;
+}
+.hero--resume .hero-visual::before {
+  z-index: -3;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  background: conic-gradient(from 20deg, transparent 0 10%, color-mix(in srgb, var(--accent-3) 35%, transparent) 17%, var(--accent) 27%, var(--accent-2) 39%, transparent 48% 63%, color-mix(in srgb, var(--accent) 55%, transparent) 75%, transparent 88%);
+  filter: blur(12px);
+  opacity: .85;
+  animation: accretion-disk 5.5s linear infinite;
+}
+.hero--resume .hero-visual::after {
+  z-index: -4;
+  width: 150%;
+  height: 27%;
+  transform: translate(-50%, -50%) rotate(20deg);
+  border: 2px solid color-mix(in srgb, var(--accent-2) 50%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 38%, transparent), inset 0 0 18px color-mix(in srgb, var(--accent-3) 26%, transparent);
+  filter: blur(3px);
+  opacity: .65;
+  animation: accretion-warp 7s ease-in-out infinite alternate;
+}
+.hero--resume .hero-photo { z-index: 1; }
+.hero--resume .hero-photo__ring {
+  inset: -19px;
+  z-index: -1;
+  background: conic-gradient(from 180deg, #0b0618 0 8%, var(--accent-3) 16%, #fff 23%, var(--accent-2) 31%, var(--accent) 45%, #080512 54%, var(--accent-3) 70%, #fff 78%, #080512 90% 100%);
+  filter: blur(2px) saturate(1.35);
+  animation: black-hole-spin 4.2s linear infinite;
+}
+.hero--resume .hero-photo__ring::before {
+  inset: 15px;
+  background: radial-gradient(ellipse at 50% 50%, #000 0 44%, transparent 46% 58%, rgba(14, 9, 30, .9) 60% 64%, transparent 68%);
+  box-shadow: 0 0 25px 5px #000, inset 0 0 34px 12px #000;
+}
+.hero--resume .hero-photo__ring::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.7);
+  opacity: .5;
+  animation: event-horizon 2.8s ease-in-out infinite;
+}
+.hero--resume .hero-photo::before {
+  inset: -58px;
+  background: radial-gradient(ellipse at center, transparent 37%, rgba(1, 0, 8, .85) 41% 46%, color-mix(in srgb, var(--accent) 24%, transparent) 48%, transparent 65%), radial-gradient(circle, color-mix(in srgb, var(--accent-3) 18%, transparent), transparent 69%);
+  filter: blur(9px);
+  opacity: .9;
+  animation: black-hole-pulse 4s ease-in-out infinite;
+}
+.hero--resume .hero-photo::after {
+  background: radial-gradient(ellipse at 50% 50%, transparent 0 47%, rgba(0,0,0,.25) 66%, transparent 74%), radial-gradient(circle at 34% 25%, rgba(255,255,255,.18), transparent 15%);
+  mix-blend-mode: screen;
+}
+
+@keyframes accretion-disk { from { rotate: 0deg; scale: 1 1; } 50% { scale: 1.04 .82; } to { rotate: 360deg; scale: 1 1; } }
+@keyframes accretion-warp { from { rotate: -5deg; scale: .96 1; opacity: .35; } to { rotate: 8deg; scale: 1.08 .8; opacity: .85; } }
+@keyframes event-horizon { 0%, 100% { opacity: .25; transform: scale(.98); } 50% { opacity: .8; transform: scale(1.01); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--resume .hero-visual::before, .hero--resume .hero-visual::after, .hero--resume .hero-photo__ring::after { animation: none; }
+}

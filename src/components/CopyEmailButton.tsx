@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { useLanguage } from '../i18n';
 import { CONTACT_EMAIL, copyTextToClipboard } from '../lib/contact';
 
 export function CopyEmailButton({ compact = false }: { compact?: boolean }) {
-  const { language } = useLanguage();
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
@@ -17,10 +15,10 @@ export function CopyEmailButton({ compact = false }: { compact?: boolean }) {
   };
 
   const label = status === 'copied'
-    ? (language === 'pt-BR' ? 'E-mail copiado' : 'Email copied')
+    ? 'Email copied'
     : status === 'error'
-      ? (language === 'pt-BR' ? 'Não foi possível copiar' : 'Could not copy')
-      : (language === 'pt-BR' ? 'Copiar e-mail' : 'Copy email');
+      ? 'Could not copy'
+      : 'Copy email';
 
   return (
     <button className={`copy-email-button ${compact ? 'is-compact' : ''}`} type="button" onClick={copy} aria-label={label} title={label} aria-live="polite">

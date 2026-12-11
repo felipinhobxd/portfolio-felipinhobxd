@@ -1,7 +1,25 @@
 import { useLanguage } from '../i18n';
-import { technologyGroups } from '../data/technologies';
+import { TechnologyLogo } from './BrandIcon';
 
-const items = [...new Set(technologyGroups.flatMap((group) => group.items.map((item) => item.name)))];
+const items = [
+  'TypeScript',
+  'Python',
+  'SQL',
+  'React',
+  'Next.js',
+  'HTML & CSS',
+  'PWA',
+  'Node.js',
+  'Supabase',
+  'PostgreSQL',
+  'PL/pgSQL',
+  'Git & GitHub',
+  'Playwright',
+  'Vercel',
+  'GitHub Actions',
+  'Twitch',
+];
+
 const loop = [...items, ...items];
 
 export function TechMarquee() {
@@ -11,7 +29,7 @@ export function TechMarquee() {
       <div className="tech-marquee__track" aria-hidden="true">
         {loop.map((item, index) => (
           <span className="tech-marquee__item" key={`${item}-${index}`}>
-            <span className="tech-marquee__dot" />
+            <TechnologyLogo name={item} size={21} />
             {item}
           </span>
         ))}

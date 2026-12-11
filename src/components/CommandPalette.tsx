@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpRight, Braces, Code2, Copy, CornerDownLeft, ExternalLink, FolderGit2, Home, Languages, Mail, Moon, Route, Search, Sun, TerminalSquare, UserRound, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, Braces, Copy, CornerDownLeft, ExternalLink, FolderGit2, Home, Mail, Moon, Search, Sun, UserRound, X } from 'lucide-react';
 import { Github } from './GithubIcon';
 import type { ComponentType, SVGProps } from 'react';
 import { useLanguage } from '../i18n';
@@ -35,7 +35,7 @@ function openExternal(url: string) {
 }
 
 export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }: CommandPaletteProps) {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -66,10 +66,7 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
       { id: 'top', label: 'Home', description: 'Felipe Veçoski', icon: Home },
       { id: 'about', label: t.nav.about, description: t.about.title, icon: UserRound },
       { id: 'projects', label: t.nav.projects, description: t.projects.title, icon: FolderGit2 },
-      { id: 'process', label: t.nav.process, description: t.process.title, icon: Route },
       { id: 'technologies', label: t.nav.stack, description: t.technologies.title, icon: Braces },
-      { id: 'activity', label: t.nav.activity, description: t.activity.title, icon: Code2 },
-      { id: 'terminal', label: 'Terminal', description: t.terminal.intro, icon: TerminalSquare },
     ].map((item): CommandItem => ({
       ...item,
       group: t.palette.navigation,
@@ -100,14 +97,13 @@ export function CommandPalette({ theme, onClose, onToggleTheme, onOpenProject }:
     });
 
     const actions: CommandItem[] = [
-      { id: 'github', label: t.actions.github, description: '@felipinhobxd', group: t.palette.actions, keywords: 'profile perfil repository repositório', icon: Github, action: () => openExternal(GITHUB_PROFILE_URL) },
-      { id: 'email', label: CONTACT_EMAIL, description: t.footer.title, group: t.palette.actions, keywords: 'email e-mail contato contact mail', icon: Mail, action: () => { window.location.href = `mailto:${CONTACT_EMAIL}`; } },
-      { id: 'copy-email', label: t.palette.copyEmail, description: CONTACT_EMAIL, group: t.palette.actions, keywords: 'copiar clipboard email e-mail', icon: Copy, action: () => { void copyTextToClipboard(CONTACT_EMAIL).then((copied) => { if (copied) notify(t.palette.emailCopied); }); } },
-      { id: 'theme', label: theme === 'dark' ? t.palette.light : t.palette.dark, description: t.actions.theme, group: t.palette.actions, keywords: 'dark light tema claro escuro', icon: theme === 'dark' ? Sun : Moon, action: onToggleTheme },
-      { id: 'language', label: language === 'pt-BR' ? t.palette.english : t.palette.portuguese, description: 'Português / English', group: t.palette.actions, keywords: 'idioma language english português pt en', icon: Languages, action: () => setLanguage(language === 'pt-BR' ? 'en' : 'pt-BR') },
+      { id: 'github', label: t.actions.github, description: '@felipinhobxd', group: t.palette.actions, keywords: 'profile repository', icon: Github, action: () => openExternal(GITHUB_PROFILE_URL) },
+      { id: 'email', label: CONTACT_EMAIL, description: t.footer.title, group: t.palette.actions, keywords: 'email contact mail', icon: Mail, action: () => { window.location.href = `mailto:${CONTACT_EMAIL}`; } },
+      { id: 'copy-email', label: t.palette.copyEmail, description: CONTACT_EMAIL, group: t.palette.actions, keywords: 'copy clipboard email', icon: Copy, action: () => { void copyTextToClipboard(CONTACT_EMAIL).then((copied) => { if (copied) notify(t.palette.emailCopied); }); } },
+      { id: 'theme', label: theme === 'dark' ? t.palette.light : t.palette.dark, description: t.actions.theme, group: t.palette.actions, keywords: 'dark light theme', icon: theme === 'dark' ? Sun : Moon, action: onToggleTheme },
     ];
     return [...navigation, ...actions, ...projectCommands];
-  }, [language, onOpenProject, onToggleTheme, setLanguage, t, theme]);
+  }, [language, onOpenProject, onToggleTheme, t, theme]);
 
   const filtered = useMemo(() => {
     const normalizedQuery = normalize(query.trim());

@@ -1,6 +1,6 @@
 # Design do portfólio
 
-O site é uma página única com uma abertura de impacto e seções que alternam ritmo visual: hero com rede de partículas, marquee de tecnologias, projetos, sobre, processo, stack, dados do GitHub, atividade, terminal e um fechamento com chamada para contato. A navegação é fixa, encolhe ao rolar e ganha um indicador que acompanha a seção ativa.
+O site é uma página única em inglês com uma abertura de impacto e seções que alternam ritmo visual: hero com rede de partículas, marquee de tecnologias, projetos, sobre, processo, stack, dados do GitHub, atividade, conteúdo e streaming, terminal e um fechamento com chamada para contato. A navegação é fixa, centralizada, encolhe ao rolar e ganha um indicador que acompanha a seção ativa.
 
 ## Cores e tipografia
 
@@ -18,12 +18,13 @@ Space Grotesk nos títulos, Inter no texto corrido e JetBrains Mono em metadados
 
 ## Layout e componentes
 
-- O hero usa duas colunas (texto e composição visual) e passa para uma coluna abaixo de 900px. A composição tem retrato em cartão, cartão de código, chips flutuantes e órbita tracejada.
+- O hero usa duas colunas (texto e retrato) e passa para uma coluna abaixo de 900px, com o retrato circular acima do texto. A fotografia usa a maior resolução disponível, recorte circular com `object-fit: cover` e um anel em gradiente, sem cartões, chips ou código sobrepostos.
 - As seções usam `SectionHeading` com sobrancelha, índice, título, introdução e um slot de ação (contador de projetos ou fonte dos dados).
-- Os cards de projeto têm imagem ou visual abstrato com a cor da categoria, inclinação e holofote que seguem o ponteiro. O primeiro projeto ocupa a largura toda, com funcionalidades em destaque.
+- Os cards de projeto têm imagem real ou visual abstrato com a cor da categoria, inclinação e holofote que seguem o ponteiro. ORIGAMI abre a lista com a captura real do repositório e ocupa a largura toda, com funcionalidades em destaque.
 - A gaveta de detalhes é um `<dialog>` com navegação anterior/próximo, links reais e fechamento por Esc.
 - O processo é um stepper vertical com abas, painel de detalhes e navegação por setas do teclado.
-- A stack é um explorador com abas por área e uma lista completa de ferramentas.
+- A stack é um explorador com abas por área, logos oficiais em SVG e uma lista completa de ferramentas. O mesmo conjunto de logos alimenta o marquee contínuo.
+- A seção Content & streaming apresenta Twitch e YouTube em cards separados, com logos oficiais e links reais, além da integração de chat do ChatPlays.
 - O painel do GitHub combina contadores animados, barra de linguagens com destaque no hover e o repositório atualizado mais recentemente.
 - O terminal tem comandos reais, histórico com setas, projetos clicáveis e atalhos rápidos.
 - A central de comandos (Ctrl+K) agrupa navegação, ações e projetos, com busca tolerante a acentos.

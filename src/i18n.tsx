@@ -1,210 +1,16 @@
-/* eslint-disable react-refresh/only-export-components -- Provider e hook formam a mesma API pública de contexto. */
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+/* eslint-disable react-refresh/only-export-components -- Provider and hook form one public context API. */
+import { createContext, useContext, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import type { Language } from './types';
 
-const pt = {
-  skip: 'Pular para o conteúdo',
-  nav: { contact: 'Contato', mainLabel: 'Navegação principal', mobileLabel: 'Navegação móvel', about: 'Sobre', projects: 'Projetos', process: 'Processo', stack: 'Stack', activity: 'Atividade', github: 'GitHub', menu: 'Abrir menu', closeMenu: 'Fechar menu' },
-  actions: { clearSearch: 'Limpar busca', openDemo: 'Abrir demo', details: 'Ver detalhes', demo: 'Abrir demonstração', repository: 'Repositório', github: 'GitHub', close: 'Fechar', search: 'Pesquisar', theme: 'Alternar tema', language: 'Mudar para English', top: 'Voltar ao topo', refresh: 'Atualizar dados', openProject: 'Abrir projeto', copy: 'Copiar', retry: 'Tentar novamente', next: 'Próximo projeto', previous: 'Projeto anterior' },
-  hero: {
-    badge: 'Estudante de Desenvolvimento de Sistemas',
-    role: 'Estudante de Desenvolvimento de Sistemas',
-    typedPrefix: 'Eu construo',
-    typed: ['aplicações web', 'ferramentas desktop', 'automações para lives', 'experiências interativas'],
-    typedLabel: 'Eu construo aplicações web, ferramentas desktop, automações para lives e experiências interativas.',
-    description: 'Faço ferramentas para revisar partidas de xadrez, interagir pelo chat de lives e mapear relatos da comunidade. Código aberto, testado e pensado para uso real.',
-    github: 'Ver no GitHub',
-    projects: 'Ver projetos',
-    avatar: 'Avatar de Felipe Veçoski no GitHub',
-    scroll: 'Role para explorar',
-    stats: { projects: 'projetos autorais', repos: 'repositórios públicos', tech: 'tecnologias', platforms: 'plataformas' },
-    card: { file: 'felipe.ts', status: 'construindo', focus: 'foco', stack: 'stack', learning: 'estudando' },
-    float: { web: 'interfaces', desktop: 'desktop', automation: 'automação' },
-  },
-  marquee: { label: 'Tecnologias usadas nos projetos' },
-  about: {
-    title: 'Sobre mim',
-    eyebrow: 'Sobre',
-    paragraphs: ['Gosto de trabalhar em projetos que eu mesmo usaria. Foi assim que fui parar em ferramentas de análise de xadrez, automação para lives e aplicativos web.', 'Começo com uma versão pequena que funciona. Depois testo e ajusto o que ainda dá trabalho para usar. Também me interesso por algoritmos, hardware e desenvolvimento de jogos.'],
-    factsTitle: 'Ficha rápida',
-    facts: [
-      { label: 'Interesses', value: 'Algoritmos · Hardware · Jogos' },
-      { label: 'Foco', value: 'Web · Desktop · Automação' },
-      { label: 'Stack', value: 'TypeScript · React · Python' },
-      { label: 'Código', value: '@felipinhobxd' },
-    ],
-    principlesTitle: 'Como penso',
-    principles: [
-      { title: 'Versões pequenas', text: 'Prefiro colocar algo simples para funcionar e evoluir com uso real do que planejar por meses.' },
-      { title: 'Testar cedo', text: 'Testes automatizados e verificação de build fazem parte do fluxo, não do final.' },
-      { title: 'Aprender construindo', text: 'Cada projeto novo é uma desculpa para estudar uma tecnologia ou um problema diferente.' },
-    ],
-  },
-  process: {
-    title: 'Como eu trabalho',
-    eyebrow: 'Processo',
-    intro: 'Um fluxo curto entre a ideia e algo que as pessoas conseguem usar.',
-    stepsLabel: 'Etapas do processo',
-    steps: [
-      {
-        title: 'Entender',
-        summary: 'Reduzo o problema até algo que caiba em uma primeira versão.',
-        detail: 'Antes de escrever código, listo quem usa, o que precisa funcionar e o que fica para depois. Um escopo pequeno e verificável evita semanas de trabalho na direção errada.',
-        bullets: ['Fluxo principal mapeado', 'Escopo pequeno e verificável', 'Decisões registradas'],
-        output: 'escopo.md',
-      },
-      {
-        title: 'Construir',
-        summary: 'Coloco uma versão pequena funcionando de ponta a ponta.',
-        detail: 'Começo pela interface e pelo caminho principal. A partir daí, o código cresce em componentes, tipos e testes, sem perder a versão que já funciona.',
-        bullets: ['Interface primeiro', 'Componentes reutilizáveis', 'TypeScript e dados tipados'],
-        output: 'v0.1.0',
-      },
-      {
-        title: 'Testar',
-        summary: 'Testo cedo, automatizo o que se repete e documento o método.',
-        detail: 'Testes de interface com Playwright, verificações de acessibilidade e builds no GitHub Actions mostram o que quebrou antes de qualquer pessoa ver.',
-        bullets: ['Testes de interface com Playwright', 'Checagens automatizadas no CI', 'Acessibilidade como requisito'],
-        output: 'npm run check',
-      },
-      {
-        title: 'Publicar',
-        summary: 'Coloco no ar com deploy automatizado e acompanho o uso.',
-        detail: 'Demos na Vercel, instaladores para Windows, APKs verificados por SHA-256 e builds automatizados. Publicar faz parte do projeto, não é a etapa esquecida.',
-        bullets: ['Deploy na Vercel', 'Builds no GitHub Actions', 'Instaladores e APKs verificados'],
-        output: 'deploy ✓',
-      },
-    ],
-  },
-  projects: {
-    title: 'Projetos selecionados',
-    eyebrow: 'Projetos',
-    intro: 'Aplicações, ferramentas e experimentos com código público. Seis projetos autorais, cada um resolvendo um problema concreto.',
-    search: 'Buscar projetos',
-    searchLabel: 'Pesquisar projetos',
-    filtersLabel: 'Filtrar projetos por categoria',
-    showingSingle: 'projeto',
-    showing: 'projetos',
-    noResults: 'Nenhum projeto corresponde a essa busca.',
-    clear: 'Limpar busca e filtros',
-    studies: 'Estudos e experimentos',
-    studiesEyebrow: 'Extras',
-    studiesText: 'Exercícios e projetos menores que fiz enquanto estudava.',
-    exploreStudy: 'Explorar estudo',
-    featured: 'Destaque',
-    browseAll: 'Explorar todos os repositórios',
-    browseAllText: 'Mais de dez repositórios públicos no GitHub, entre projetos autorais, estudos e forks identificados.',
-    emptyHint: 'Tente outro termo ou remova o filtro de categoria.',
-  },
-  dialog: {
-    overview: 'Visão geral',
-    problem: 'Problema que resolve',
-    features: 'Funcionalidades',
-    technical: 'Detalhes técnicos',
-    technologies: 'Tecnologias utilizadas',
-    links: 'Links do projeto',
-    credit: 'Créditos e observações',
-    close: 'Fechar detalhes do projeto',
-    stack: 'Stack',
-    status: 'Status',
-  },
-  github: {
-    title: 'Repositórios em números',
-    eyebrow: 'Dados ao vivo',
-    intro: 'Estatísticas dos meus repositórios públicos, atualizadas direto da API do GitHub.',
-    repositories: 'Repositórios públicos',
-    stars: 'Estrelas recebidas',
-    forks: 'Forks',
-    latest: 'Último push público',
-    live: 'Ao vivo',
-    cache: 'Cache local',
-    fallback: 'Snapshot verificado',
-    loading: 'Consultando GitHub',
-    error: 'A API não respondeu. Exibindo o último snapshot verificado; a navegação continua disponível.',
-    languages: 'Linguagens nos projetos em destaque',
-    languagesNote: 'Proporção de código por linguagem, medida em bytes nos seis projetos em destaque.',
-    viewAll: 'Ver todos no GitHub',
-    refreshed: 'Dados atualizados do GitHub.',
-    noDescription: 'Descrição disponível no repositório.',
-    forkLabel: 'Fork',
-    latestRepo: 'Atividade mais recente',
-    latestRepoText: 'O último repositório que recebeu um push público.',
-    pushed: 'Push em',
-    openRepo: 'Abrir repositório',
-  },
-  technologies: {
-    title: 'Tecnologias que uso',
-    eyebrow: 'Stack',
-    intro: 'Linguagens e ferramentas que aparecem nos meus projetos, organizadas por onde são usadas.',
-    tabsLabel: 'Grupos de tecnologias',
-    all: 'Todas as ferramentas',
-    usedIn: 'nos projetos',
-    counter: 'itens',
-  },
-  activity: {
-    title: 'Atividade no GitHub',
-    eyebrow: 'Timeline',
-    intro: 'Repositórios ordenados pelo último push.',
-    source: 'Datas fornecidas pela API pública do GitHub',
-    viewRepo: 'Abrir repositório',
-    profileNote: 'Forks aparecem identificados e não entram na curadoria de projetos autorais.',
-    stars: 'estrelas',
-    language: 'Linguagem',
-  },
-  terminal: {
-    title: 'Terminal',
-    eyebrow: 'Playground',
-    intro: 'Comandos reais para navegar pelo conteúdo. Use o teclado ou toque em um comando rápido.',
-    label: 'Terminal interativo do portfólio',
-    inputLabel: 'Digite um comando no terminal',
-    placeholder: 'Digite um comando…',
-    welcome: 'Terminal FV · portfólio interativo. Explore com o teclado ou pelos atalhos.',
-    quick: 'Comandos rápidos',
-    history: 'Histórico do terminal',
-    clearLabel: 'Limpar terminal',
-    execute: 'Executar comando',
-  },
-  palette: {
-    title: 'Central de comandos',
-    placeholder: 'Busque páginas, projetos ou ações…',
-    label: 'Pesquisar comandos',
-    navigation: 'Navegação',
-    projects: 'Projetos',
-    actions: 'Ações',
-    empty: 'Nenhum comando encontrado.',
-    hint: 'para navegar',
-    open: 'para abrir',
-    close: 'para fechar',
-    openPalette: 'Abrir central de comandos',
-    dark: 'Usar tema escuro',
-    light: 'Usar tema claro',
-    portuguese: 'Mudar para português',
-    english: 'Switch to English',
-    copyEmail: 'Copiar e-mail',
-    copiedEmail: 'E-mail copiado',
-    emailCopied: 'O e-mail foi copiado para a área de transferência.',
-  },
-  footer: {
-    title: 'Contato',
-    eyebrow: 'Contato',
-    ctaTitle: 'Vamos construir algo juntos?',
-    text: 'Quer conversar sobre um projeto, trocar uma ideia ou me chamar para colaborar? Me encontre no GitHub ou escreva por e-mail.',
-    emailLabel: 'E-mail',
-    githubLabel: 'GitHub',
-    source: 'Código do portfólio',
-    builtWith: 'Feito com React, TypeScript e Vite',
-    backToTop: 'Voltar ao topo',
-    location: 'Brasil',
-  },
-};
-
-const en: typeof pt = {
+const content = {
   skip: 'Skip to content',
-  nav: { contact: 'Contact', mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', about: 'About', projects: 'Projects', process: 'Process', stack: 'Stack', activity: 'Activity', github: 'GitHub', menu: 'Open menu', closeMenu: 'Close menu' },
-  actions: { clearSearch: 'Clear search', openDemo: 'Open demo', details: 'View details', demo: 'Open live demo', repository: 'Repository', github: 'GitHub', close: 'Close', search: 'Search', theme: 'Toggle theme', language: 'Mudar para Português', top: 'Back to top', refresh: 'Refresh data', openProject: 'Open project', copy: 'Copy', retry: 'Try again', next: 'Next project', previous: 'Previous project' },
+  nav: { contact: 'Contact', mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', about: 'About', projects: 'Projects', process: 'Process', stack: 'Tech Stack', activity: 'Activity', github: 'GitHub', streaming: 'Content', menu: 'Open menu', closeMenu: 'Close menu' },
+  actions: { clearSearch: 'Clear search', openDemo: 'Open demo', details: 'View details', demo: 'Open live demo', repository: 'Repository', github: 'GitHub', close: 'Close', search: 'Search', theme: 'Toggle theme', top: 'Back to top', refresh: 'Refresh data', openProject: 'Open project', copy: 'Copy', retry: 'Try again', next: 'Next project', previous: 'Previous project' },
   hero: {
     badge: 'Systems Development student',
+    headline: 'Software made for',
+    headlineAccent: 'real use.',
     role: 'Systems Development student',
     typedPrefix: 'I build',
     typed: ['web applications', 'desktop tools', 'livestream automation', 'interactive experiences'],
@@ -215,8 +21,6 @@ const en: typeof pt = {
     avatar: 'Felipe Veçoski’s GitHub avatar',
     scroll: 'Scroll to explore',
     stats: { projects: 'authored projects', repos: 'public repositories', tech: 'technologies', platforms: 'platforms' },
-    card: { file: 'felipe.ts', status: 'building', focus: 'focus', stack: 'stack', learning: 'learning' },
-    float: { web: 'interfaces', desktop: 'desktop', automation: 'automation' },
   },
   marquee: { label: 'Technologies used across projects' },
   about: {
@@ -276,7 +80,7 @@ const en: typeof pt = {
   projects: {
     title: 'Selected projects',
     eyebrow: 'Projects',
-    intro: 'Applications, tools and experiments with public source code. Six authored projects, each solving a concrete problem.',
+    intro: 'Applications, tools and experiments with public source code. Seven authored projects, each solving a concrete problem.',
     search: 'Find a project',
     searchLabel: 'Search projects',
     filtersLabel: 'Filter projects by category',
@@ -318,8 +122,8 @@ const en: typeof pt = {
     fallback: 'Verified snapshot',
     loading: 'Contacting GitHub',
     error: 'The API did not respond. Showing the latest verified snapshot; navigation remains available.',
-    languages: 'Languages in featured projects',
-    languagesNote: 'Share of code by language, measured in bytes across the six featured projects.',
+    languages: 'Languages in core projects',
+    languagesNote: 'Share of code by language, measured in bytes across the six core repositories with language data.',
     viewAll: 'View all on GitHub',
     refreshed: 'Data updated from GitHub.',
     noDescription: 'Description available in the repository.',
@@ -348,6 +152,17 @@ const en: typeof pt = {
     stars: 'stars',
     language: 'Language',
   },
+  content: {
+    title: 'Content & streaming',
+    eyebrow: 'Twitch & YouTube',
+    intro: 'Two platforms, one place to follow the channels and the chat-driven projects built around them.',
+    twitch: { name: 'Twitch', handle: '@felipinhobxd', description: 'The Twitch channel and its live chat community.', cta: 'Open Twitch channel' },
+    youtube: { name: 'YouTube', handle: '@felipinhobxd', description: 'The YouTube channel and its video community.', cta: 'Open YouTube channel' },
+    integrationTitle: 'Chat-driven experiments',
+    integrationText: 'ChatPlays connects Twitch and YouTube chat to keyboard and mouse controls in the game window you choose. It is the clearest example of how both platforms meet in my projects.',
+    integrationCta: 'Explore ChatPlays',
+    integrationNote: 'Twitch + YouTube chat · Windows input',
+  },
   terminal: {
     title: 'Terminal',
     eyebrow: 'Playground',
@@ -375,8 +190,6 @@ const en: typeof pt = {
     openPalette: 'Open command center',
     dark: 'Use dark theme',
     light: 'Use light theme',
-    portuguese: 'Mudar para português',
-    english: 'Switch to English',
     copyEmail: 'Copy email',
     copiedEmail: 'Email copied',
     emailCopied: 'The email address was copied to the clipboard.',
@@ -395,50 +208,28 @@ const en: typeof pt = {
   },
 };
 
-export const translations: Record<Language, typeof pt> = { 'pt-BR': pt, en };
-
 interface LanguageContextValue {
   language: Language;
-  setLanguage: (language: Language) => void;
-  t: typeof pt;
+  t: typeof content;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function initialLanguage(): Language {
-  const query = new URLSearchParams(window.location.search).get('lang');
-  if (query === 'en' || query === 'pt-BR') return query;
-  try {
-    return localStorage.getItem('fv-language') === 'en' ? 'en' : 'pt-BR';
-  } catch {
-    return 'pt-BR';
-  }
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(initialLanguage);
-  const value = useMemo<LanguageContextValue>(() => ({
-    language,
-    setLanguage: (next) => setLanguageState(next),
-    t: translations[language],
-  }), [language]);
+  const value = useMemo<LanguageContextValue>(() => ({ language: 'en', t: content }), []);
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    try { localStorage.setItem('fv-language', language); } catch { /* Storage é opcional. */ }
-    const isEnglish = language === 'en';
-    const title = isEnglish ? 'Felipe Veçoski — Systems Development' : 'Felipe Veçoski — Desenvolvimento de Sistemas';
-    const description = isEnglish
-      ? 'Felipe Veçoski’s portfolio. Web applications, desktop tools, automation and real software projects.'
-      : 'Portfólio de Felipe Veçoski, estudante de Desenvolvimento de Sistemas. Aplicações web, ferramentas desktop, automação e projetos reais.';
+    document.documentElement.lang = 'en';
+    const title = 'Felipe Veçoski — Systems Development';
+    const description = 'Felipe Veçoski’s portfolio. Web applications, desktop tools, automation and real software projects.';
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', isEnglish ? 'en_US' : 'pt_BR');
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', 'en_US');
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
-  }, [language]);
+  }, []);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

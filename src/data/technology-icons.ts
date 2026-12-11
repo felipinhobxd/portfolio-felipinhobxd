@@ -1,0 +1,31 @@
+import type { BrandIconName } from './brand-icons';
+
+/** Official logos used for the technologies listed across the portfolio. */
+export const technologyIcons: Record<string, BrandIconName[]> = {
+  JavaScript: ['javascript'],
+  TypeScript: ['typescript'],
+  Python: ['python'],
+  React: ['react'],
+  'Next.js': ['nextjs'],
+  'HTML & CSS': ['html5', 'css'],
+  HTML: ['html5'],
+  CSS: ['css'],
+  'Tailwind CSS': ['tailwindcss'],
+  PWA: ['pwa'],
+  'Node.js': ['nodejs'],
+  Supabase: ['supabase'],
+  PostgreSQL: ['postgresql'],
+  'PL/pgSQL': ['postgresql'],
+  'Git & GitHub': ['git', 'github'],
+  Playwright: ['playwright'],
+  Vercel: ['vercel'],
+  'GitHub Actions': ['githubactions'],
+  Twitch: ['twitch'],
+  'Twitch & YouTube': ['twitch', 'youtube'],
+  YouTube: ['youtube'],
+  OBS: ['obsstudio'],
+  Baileys: ['whatsapp'],
+  Vite: ['vite'],
+  CodeMirror: ['codemirror'],
+  Pyodide: ['python'],
+};

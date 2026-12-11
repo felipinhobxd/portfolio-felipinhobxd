@@ -1,0 +1,373 @@
+{
+  "lang": "en",
+  "title": "Felipe Veçoski — Systems Development",
+  "description": "Felipe Veçoski’s portfolio. Web applications, desktop tools, automation and real software projects.",
+  "ogLocale": "en_US",
+  "text": "Skip to content\nFelipe Veçoski\n@felipinhobxd\nProjects\nAbout\nProcess\nTech Stack\nContact\nCtrl K\n\nSystems Development student\n2026\n\nFelipe Veçoski —\nSoftware made for real use.\n\n>_\nI build\nweb applications\n\nI build web applications, desktop tools, livestream automation and interactive experiences.\n\nI build tools to review chess games, interact through livestream chat, and map community reports. Open source, tested, and made for real use.\n\nView projects\nView on GitHub\nAUTHORED PROJECTS\n07\nPUBLIC REPOSITORIES\n12\nTECHNOLOGIES\n37\nPLATFORMS\n03\nSCROLL TO EXPLORE\nTYPESCRIPT\nPYTHON\nSQL\nREACT\nNEXT.JS\nHTML & CSS\nPWA\nNODE.JS\nSUPABASE\nPOSTGRESQL\nPL/PGSQL\nGIT & GITHUB\nPLAYWRIGHT\nVERCEL\nGITHUB ACTIONS\nTWITCH\nTYPESCRIPT\nPYTHON\nSQL\nREACT\nNEXT.JS\nHTML & CSS\nPWA\nNODE.JS\nSUPABASE\nPOSTGRESQL\nPL/PGSQL\nGIT & GITHUB\nPLAYWRIGHT\nVERCEL\nGITHUB ACTIONS\nTWITCH\n\n01\nPROJECTS\n\nSelected projects\n\nApplications, tools and experiments with public source code. Seven authored projects, each solving a concrete problem.\n\n07 projects\nAll\nWeb\nDesktop\nAndroid\nAutomation\nStudies\nSearch projects\n/\n\n7 projects\n\n01\nFEATURED\n\nWEB\nLive demo · open source\n\nORIGAMI\n\nA visual Python lab. Run your code, pause the replay, and see what changed at each step.\n\nStep-by-step replay with pause and scrub controls\nArray, stack, queue, linked list and call stack visualizations\nExamples including Bubble Sort, Quicksort, factorial and BFS\nReact\nTypeScript\nVite\nCodeMirror\nView details\nOpen demo\n02\n\nWEB\nPublic web application\n\nMove by Move\n\nChess game analysis and review with Stockfish 19, move by move.\n\nJavaScript\nStockfish 19\nchess.js\nHTML\nView details\nOpen demo\n03\n\nWEB\nPublished version · evolving\n\nNoMeuBairro\n\nA community platform connecting reports, events, opportunities and local businesses.\n\nReact\nTypeScript\nVite\nTailwind CSS\nView details\nOpen demo\nSindrome-Chat-Overlay\n04\n\nDESKTOP · ANDROID · AUTOMATION\nWindows + Android\n\nSíndrome Chat Overlay\n\nTransparent Twitch and YouTube chat over games, on Windows and Android.\n\nPython\nPySide6\nJava\nTwitch IRC\nView details\nChatPlays\n05\n\nDESKTOP · AUTOMATION\nPublic desktop application\n\nChatPlays\n\nControl games and emulators through chat, with commands sent to the intended window.\n\nPython\nTkinter\nTwitch IRC\nYouTube\nView details\nleilao-Pokemon\n06\n\nWEB · AUTOMATION\nWeb + automation worker\n\nPokémon Auction\n\nAdministrative card auction management with event automation and WhatsApp integration.\n\nNext.js\nTypeScript\nNode.js\nSupabase\nView details\nOpen demo\nChatDeusApp\n07\n\nDESKTOP · AUTOMATION\nPublic Windows application\n\nChatDeusApp\n\nAnimated characters, TTS and Twitch commands integrated with OBS.\n\nPython\nTwitch API\nOBS\nEdge TTS\nView details\n@felipinhobxd\nBrowse all repositories\n\nMore than ten public repositories on GitHub, including authored projects, studies and identified forks.\n\nEXTRAS\n\nStudies and experiments\n\nExercises and smaller projects from my time studying.\n\n01\nJAVASCRIPT\nSíndrome Site\n\nA Síndrome Games link page with interactive particles and PWA features.\n\nExplore study\n02\nPYTHON\nPython Course\n\nPython exercises and study records.\n\nExplore study\n03\nPORTUGOL\nLogic with VisuALG\n\nProgramming logic exercises and challenges in Portugol.\n\nExplore study\nFelipe Veçoski\n@felipinhobxd\n\nSystems Development student\n\nQUICK FACTS\n\nINTERESTS\nAlgorithms · Hardware · Games\nFOCUS\nWeb · Desktop · Automation\nSTACK\nTypeScript · React · Python\nCODE\n@felipinhobxd\ngithub.com/felipinhobxd\n\n02\nABOUT\n\nAbout me\n\nI like working on things I would use myself. That’s what led me to build tools for chess analysis, livestream automation and the web.\n\nI start with a small working version, try it out and fix whatever still gets in the way. I’m also interested in algorithms, hardware and game development.\n\nHow I think\n01\nSmall versions\n\nI would rather ship something simple and let it grow with real use than plan for months.\n\n02\nTest early\n\nAutomated tests and build checks are part of the flow, not the final step.\n\n03\nLearn by building\n\nEvery new project is an excuse to study a different technology or problem.\n\n03\nPROCESS\n\nHow I work\n\nA short path between an idea and something people can actually use.\n\n01\nUnderstand\nI shrink the problem until it fits a first version.\n02\nBuild\nI get a small version working end to end.\n03\nTest\nI test early, automate the repetitive parts and document the method.\n04\nShip\nI deploy with automated builds and watch how it is used.\n01\nscope.md\nUnderstand\n\nBefore writing code, I list who uses it, what has to work and what can wait. A small, verifiable scope avoids weeks of work in the wrong direction.\n\nMain flow mapped\nSmall, verifiable scope\nDecisions written down\nscope.md\n1 / 4\n\n04\nSTACK\n\nTools I use\n\nLanguages and tools from my projects, organised by where they are used.\n\nLanguages\n4\nWeb development\n4\nBackend & data\n4\nTools\n4\nAutomation\n4\nLanguages\n\nFrom interfaces to logic and data rules.\n\n04 ITEMS\nJavaScript\nWeb applications and tools\nTypeScript\nTyped applications\nPython\nDesktop and automation\nSQL\nQueries and data rules\nALL TOOLS\nJavaScript\nTypeScript\nPython\nSQL\nReact\nNext.js\nHTML & CSS\nPWA\nNode.js\nSupabase\nPostgreSQL\nPL/pgSQL\nGit & GitHub\nPlaywright\nVercel\nGitHub Actions\nTwitch & YouTube\nOBS\nBaileys\nWindows API\n\n05\nLIVE DATA\n\nRepositories in numbers\n\nStats from my public repositories, updated straight from the GitHub API.\n\nVerified snapshot\n\nThe API did not respond. Showing the latest verified snapshot; navigation remains available.\n\n01\n12\nPublic repositories\n02\n10\nStars received\n03\n03\nForks\n04\nDec 11, 2026\nLatest public push\nLIVE DATA\nLanguages in core projects\nTypeScript\n28.9%\nJavaScript\n23.6%\nPLpgSQL\n19.9%\nPython\n19.2%\nJava\n6.2%\nCSS\n1.7%\n\nShare of code by language, measured in bytes across the six core repositories with language data.\n\nMOST RECENT ACTIVITY\nSindrome-Chat-Overlay\n\nDescription available in the repository.\n\nPushed on Dec 07, 2026\nPython\n3\nOpen repository\n\nVerified snapshot · Dec 11, 2026\n\nView all on GitHub\n\n06\nTIMELINE\n\nGitHub activity\n\nRepositories sorted by their latest push.\n\nDates provided by GitHub’s public API\n\nDec 07, 2026\nSindrome-Chat-Overlay\nPython\n\nDescription available in the repository.\n\n3 stars\n0\nDec 05, 2026\nFreeChessAnalysis\nJavaScript\n\nDescription available in the repository.\n\n0 stars\n0\nDec 02, 2026\nleilao-Pokemon\nPLpgSQL\n\nDescription available in the repository.\n\n0 stars\n0\nOct 07, 2026\nNoMeuBairro\nTypeScript\n\nDescription available in the repository.\n\n4 stars\n3\nSep 30, 2026\nascendara\nFork\nJavaScript\n\nSkip extracting files, navigating setup processes, or any unnecessary hassles.\n\n0 stars\n0\nSep 29, 2026\nOrganizaEstudo\nPython\n\nDescription available in the repository.\n\n0 stars\n0\n\nForks are identified and excluded from the original project curation.\n\n07\nTWITCH & YOUTUBE\n\nContent & streaming\n\nTwo platforms, one place to follow the channels and the chat-driven projects built around them.\n\nTwitch\n@felipinhobxd\nThe Twitch channel and its live chat community.\nOPEN TWITCH CHANNEL\nYouTube\n@felipinhobxd\nThe YouTube channel and its video community.\nOPEN YOUTUBE CHANNEL\nTWITCH + YOUTUBE CHAT · WINDOWS INPUT\nChat-driven experiments\n\nChatPlays connects Twitch and YouTube chat to keyboard and mouse controls in the game window you choose. It is the clearest example of how both platforms meet in my projects.\n\nExplore ChatPlays\n\n08\nPLAYGROUND\n\nTerminal\n\nReal commands to navigate the content. Use your keyboard or tap a quick command.\n\nfelipe@portfolio: ~/explore\nONLINE\nFV Terminal · interactive portfolio. Explore with your keyboard or the shortcuts.\nAvailable commands:\n  help       list commands\n  about      introduce Felipe and open the section\n  projects   list clickable projects\n  skills     show verified technologies\n  github     open GitHub profile\n  contact    show contact channel\n  clear      clear the terminal\nfelipe@fv ~ $\nQuick commands\nhelp\nprojects\nskills\ncontact\n\n08\nCONTACT\n\nLet’s build something together?\n\nWant to talk about a project, swap ideas or invite me to collaborate? Find me on GitHub or send an email.\n\nfelipinhovecoski@gmail.com\nCopy email\nGITHUB\n@felipinhobxd\n{ }\nPORTFOLIO SOURCE CODE\nportfolio-felipinhobxd\n© 2026 Felipe Veçoski\nBuilt with React, TypeScript and Vite\nPortfolio source code\nBack to top",
+  "labels": [
+    {
+      "tag": "BUTTON",
+      "aria": "Back to top",
+      "title": "Back to top",
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Felipe Veçoski @felipinhobxd · Back to top",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "IMG",
+      "aria": null,
+      "title": null,
+      "alt": "",
+      "placeholder": null
+    },
+    {
+      "tag": "NAV",
+      "aria": "Main navigation",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Open command center — Ctrl K",
+      "title": "Open command center (Ctrl K)",
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Toggle theme",
+      "title": "Toggle theme",
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "GitHub",
+      "title": "GitHub",
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Open menu",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "IMG",
+      "aria": null,
+      "title": null,
+      "alt": "Felipe Veçoski’s GitHub avatar",
+      "placeholder": null
+    },
+    {
+      "tag": "DIV",
+      "aria": "Technologies used across projects",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "DIV",
+      "aria": "Filter projects by category",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "INPUT",
+      "aria": null,
+      "title": null,
+      "alt": null,
+      "placeholder": "Find a project"
+    },
+    {
+      "tag": "IMG",
+      "aria": null,
+      "title": null,
+      "alt": "ORIGAMI code editor and execution visualization",
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: ORIGAMI",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open demo: ORIGAMI",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "IMG",
+      "aria": null,
+      "title": null,
+      "alt": "Board and review results for a sample game in Move by Move",
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: Move by Move",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open demo: Move by Move",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "IMG",
+      "aria": null,
+      "title": null,
+      "alt": "Community map of Curitiba with filters for reports, events and jobs",
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: NoMeuBairro",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open demo: NoMeuBairro",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: Síndrome Chat Overlay",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: ChatPlays",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: Pokémon Auction",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open demo: Pokémon Auction",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "UL",
+      "aria": "Technologies used",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "View details: ChatDeusApp",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Explore study: Síndrome Site",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Explore study: Python Course",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Explore study: Logic with VisuALG",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "IMG",
+      "aria": null,
+      "title": null,
+      "alt": "",
+      "placeholder": null
+    },
+    {
+      "tag": "DIV",
+      "aria": "Process steps",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "DIV",
+      "aria": "Technology groups",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": null,
+      "title": "Refresh data",
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "DIV",
+      "aria": "TypeScript: 28.9%, JavaScript: 23.6%, PLpgSQL: 19.9%, Python: 19.2%, Java: 6.2%, CSS: 1.7%",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open repository: Sindrome-Chat-Overlay",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open repository: FreeChessAnalysis",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open repository: leilao-Pokemon",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open repository: NoMeuBairro",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open repository: ascendara",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "A",
+      "aria": "Open repository: OrganizaEstudo",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Clear terminal",
+      "title": "Clear terminal",
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "DIV",
+      "aria": "Terminal history",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "INPUT",
+      "aria": "Type a command in the terminal",
+      "title": null,
+      "alt": null,
+      "placeholder": "Type a command…"
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Run command",
+      "title": null,
+      "alt": null,
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "aria": "Copy email",
+      "title": "Copy email",
+      "alt": null,
+      "placeholder": null
+    }
+  ]
+}

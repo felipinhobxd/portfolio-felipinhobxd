@@ -2,119 +2,110 @@ import { expect, test } from '@playwright/test';
 import { CONTACT_EMAIL } from '../src/lib/contact';
 import { openPortfolio } from './helpers';
 
-test('home shows the name and profile photo, with projects in the navigation', async ({ page }) => {
+test('home shows Felipe Veçoski and the profile photo, with projects in the navigation', async ({ page }) => {
   await openPortfolio(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Felipe Veçoski');
-  const avatar = page.locator('.site-header .brand img');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Felipe Veçoski');
+  const avatar = page.locator('.hero-photo img');
   await expect(avatar).toBeVisible();
   expect(await avatar.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(0);
-  await expect(page.getByRole('img', { name: 'Avatar de Felipe Veçoski no GitHub' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Ver no GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
-  await page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Projetos', exact: true }).click();
+  await expect(page.getByRole('img', { name: /GitHub avatar/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/felipinhobxd');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/#projects$/);
 });
 
 test('project search, categories and empty state are functional', async ({ page }) => {
   await openPortfolio(page);
-  const search = page.getByRole('searchbox', { name: 'Pesquisar projetos' });
+  const search = page.getByRole('searchbox', { name: 'Search projects' });
   await search.fill('stockfish');
   await expect(page.locator('.projects-grid .project-card')).toHaveCount(1);
   await expect(page.locator('.projects-grid')).toContainText('Move by Move');
   await search.fill('no-result-at-all');
-  await expect(page.getByText('Nenhum projeto corresponde a essa busca.')).toBeVisible();
-  await page.locator('.empty-projects').getByRole('button', { name: 'Limpar busca e filtros' }).click();
-  await expect(page.locator('.projects-grid .project-card')).toHaveCount(6);
+  await expect(page.getByText('No projects match this search.')).toBeVisible();
+  await page.locator('.empty-projects').getByRole('button', { name: 'Clear search and filters' }).click();
+  await expect(page.locator('.projects-grid .project-card')).toHaveCount(7);
   await page.getByRole('button', { name: 'Android', exact: true }).click();
   await expect(page.locator('.projects-grid .project-card')).toHaveCount(1);
   await expect(page.locator('.projects-grid')).toContainText('Síndrome Chat Overlay');
-  await page.getByRole('button', { name: 'Estudos', exact: true }).click();
+  await page.getByRole('button', { name: 'Studies', exact: true }).click();
   await expect(page.locator('.projects-grid .project-card')).toHaveCount(3);
+});
+
+test('ORIGAMI card uses the real cover and project dialog has working links', async ({ page }) => {
+  await openPortfolio(page);
+  const origami = page.locator('.projects-grid .project-card').filter({ hasText: 'ORIGAMI' });
+  await expect(origami).toHaveCount(1);
+  const cover = origami.locator('img');
+  await expect(cover).toBeVisible();
+  expect(await cover.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(1000);
+
+  await origami.getByRole('button', { name: 'View details: ORIGAMI' }).click();
+  const dialog = page.getByRole('dialog', { name: 'ORIGAMI' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', 'https://github.com/felipinhobxd/ORIGAMI');
+  await expect(dialog.getByRole('link', { name: 'Open live demo' })).toHaveAttribute('href', 'https://origami-sand-eight.vercel.app/');
+  await expect(dialog).toContainText('Pyodide');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
 });
 
 test('project dialog has working links and keyboard dismissal', async ({ page }) => {
   await openPortfolio(page);
-  const trigger = page.getByRole('button', { name: 'Ver detalhes: Move by Move' });
+  const trigger = page.getByRole('button', { name: 'View details: Move by Move' });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Move by Move' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('link', { name: 'Abrir demonstração' })).toHaveAttribute('href', 'https://freechessanalysis.vercel.app/');
-  await expect(dialog.getByText('Stockfish 19 executado localmente no navegador')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Open live demo' })).toHaveAttribute('href', 'https://freechessanalysis.vercel.app/');
+  await expect(dialog.getByText('Stockfish 19 running locally in the browser')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
 
-test('dark/light theme and Portuguese/English persist across reloads', async ({ page }) => {
+test('dark/light theme persists and the document stays in English', async ({ page }) => {
   await openPortfolio(page);
-  await page.getByRole('button', { name: 'Alternar tema' }).click();
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: /Mudar para English/ }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('link', { name: 'Projects', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Tech Stack', exact: true })).toBeVisible();
+  const bodyText = await page.locator('body').innerText();
+  expect(bodyText).not.toMatch(/Português|Projetos|Sobre|Processo|Contato|Tecnologias|Currículo|Desenvolvido|Todos os direitos|Configurações/i);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('button', { name: /Mudar para Português/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Toggle theme' })).toBeVisible();
 });
 
 test('command palette supports search, arrows, projects and actions', async ({ page }) => {
   await openPortfolio(page);
   await page.keyboard.press('Control+k');
-  const search = page.getByRole('combobox', { name: 'Pesquisar comandos' });
+  const search = page.getByRole('combobox', { name: 'Search commands' });
   await expect(search).toBeFocused();
   await search.fill('Move by Move');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog', { name: 'Move by Move' })).toBeVisible();
   await page.keyboard.press('Escape');
   await page.keyboard.press('Control+k');
-  await search.fill('tema claro');
+  await search.fill('light theme');
   await page.keyboard.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.keyboard.press('Control+k');
-  await search.fill('English');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('Enter');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-});
-
-test('terminal executes commands, history, project details and clear', async ({ page }) => {
-  await openPortfolio(page);
-  const input = page.getByRole('textbox', { name: 'Digite um comando no terminal' });
-  await input.fill('help');
-  await input.press('Enter');
-  await expect(page.getByRole('log')).toContainText('Comandos disponíveis');
-  await input.fill('projects');
-  await input.press('Enter');
-  await page.getByRole('log').getByRole('button', { name: /ChatPlays/ }).click();
-  await expect(page.getByRole('dialog', { name: 'ChatPlays' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await input.fill('projects');
-  await input.press('ArrowUp');
-  await expect(input).toHaveValue('projects');
-  await input.press('Enter');
-  await page.getByRole('button', { name: 'Limpar terminal' }).click();
-  await expect(page.getByRole('log')).toBeEmpty();
-  await input.fill('invalid');
-  await input.press('Enter');
-  await expect(page.getByRole('log')).toContainText('Comando não encontrado');
 });
 
 test('public contact can be opened and copied', async ({ page }) => {
   await openPortfolio(page);
   await expect(page.locator('.footer-email a')).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
-  await page.locator('.footer-email').getByRole('button', { name: 'Copiar e-mail' }).click();
-  await expect(page.locator('.footer-email').getByRole('button', { name: 'E-mail copiado' })).toBeVisible();
+  await page.locator('.footer-email').getByRole('button', { name: 'Copy email' }).click();
+  await expect(page.locator('.footer-email').getByRole('button', { name: 'Email copied' })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(CONTACT_EMAIL);
 });
 
 test('mobile navigation opens, navigates and closes', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openPortfolio(page);
-  await page.getByRole('button', { name: 'Abrir menu' }).click();
-  const nav = page.getByRole('navigation', { name: 'Navegação móvel' });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(nav).toBeVisible();
-  await nav.getByRole('link', { name: /Projetos/ }).click();
+  await nav.getByRole('link', { name: /Projects/ }).click();
   await expect(nav).toHaveCount(0);
   await expect(page).toHaveURL(/#projects$/);
 });

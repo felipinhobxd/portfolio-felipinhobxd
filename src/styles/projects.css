@@ -62,7 +62,7 @@
 .project-card__highlights li { display: flex; align-items: flex-start; gap: 8px; color: var(--text-2); font-size: .83rem; line-height: 1.45; }
 .project-card__highlights svg { flex: none; margin-top: 3px; color: var(--accent-2); }
 .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 20px; }
-.project-tech li { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-3); font: .66rem var(--mono); }
+.project-tech li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-3); font: .66rem var(--mono); }
 .project-card__footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; width: 100%; margin-top: auto; padding-top: 6px; }
 .project-details-button { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0; background: none; color: var(--text); font-size: .86rem; font-weight: 600; }
 .project-details-button__icon { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 50%; color: var(--accent); transition: transform .25s var(--ease), background .25s ease, color .25s ease; }
@@ -136,7 +136,7 @@
 .dialog-technical li > span { flex: none; color: var(--accent); font: .66rem var(--mono); }
 .dialog-technologies { grid-column: 1 / -1; }
 .dialog-technologies ul { display: flex; flex-wrap: wrap; gap: 7px; }
-.dialog-technologies li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-2); font: .7rem var(--mono); }
+.dialog-technologies li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-2); font: .7rem var(--mono); }
 .dialog-credit { grid-column: 1 / -1; padding: 20px 24px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 0 14px 14px 0; background: var(--bg-soft); }
 .dialog-credit strong { color: var(--accent); font: .64rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .dialog-credit p { margin-top: 8px; color: var(--text-2); font-size: .86rem; line-height: 1.65; }

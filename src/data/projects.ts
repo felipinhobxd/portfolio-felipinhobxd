@@ -4,6 +4,40 @@ const github = (repo: string) => `https://github.com/felipinhobxd/${repo}`;
 
 export const projects: Project[] = [
   {
+    id: 'origami',
+    repoName: 'ORIGAMI',
+    name: 'ORIGAMI',
+    screenshot: {
+      file: 'origami.webp',
+      alt: { 'pt-BR': 'Editor de código e visualização de execução do ORIGAMI', en: 'ORIGAMI code editor and execution visualization' },
+    },
+    categories: ['web'],
+    description: {
+      'pt-BR': 'Um laboratório visual de Python: execute o código, pause a reprodução e veja o que mudou em cada passo.',
+      en: 'A visual Python lab. Run your code, pause the replay, and see what changed at each step.',
+    },
+    overview: {
+      'pt-BR': 'ORIGAMI combina um editor CodeMirror com um runtime Python no navegador e um painel visual para acompanhar estruturas de dados durante a execução.',
+      en: 'ORIGAMI combines a CodeMirror editor with an in-browser Python runtime and a visual panel that follows data structures while the program runs.',
+    },
+    problem: {
+      'pt-BR': 'Tornar visível o que acontece dentro de um algoritmo, em vez de depender apenas da saída final do terminal.',
+      en: 'Make what happens inside an algorithm visible, instead of relying only on the final terminal output.',
+    },
+    features: {
+      'pt-BR': ['Reprodução passo a passo com pausa e avanço', 'Visualizações de array, pilha, fila, lista ligada e pilha de chamadas', 'Exemplos como Bubble Sort, Quicksort, factorial e BFS', 'Arquivos salvos localmente no navegador'],
+      en: ['Step-by-step replay with pause and scrub controls', 'Array, stack, queue, linked list and call stack visualizations', 'Examples including Bubble Sort, Quicksort, factorial and BFS', 'Files saved locally in the browser'],
+    },
+    technical: {
+      'pt-BR': ['React e TypeScript com Vite', 'Editor CodeMirror e Pyodide em Web Worker', 'Persistência local com IndexedDB', 'Testes com Vitest e Playwright'],
+      en: ['React and TypeScript with Vite', 'CodeMirror editor and Pyodide in a Web Worker', 'Local persistence with IndexedDB', 'Vitest and Playwright tests'],
+    },
+    technologies: ['React', 'TypeScript', 'Vite', 'CodeMirror', 'Pyodide'],
+    repo: github('ORIGAMI'),
+    demo: 'https://origami-sand-eight.vercel.app/',
+    status: { 'pt-BR': 'Demo pública · código aberto', en: 'Live demo · open source' },
+  },
+  {
     id: 'move-by-move',
     repoName: 'FreeChessAnalysis',
     name: 'Move by Move',
@@ -144,7 +178,7 @@ export const projects: Project[] = [
   {
     id: 'leilao-pokemon',
     repoName: 'leilao-Pokemon',
-    name: 'Leilão Pokémon',
+    name: 'Pokémon Auction',
     categories: ['web', 'automation'],
     description: {
       'pt-BR': 'Gestão administrativa de leilões de cartas com automação de eventos e WhatsApp.',
@@ -241,7 +275,7 @@ export const projects: Project[] = [
   {
     id: 'visualg-course',
     repoName: 'VisuALG-logic-course',
-    name: 'Lógica com VisuALG',
+    name: 'Logic with VisuALG',
     categories: ['studies'],
     description: { 'pt-BR': 'Exercícios e desafios de lógica de programação em Portugol.', en: 'Programming logic exercises and challenges in Portugol.' },
     overview: { 'pt-BR': 'Coleção de exercícios desenvolvidos durante o curso de Algoritmos de Nelio Alves, com foco em fundamentos.', en: 'A collection of exercises developed during Nelio Alves’ Algorithms course, focused on fundamentals.' },

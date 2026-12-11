@@ -4,11 +4,8 @@ import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
 import { Projects } from './components/Projects';
 import { About } from './components/About';
-import { Process } from './components/Process';
 import { Technologies } from './components/Technologies';
 import { GitHubLive } from './components/GitHubLive';
-import { Activity } from './components/Activity';
-import { Terminal } from './components/Terminal';
 import { ProjectDialog } from './components/ProjectDialog';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
@@ -49,15 +46,12 @@ export default function App() {
       <ScrollUI />
       <Header theme={theme} onToggleTheme={toggleTheme} onOpenPalette={() => { setSelectedProject(null); setPaletteOpen(true); }} />
       <main id="main-content" tabIndex={-1}>
-        <Hero repos={github.repos.length} />
+        <Hero />
+        <About />
         <TechMarquee />
         <Projects onOpenProject={openProject} />
-        <About />
-        <Process />
         <Technologies />
         <GitHubLive data={github} />
-        <Activity repos={github.repos} />
-        <Terminal onOpenProject={openProject} />
       </main>
       <Footer />
       {selectedProject && (

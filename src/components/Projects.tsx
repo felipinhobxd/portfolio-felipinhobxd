@@ -10,6 +10,7 @@ import { useReveal } from '../hooks/useReveal';
 import { Github } from './GithubIcon';
 import { ProjectScreenshot } from './ProjectScreenshot';
 import { SectionHeading } from './SectionHeading';
+import { TechnologyLogo } from './BrandIcon';
 
 const categories: (ProjectCategory | 'all')[] = ['all', 'web', 'desktop', 'android', 'automation', 'studies'];
 
@@ -72,7 +73,7 @@ function ProjectCard({ project, index, featured, onOpen }: { project: Project; i
           </ul>
         )}
         <ul className="project-tech" aria-label={t.dialog.technologies}>
-          {project.technologies.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
+          {project.technologies.slice(0, 5).map((technology) => <li key={technology}><TechnologyLogo name={technology} size={14} />{technology}</li>)}
         </ul>
         <div className="project-card__footer">
           <button className="project-details-button" type="button" onClick={onOpen} aria-label={`${t.actions.details}: ${project.name}`}>
@@ -139,7 +140,7 @@ export function Projects({ onOpenProject }: { onOpenProject: (project: Project) 
         <SectionHeading
           id="projects-title"
           eyebrow={t.projects.eyebrow}
-          index="01"
+          index="02"
           title={t.projects.title}
           intro={t.projects.intro}
           aside={<span className="section-counter">{String(results.length).padStart(2, '0')} {results.length === 1 ? t.projects.showingSingle : t.projects.showing}</span>}

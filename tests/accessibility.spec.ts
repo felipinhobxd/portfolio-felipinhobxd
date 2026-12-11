@@ -12,23 +12,23 @@ test('home page passes automated WCAG A/AA checks in both themes', async ({ page
   await openPortfolio(page);
   await expect(page.locator('.palette-trigger')).toHaveAccessibleName(/Ctrl K|⌘K/);
   await expectNoViolations(page, testInfo, 'home-dark');
-  await page.getByRole('button', { name: 'Alternar tema' }).click();
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
   await expectNoViolations(page, testInfo, 'home-light');
 });
 
 test('project drawer passes automated accessibility checks', async ({ page }, testInfo) => {
   await openPortfolio(page);
-  await page.getByRole('button', { name: 'Ver detalhes: NoMeuBairro' }).click();
+  await page.getByRole('button', { name: 'View details: NoMeuBairro' }).click();
   await expectNoViolations(page, testInfo, 'project-dialog');
 });
 
 test('command palette and mobile navigation pass automated accessibility checks', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openPortfolio(page);
-  await expect(page.locator('.header-inner > .brand')).toHaveAccessibleName(/Felipe Veçoski/);
-  await page.getByRole('button', { name: 'Abrir central de comandos' }).click();
+  await expect(page.locator('.hero-photo img')).toBeVisible();
+  await page.getByRole('button', { name: /Open command center/ }).click();
   await expectNoViolations(page, testInfo, 'command-palette');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  await page.getByRole('button', { name: 'Open menu' }).click();
   await expectNoViolations(page, testInfo, 'mobile-navigation');
 });

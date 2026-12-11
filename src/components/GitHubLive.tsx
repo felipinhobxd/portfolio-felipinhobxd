@@ -48,7 +48,7 @@ export function GitHubLive({ data }: { data: GithubData }) {
         <SectionHeading
           id="github-title"
           eyebrow={t.github.eyebrow}
-          index="05"
+          index="04"
           title={t.github.title}
           intro={t.github.intro}
           aside={(

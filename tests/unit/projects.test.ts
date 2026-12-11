@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { filterProjects, getProjectByRepo, projects } from '../../src/data/projects';
 
  describe('project curation and filters', () => {
-  it('keeps the six curated projects and excludes OrganizaEstudo', () => {
-    expect(filterProjects('', 'all', false)).toHaveLength(6);
+  it('keeps the seven curated projects and excludes OrganizaEstudo', () => {
+    expect(filterProjects('', 'all', false)).toHaveLength(7);
     expect(projects.some((project) => project.repoName === 'OrganizaEstudo')).toBe(false);
     expect(projects.some((project) => project.repoName === 'ascendara')).toBe(false);
   });
@@ -17,13 +17,13 @@ import { filterProjects, getProjectByRepo, projects } from '../../src/data/proje
   it('searches names, descriptions and technologies case-insensitively', () => {
     expect(filterProjects('STOCKFISH', 'all').map((project) => project.id)).toEqual(['move-by-move']);
     expect(filterProjects('typescript', 'all').map((project) => project.id)).toContain('no-meu-bairro');
-    expect(filterProjects('xadrez', 'all').map((project) => project.id)).toEqual(['move-by-move']);
+    expect(filterProjects('chess', 'all').map((project) => project.id)).toEqual(['move-by-move']);
     expect(filterProjects('not-a-project', 'all')).toEqual([]);
   });
 
   it('combines search and category', () => {
     expect(filterProjects('python', 'desktop').map((project) => project.id)).toEqual(['sindrome-overlay', 'chat-plays', 'chat-deus']);
-    expect(filterProjects('python', 'web')).toEqual([]);
+    expect(filterProjects('python', 'web').map((project) => project.id)).toEqual(['origami']);
   });
 
   it('finds curated projects by repository name', () => {

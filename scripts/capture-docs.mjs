@@ -1,4 +1,4 @@
-// Gera as capturas usadas no README. Uso: node scripts/capture-docs.mjs [port]
+// Generates the screenshots used in the README. Usage: node scripts/capture-docs.mjs [port]
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
@@ -14,7 +14,6 @@ async function openPage(theme, viewport) {
   const page = await context.newPage();
   await page.addInitScript((value) => {
     localStorage.setItem('fv-theme', value);
-    localStorage.setItem('fv-language', 'pt-BR');
   }, theme);
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
@@ -23,14 +22,14 @@ async function openPage(theme, viewport) {
   return { context, page };
 }
 
-// Home (tema escuro)
+// Home (dark theme)
 {
   const { context, page } = await openPage('dark', { width: 1440, height: 860 });
   await page.screenshot({ path: `${out}/home.png` });
   await context.close();
 }
 
-// Projetos e detalhes (tema claro)
+// Projects and details (light theme)
 {
   const { context, page } = await openPage('light', { width: 1440, height: 1080 });
   await page.evaluate(() => {
@@ -40,13 +39,13 @@ async function openPage(theme, viewport) {
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${out}/projects.png` });
 
-  await page.getByRole('button', { name: 'Ver detalhes: NoMeuBairro' }).click();
+  await page.getByRole('button', { name: 'View details: NoMeuBairro' }).click();
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${out}/details.png` });
   await context.close();
 }
 
-// Mobile (tema escuro)
+// Mobile (dark theme)
 {
   const { context, page } = await openPage('dark', { width: 390, height: 844 });
   await page.screenshot({ path: `${out}/mobile.png` });
@@ -54,4 +53,4 @@ async function openPage(theme, viewport) {
 }
 
 await browser.close();
-console.log(`Capturas de documentação em ${out}`);
+console.log(`Documentation screenshots saved to ${out}`);

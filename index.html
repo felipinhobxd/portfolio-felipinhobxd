@@ -1,26 +1,25 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#05070e" />
     <meta name="color-scheme" content="dark light" />
-    <title>Felipe Veçoski — Desenvolvimento de Sistemas</title>
-    <meta name="description" content="Portfólio de Felipe Veçoski, estudante de Desenvolvimento de Sistemas. Aplicações web, ferramentas desktop, automação e projetos reais." />
+    <title>Felipe Veçoski — Systems Development</title>
+    <meta name="description" content="Felipe Veçoski’s portfolio. Web applications, desktop tools, automation and real software projects." />
     <meta name="author" content="Felipe Veçoski" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Felipe Veçoski" />
-    <meta property="og:title" content="Felipe Veçoski — Portfólio" />
-    <meta property="og:description" content="Portfólio de Felipe Veçoski. Projetos web, ferramentas de desktop e automação." />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Felipe Veçoski — Systems Development" />
+    <meta property="og:description" content="Web applications, desktop tools, automation and real software projects." />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Felipe Veçoski — Portfólio" />
+    <meta property="og:image:alt" content="Felipe Veçoski — Systems Development" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Felipe Veçoski — Portfólio" />
-    <meta name="twitter:description" content="Projetos web, ferramentas de desktop e automação." />
+    <meta name="twitter:title" content="Felipe Veçoski — Systems Development" />
+    <meta name="twitter:description" content="Web applications, desktop tools, automation and real software projects." />
     <meta name="twitter:image" content="/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,11 +28,9 @@
       (() => {
         try {
           const theme = localStorage.getItem('fv-theme');
-          const language = new URLSearchParams(location.search).get('lang') || localStorage.getItem('fv-language');
           document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
           if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f7fc';
-          document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR';
-        } catch { /* Preferências do sistema continuam funcionando sem storage. */ }
+        } catch { /* System preferences still work without storage. */ }
       })();
     </script>
   </head>

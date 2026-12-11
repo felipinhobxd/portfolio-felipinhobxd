@@ -1,71 +1,70 @@
-# Felipe Veçoski — Portfólio
+# Felipe Veçoski — Portfolio
 
-Sou estudante de Desenvolvimento de Sistemas e uso este site para reunir o que venho criando, de análise de xadrez a ferramentas para lives. O portfólio é uma SPA em React com versões em português e inglês, temas claro e escuro e uma camada de interação pensada para explorar o conteúdo sem perder o foco no que importa: os projetos.
+I am a Systems Development student, and I use this site to bring together what I have been building, from chess analysis to livestream tools. The portfolio is a React SPA with an English interface, light and dark themes, and an interaction layer designed to explore the content without losing focus on what matters: the projects.
 
-![Página inicial escura com o nome Felipe Veçoski em gradiente, texto digitado, retrato ilustrado e estatísticas dos projetos](docs/screenshots/home.webp)
+![Dark home page with Felipe Veçoski's large name, circular portrait and smooth animated ring](docs/screenshots/home.webp)
 
-## O que tem no site
+## What the site includes
 
-- Abertura com rede de partículas em canvas, título em gradiente, texto digitado, retrato em cartão e um cartão de código com a stack.
-- Busca de projetos por nome, descrição ou tecnologia, filtros por categoria e um card de destaque com funcionalidades principais.
-- Gaveta de detalhes com visão geral, problema, funcionalidades, decisões técnicas, tecnologias e links, navegável pelos projetos anteriores e seguintes.
-- Processo de trabalho em quatro etapas, com abas acessíveis por teclado.
-- Explorador de stack com abas por área e a lista completa de ferramentas usadas.
-- Painel do GitHub com repositórios, estrelas, forks, distribuição de linguagens e último push. Os dados vêm da API pública, com cache local e uma cópia verificada para quando a API não responde.
-- Linha do tempo de atividade e um terminal funcional com `help`, `about`, `projects`, `skills`, `github`, `contact` e `clear`.
-- Central de comandos em **Ctrl+K** ou **⌘K**, progresso de leitura, botão de voltar ao topo, cópia do e-mail e notificações.
-- Animações de entrada, inclinação e holofote nos cards, contadores animados e marquee de tecnologias, sempre respeitando `prefers-reduced-motion`.
-- Acessibilidade verificada com axe (WCAG A/AA) nos dois temas, na gaveta, na paleta e no menu mobile.
+- A concise resume-style opening with Felipe Veçoski's name, role, short profile and a large circular portrait with nothing overlaid on the photo.
+- Project search by name, description or technology, category filters and a featured card with key features.
+- A details drawer with overview, problem, features, technical decisions, technologies and links, navigable through the previous and next projects.
+- A stack explorer with tabs by area and the full list of tools used.
+- A GitHub dashboard with repositories, stars, forks, language distribution and latest push. Data comes from the public API, with a local cache and a verified fallback for when the API does not respond.
+- A command palette on **Ctrl+K** or **⌘K**, reading progress, back-to-top button, email copying and notifications.
+- Entrance, tilt and spotlight animations on cards, animated counters and a technology marquee, always respecting `prefers-reduced-motion`.
+- Accessibility verified with axe (WCAG A/AA) in both themes, in the drawer, the palette and the mobile menu.
 
-## Projetos
+## Projects
 
-| Projeto | O que faz | Links |
+| Project | What it does | Links |
 | --- | --- | --- |
-| Move by Move | Revisa partidas de xadrez com Stockfish no navegador. | [Demo](https://freechessanalysis.vercel.app/) · [Código](https://github.com/felipinhobxd/FreeChessAnalysis) |
-| NoMeuBairro | Reúne relatos comunitários e um mapa dos bairros de Curitiba. | [Demo](https://nomeubairro.vercel.app/) · [Código](https://github.com/felipinhobxd/NoMeuBairro) |
-| Síndrome Chat Overlay | Mostra o chat de uma live em uma sobreposição para Windows e Android. | [Código](https://github.com/felipinhobxd/Sindrome-Chat-Overlay) |
-| ChatPlays | Converte mensagens do chat em comandos para jogos. | [Código](https://github.com/felipinhobxd/ChatPlays) |
-| Leilão Pokémon | Organiza leilões de cartas e automatiza avisos pelo WhatsApp. | [Painel](https://leilaopokemon.vercel.app/) · [Código](https://github.com/felipinhobxd/leilao-Pokemon) |
-| ChatDeusApp | Usa mensagens e voz do chat para animar personagens em lives. | [Código](https://github.com/felipinhobxd/ChatDeusApp) |
+| ORIGAMI | A visual Python lab with step-by-step execution and data structure visualization. | [Demo](https://origami-sand-eight.vercel.app/) · [Code](https://github.com/felipinhobxd/ORIGAMI) |
+| Move by Move | Reviews chess games with Stockfish in the browser. | [Demo](https://freechessanalysis.vercel.app/) · [Code](https://github.com/felipinhobxd/FreeChessAnalysis) |
+| NoMeuBairro | Brings together community reports and a map of Curitiba's neighborhoods. | [Demo](https://nomeubairro.vercel.app/) · [Code](https://github.com/felipinhobxd/NoMeuBairro) |
+| Síndrome Chat Overlay | Shows livestream chat in an overlay for Windows and Android. | [Code](https://github.com/felipinhobxd/Sindrome-Chat-Overlay) |
+| ChatPlays | Turns chat messages into game commands. | [Code](https://github.com/felipinhobxd/ChatPlays) |
+| Pokémon Auction | Organizes card auctions and automates WhatsApp notifications. | [Dashboard](https://leilaopokemon.vercel.app/) · [Code](https://github.com/felipinhobxd/leilao-Pokemon) |
+| ChatDeusApp | Uses chat messages and voice to animate characters during livestreams. | [Code](https://github.com/felipinhobxd/ChatDeusApp) |
 
-As imagens de Move by Move e NoMeuBairro foram capturadas nas demos públicas. Os demais projetos usam um visual abstrato com a cor e o ícone da categoria. O portfólio reúne seis projetos autorais em destaque, além de estudos e experimentos listados na página.
+The ORIGAMI, Move by Move and NoMeuBairro images were captured from the public demos. The other projects use an abstract visual with the category color and icon. The portfolio features seven original projects, plus studies and experiments listed on the page.
 
-## Capturas do portfólio
+## Portfolio screenshots
 
-![Seção de projetos no tema claro, com filtros, busca e o card em destaque do Move by Move](docs/screenshots/projects.webp)
+![Projects section in the light theme, with filters, search and the featured ORIGAMI card](docs/screenshots/projects.webp)
 
-| Página inicial no celular | Detalhes do NoMeuBairro |
+| Mobile home page | NoMeuBairro details |
 | --- | --- |
-| <img src="docs/screenshots/mobile.webp" width="270" alt="Página inicial no celular com o nome, o texto digitado, os botões e as estatísticas"> | <img src="docs/screenshots/details.webp" width="600" alt="Gaveta de detalhes do NoMeuBairro aberta, com links, captura do mapa e informações técnicas"> |
+| <img src="docs/screenshots/mobile.webp" width="270" alt="Mobile home page with the circular portrait, typed text, buttons and statistics"> | <img src="docs/screenshots/details.webp" width="600" alt="Open NoMeuBairro details drawer with links, a map screenshot and technical information"> |
 
-## Rodar localmente
+## Run locally
 
-Use Node.js 24 e npm. O site é feito com React, TypeScript, Vite e CSS.
+Use Node.js 24 and npm. The site is built with React, TypeScript, Vite and CSS.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abra [localhost:5173](http://localhost:5173/). Rode `npm run check` para validar tipos, lint, testes unitários e build. Para os testes de navegador e acessibilidade, instale o Chromium na primeira vez.
+Open [localhost:5173](http://localhost:5173/). Run `npm run check` to validate types, lint, unit tests and the build. For browser and accessibility tests, install Chromium the first time.
 
 ```sh
 npx playwright install chromium
 npm run test:e2e
 ```
 
-O build estático fica em `dist/`. Para publicação, configure `VITE_SITE_URL` com a origem HTTPS do site. Use `VITE_BASE_PATH` se ele ficar em um subdiretório, como `/portfolio-felipinhobxd/` no GitHub Pages. O arquivo [`.env.example`](.env.example) mostra as duas opções. Os dados públicos do GitHub são consultados sem token e têm uma cópia local para quando a API estiver indisponível.
+The static build is written to `dist/`. For deployment, set `VITE_SITE_URL` to the site's HTTPS origin. Use `VITE_BASE_PATH` if it lives in a subdirectory, such as `/portfolio-felipinhobxd/` on GitHub Pages. The [`.env.example`](.env.example) file shows both options. Public GitHub data is queried without a token and has a local fallback for when the API is unavailable.
 
-As capturas de iteração e as imagens do README podem ser geradas com o servidor de desenvolvimento em execução:
+Iteration captures and README images can be generated with the development server running:
 
 ```sh
 node scripts/capture.mjs 5193 dark
 node scripts/capture-docs.mjs 5193
 ```
 
-## Sobre o repositório
+## About the repository
 
-- [Lista de projetos e capturas](src/data/projects.ts)
-- [Design do portfólio](docs/DESIGN_SYSTEM.md)
-- [Notas sobre os projetos públicos](docs/PROJECT_AUDIT.md)
-- [Perfil do Felipe no GitHub](https://github.com/felipinhobxd) · [E-mail](mailto:felipinhovecoski@gmail.com)
+- [Project list and covers](src/data/projects.ts)
+- [Portfolio design](docs/DESIGN_SYSTEM.md)
+- [Notes on the public projects](docs/PROJECT_AUDIT.md)
+- [Felipe's GitHub profile](https://github.com/felipinhobxd) · [Email](mailto:felipinhovecoski@gmail.com)

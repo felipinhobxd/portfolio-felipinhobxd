@@ -6,10 +6,10 @@ import { useLanguage } from '../i18n';
 import { GITHUB_PROFILE_URL } from '../lib/github';
 import type { Theme } from '../types';
 
-const sectionIds = ['projects', 'about', 'process', 'technologies', 'contact'];
+const sectionIds = ['about', 'projects', 'technologies', 'contact'];
 
 export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; onToggleTheme: () => void; onOpenPalette: () => void }) {
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('');
   const [scrolled, setScrolled] = useState(false);
@@ -58,7 +58,7 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
     const observer = new ResizeObserver(update);
     observer.observe(nav);
     return () => observer.disconnect();
-  }, [active, language]);
+  }, [active]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -68,9 +68,8 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
   }, [menuOpen]);
 
   const links = [
-    { id: 'projects', label: t.nav.projects },
     { id: 'about', label: t.nav.about },
-    { id: 'process', label: t.nav.process },
+    { id: 'projects', label: t.nav.projects },
     { id: 'technologies', label: t.nav.stack },
     { id: 'contact', label: t.nav.contact },
   ];
@@ -78,10 +77,7 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-inner">
-        <a className="brand" href="#top" aria-label={`Felipe Veçoski @felipinhobxd · ${t.actions.top}`} onClick={() => setMenuOpen(false)}>
-          <span className="brand__avatar"><img src={`${import.meta.env.BASE_URL}avatar.png`} width="44" height="44" alt="" /></span>
-          <span className="brand__text"><strong>Felipe Veçoski</strong><small>@felipinhobxd</small></span>
-        </a>
+        <span className="header-spacer" aria-hidden="true" />
 
         <nav className="desktop-nav" aria-label={t.nav.mainLabel} ref={navRef}>
           {links.map((link) => (
@@ -116,14 +112,6 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
           <button className="icon-button" type="button" onClick={onToggleTheme} aria-label={t.actions.theme} title={t.actions.theme}>
             {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
-          <button
-            className="language-button"
-            type="button"
-            onClick={() => setLanguage(language === 'pt-BR' ? 'en' : 'pt-BR')}
-            aria-label={`${language === 'pt-BR' ? 'PT' : 'EN'} — ${t.actions.language}`}
-          >
-            {language === 'pt-BR' ? 'PT' : 'EN'}
-          </button>
           <a className="icon-button header-github" href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer" aria-label={t.actions.github} title={t.actions.github}>
             <Github size={18} aria-hidden="true" />
           </a>
@@ -150,11 +138,6 @@ export function Header({ theme, onToggleTheme, onOpenPalette }: { theme: Theme; 
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             ))}
-            <a href="#terminal" onClick={() => setMenuOpen(false)} style={{ '--i': links.length } as CSSProperties}>
-              <span className="mobile-nav__index">0{links.length + 1}</span>
-              Terminal
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
           </div>
           <a className="mobile-nav__github" href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
             <Github size={18} aria-hidden="true" />{t.actions.github}<ArrowUpRight size={15} aria-hidden="true" />

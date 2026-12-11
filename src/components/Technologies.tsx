@@ -5,14 +5,9 @@ import { useLanguage } from '../i18n';
 import { technologyGroups } from '../data/technologies';
 import { useReveal } from '../hooks/useReveal';
 import { SectionHeading } from './SectionHeading';
+import { TechnologyLogo } from './BrandIcon';
 
 const icons = [Braces, Globe2, Database, Wrench, Workflow];
-
-function monogram(name: string) {
-  const words = name.split(/[^A-Za-z0-9]+/).filter((word) => word && word !== 'e');
-  const letters = words.length > 1 ? words.map((word) => word[0]).join('') : name.replace(/[^A-Za-z0-9]/g, '');
-  return letters.slice(0, 2).toUpperCase();
-}
 
 export function Technologies() {
   const { language, t } = useLanguage();
@@ -48,7 +43,7 @@ export function Technologies() {
   return (
     <section className="section technologies-section" id="technologies" aria-labelledby="technologies-title">
       <div className="container">
-        <SectionHeading id="technologies-title" eyebrow={t.technologies.eyebrow} index="04" title={t.technologies.title} intro={t.technologies.intro} />
+        <SectionHeading id="technologies-title" eyebrow={t.technologies.eyebrow} index="03" title={t.technologies.title} intro={t.technologies.intro} />
 
         <div className="stack-tabs" role="tablist" aria-label={t.technologies.tabsLabel}>
           {technologyGroups.map((item, index) => (
@@ -91,7 +86,7 @@ export function Technologies() {
           <ul className="stack-items">
             {group.items.map((item, index) => (
               <li key={item.name} style={{ '--i': index } as CSSProperties}>
-                <span className="stack-badge" aria-hidden="true">{monogram(item.name)}</span>
+                <span className="stack-logo"><TechnologyLogo name={item.name} size={22} /></span>
                 <div>
                   <strong>{item.name}</strong>
                   <span>{item.note[language]}</span>
@@ -104,7 +99,7 @@ export function Technologies() {
 
         <div className="stack-all" data-reveal ref={allRef}>
           <span className="stack-all__label">{t.technologies.all}</span>
-          <ul>{allTechnologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+          <ul>{allTechnologies.map((tech) => <li key={tech}><TechnologyLogo name={tech} size={17} /><span>{tech}</span></li>)}</ul>
         </div>
       </div>
     </section>

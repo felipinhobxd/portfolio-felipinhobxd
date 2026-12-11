@@ -7,6 +7,8 @@ import './styles/sections.css';
 import './styles/projects.css';
 import './styles/interactive.css';
 import './styles/responsive.css';
+import './styles/resume-overrides.css';
+import './styles/black-hole.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

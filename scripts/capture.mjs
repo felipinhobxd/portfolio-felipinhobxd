@@ -1,4 +1,4 @@
-// Captura visual para iteração de design. Uso: node scripts/capture.mjs [port] [theme]
+// Visual capture for design iteration. Usage: node scripts/capture.mjs [port] [theme]
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
@@ -13,14 +13,13 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 900 
 const page = await context.newPage();
 await page.addInitScript((value) => {
   localStorage.setItem('fv-theme', value);
-  localStorage.setItem('fv-language', 'pt-BR');
 }, theme);
 await page.goto(base, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(1200);
 await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
 
-// Rola a página inteira para disparar todos os reveals antes das capturas.
+// Scrolls the full page to trigger every reveal before capturing.
 async function scrollThrough(target) {
   await target.evaluate(async () => {
     const step = Math.max(320, Math.round(window.innerHeight * 0.7));
@@ -39,7 +38,7 @@ async function scrollThrough(target) {
 await scrollThrough(page);
 await page.screenshot({ path: `${out}/${theme}-full.png`, fullPage: true });
 
-// Esconde elementos fixos (header, skip link, voltar ao topo) para evitar artefatos nas capturas por seção.
+// Hides fixed elements (header, skip link, back to top) to avoid artifacts in section captures.
 await page.addStyleTag({ content: '.site-header, .skip-link, .back-to-top, .toast, .scroll-progress { visibility: hidden !important; } html { scroll-behavior: auto !important; }' });
 
 const sections = [
@@ -50,6 +49,7 @@ const sections = [
   ['technologies', '#technologies'],
   ['github', '#github-data'],
   ['activity', '#activity'],
+  ['content', '#content'],
   ['terminal', '#terminal'],
   ['footer', '#contact'],
 ];
@@ -65,7 +65,7 @@ for (const [name, selector] of sections) {
 
 // Dialog
 await page.locator('#projects').scrollIntoViewIfNeeded();
-await page.getByRole('button', { name: 'Ver detalhes: NoMeuBairro' }).click();
+await page.getByRole('button', { name: 'View details: NoMeuBairro' }).click();
 await page.waitForTimeout(600);
 await page.screenshot({ path: `${out}/${theme}-dialog.png` });
 await page.keyboard.press('Escape');
@@ -93,6 +93,7 @@ const mobileSections = [
   ['about', '#about'],
   ['process', '#process'],
   ['github', '#github-data'],
+  ['content', '#content'],
   ['footer', '#contact'],
 ];
 
@@ -108,12 +109,12 @@ for (const [name, selector] of mobileSections) {
   }
 }
 
-// Menu mobile aberto
+// Open mobile menu
 await mobile.evaluate(() => window.scrollTo(0, 0));
 await mobile.waitForTimeout(300);
-await mobile.getByRole('button', { name: 'Abrir menu' }).click();
+await mobile.getByRole('button', { name: 'Open menu' }).click();
 await mobile.waitForTimeout(450);
 await mobile.screenshot({ path: `${out}/${theme}-mobile-menu.png` });
 
 await browser.close();
-console.log(`Capturas em ${out} (${theme})`);
+console.log(`Screenshots saved to ${out} (${theme})`);
