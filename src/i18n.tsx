@@ -8,7 +8,8 @@ const content = {
   nav: { contact: 'Contact', mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', about: 'About', projects: 'Projects', process: 'Process', stack: 'Tech Stack', activity: 'Activity', github: 'GitHub', streaming: 'Content', menu: 'Open menu', closeMenu: 'Close menu' },
   actions: { clearSearch: 'Clear search', openDemo: 'Open demo', details: 'View details', demo: 'Open live demo', repository: 'Repository', github: 'GitHub', close: 'Close', search: 'Search', theme: 'Toggle theme', top: 'Back to top', refresh: 'Refresh data', openProject: 'Open project', copy: 'Copy', retry: 'Try again', next: 'Next project', previous: 'Previous project' },
   hero: {
-    badge: 'Curious mind · future electrician',
+    badgeLead: 'Curious mind',
+    badgeAccent: 'future electrician',
     headline: 'Curious about',
     headlineAccent: 'how things work.',
     role: 'AI, technology, gaming and hardware enthusiast',
