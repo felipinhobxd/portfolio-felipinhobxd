@@ -1,56 +1,92 @@
-# Felipe Veçoski · Portfolio
+<div align="center">
 
-I'm a high school student from Curitiba, Brazil. I build small software experiments, enjoy figuring out how computer hardware works, and want to become an electrician.
+# Felipe Veçoski
 
-**[Visit the portfolio](https://felipeve.vercel.app/)** · [Browse projects](https://felipeve.vercel.app/#projects) · [Open the ORIGAMI case study](https://felipeve.vercel.app/projects/origami/)
+**Curious about how things work.**
 
-![Portfolio homepage in dark mode, with Felipe's portrait framed by an animated accretion disk](docs/screenshots/home.webp)
+High school student from Curitiba, Brazil · Technology and hardware enthusiast · Future electrician
 
-## Explore the site
+[**Explore the portfolio**](https://felipeve.vercel.app/) &nbsp; · &nbsp; [Projects](https://felipeve.vercel.app/#projects) &nbsp; · &nbsp; [GitHub](https://github.com/felipinhobxd) &nbsp; · &nbsp; [Email](mailto:felipinhovecoski@gmail.com)
 
-- **Projects.** Search by name or technology, filter by category, and open a project to see screenshots, demos and source code. ORIGAMI, Move by Move and NoMeuBairro include short case studies.
-- **Tech stack and GitHub.** Browse tools through examples from my projects. The activity panel labels live, cached and fallback data.
-- **Visuals and accessibility.** The portrait uses a WebGL2 accretion disk with a static fallback. The hero respects reduced motion, and the site works in light and dark themes. Open the command palette with **Ctrl+K** or **⌘K**.
+<br>
 
-## Selected projects
+[![Portfolio homepage with Felipe's portrait inside a glowing accretion disk](docs/screenshots/home.webp)](https://felipeve.vercel.app/)
 
-| Project | What it does | Open |
-| --- | --- | --- |
-| **ORIGAMI** | Run Python and step through changes to data structures. | [Case study](https://felipeve.vercel.app/projects/origami/) · [Code](https://github.com/felipinhobxd/ORIGAMI) |
-| **Move by Move** | Review chess games with Stockfish running in the browser. | [Case study](https://felipeve.vercel.app/projects/move-by-move/) · [Code](https://github.com/felipinhobxd/FreeChessAnalysis) |
-| **NoMeuBairro** | Explore community reports, local events and jobs on a map of Curitiba. | [Case study](https://felipeve.vercel.app/projects/no-meu-bairro/) · [Code](https://github.com/felipinhobxd/NoMeuBairro) |
-| **Síndrome Chat Overlay** | Display Twitch and YouTube chat on Windows and Android. | [Gallery](https://felipeve.vercel.app/projects/sindrome-overlay/) · [Code](https://github.com/felipinhobxd/Sindrome-Chat-Overlay) |
-| **ChatPlays** | Send game commands from live chat to a selected window. | [Gallery](https://felipeve.vercel.app/projects/chat-plays/) · [Code](https://github.com/felipinhobxd/ChatPlays) |
-| **Pokémon Auction** | Manage card auctions and automate WhatsApp notifications. | [Details](https://felipeve.vercel.app/projects/leilao-pokemon/) · [Code](https://github.com/felipinhobxd/leilao-Pokemon) |
-| **ChatDeusApp** | Animate livestream characters from chat and voice. | [Details](https://felipeve.vercel.app/projects/chat-deus/) · [Code](https://github.com/felipinhobxd/ChatDeusApp) |
+<sub>Built with React, TypeScript, Vite and a little curiosity.</sub>
 
-## Screenshots
+</div>
 
-![Project list in light mode showing the filters, search and featured ORIGAMI replay](docs/screenshots/projects.webp)
+---
 
-| Mobile home | ORIGAMI case study |
-| :---: | :---: |
-| <img src="docs/screenshots/mobile.webp" width="260" alt="Mobile home with the project buttons and portrait inside the black hole"> | <img src="docs/screenshots/details.webp" width="640" alt="ORIGAMI case study with a Bubble Sort comparison and links to the demo and source code"> |
+## A closer look
+
+The portfolio brings together my software experiments, interests and the tools I use. Each project has its own page with screenshots, a description and links to its source code.
+
+<table>
+<tr>
+<td align="center" width="31%"><strong>Made for mobile</strong><br><sub>A responsive view of the portfolio</sub><br><br><img src="docs/screenshots/mobile.webp?v=20261212" width="260" alt="Mobile portfolio homepage with Felipe's portrait in a black hole"></td>
+<td align="center" width="69%"><strong>Inside a project</strong><br><sub>ORIGAMI, a visual Python lab</sub><br><br><img src="docs/screenshots/details.webp?v=20261212" width="640" alt="ORIGAMI case study showing a Bubble Sort replay and project links"></td>
+</tr>
+</table>
+
+## Projects
+
+| | Project | Explore |
+| :---: | --- | --- |
+| 🧩 | **ORIGAMI**<br><sub>Watch Python code unfold, one step at a time.</sub> | [Details](https://felipeve.vercel.app/projects/origami/) · [Code](https://github.com/felipinhobxd/ORIGAMI) |
+| ♟️ | **Move by Move**<br><sub>Review chess games with Stockfish in the browser.</sub> | [Details](https://felipeve.vercel.app/projects/move-by-move/) · [Code](https://github.com/felipinhobxd/FreeChessAnalysis) |
+| 📍 | **NoMeuBairro**<br><sub>Find community reports, events and jobs in Curitiba.</sub> | [Details](https://felipeve.vercel.app/projects/no-meu-bairro/) · [Code](https://github.com/felipinhobxd/NoMeuBairro) |
+| 💬 | **Síndrome Chat Overlay**<br><sub>Bring Twitch and YouTube chat into an overlay.</sub> | [Gallery](https://felipeve.vercel.app/projects/sindrome-overlay/) · [Code](https://github.com/felipinhobxd/Sindrome-Chat-Overlay) |
+| 🎮 | **ChatPlays**<br><sub>Turn live chat messages into game controls.</sub> | [Gallery](https://felipeve.vercel.app/projects/chat-plays/) · [Code](https://github.com/felipinhobxd/ChatPlays) |
+| ⚡ | **Pokémon Auction**<br><sub>Manage card auctions and automate notifications.</sub> | [Details](https://felipeve.vercel.app/projects/leilao-pokemon/) · [Code](https://github.com/felipinhobxd/leilao-Pokemon) |
+| 🎙️ | **ChatDeusApp**<br><sub>Animate livestream characters with chat and voice.</sub> | [Details](https://felipeve.vercel.app/projects/chat-deus/) · [Code](https://github.com/felipinhobxd/ChatDeusApp) |
+
+<br>
+
+[![Project section with filters, search and the featured ORIGAMI project](docs/screenshots/projects.webp?v=20261212)](https://felipeve.vercel.app/#projects)
+
+## Behind the portfolio
+
+**Explore.** Search and filter projects, browse tools by category, and open individual project pages. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to open the command center.
+
+**Visual details.** A WebGL2 accretion disk surrounds the portrait, and electric accents highlight my goal of becoming an electrician. The effects respect reduced motion, and the black hole has a static fallback.
+
+**Live data.** The GitHub panel shows recent activity and labels data from the API, cache or saved fallback.
 
 ## Run locally
 
-The portfolio uses **React, TypeScript, Vite and CSS**. Use Node.js 24 and npm.
+You'll need Node.js 24 and npm.
 
-```sh
+```bash
 npm ci
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173/).
+Open [localhost:5173](http://localhost:5173/). The app uses React, TypeScript, Vite and CSS.
+
+<details>
+<summary><strong>Checks, screenshots and deployment</strong></summary>
+
+<br>
 
 | Command | Purpose |
 | --- | --- |
-| `npm run check` | Check types and lint, run unit tests, and build the site. |
-| `npm run test:e2e` | Run browser and accessibility checks in Chromium. |
-| `node scripts/capture-docs.mjs 5173` | Refresh the four README screenshots while the local server is running. |
+| `npm run check` | Type checking, linting, unit tests and production build |
+| `npm run test:e2e` | Browser and accessibility tests |
+| `node scripts/capture-docs.mjs 5173` | Refresh the README screenshots with the local server running |
 
-Install Chromium with `npx playwright install chromium` before running browser tests or refreshing screenshots.
+Install Chromium first with `npx playwright install chromium`.
 
-The build writes the static site to `dist/`, including an HTML entry for every project address. Set `VITE_SITE_URL` to the public HTTPS origin for canonical URLs, social previews and the sitemap. Use `VITE_BASE_PATH` when deploying under a subdirectory. See [the environment example](.env.example).
+The build writes to `dist/` and generates an HTML entry for each project. Set `VITE_SITE_URL` to the public HTTPS origin for canonical URLs, social previews and the sitemap. Set `VITE_BASE_PATH` when deploying under a subdirectory. See [the environment example](.env.example).
 
-[Project catalog](src/data/projects.ts) · [Design notes](docs/DESIGN_SYSTEM.md) · [GitHub profile](https://github.com/felipinhobxd) · [Email](mailto:felipinhovecoski@gmail.com)
+</details>
+
+---
+
+<div align="center">
+
+**Thanks for stopping by.**
+
+[Portfolio](https://felipeve.vercel.app/) · [GitHub](https://github.com/felipinhobxd) · [Email](mailto:felipinhovecoski@gmail.com)
+
+</div>
