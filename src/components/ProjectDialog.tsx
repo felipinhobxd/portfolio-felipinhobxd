@@ -100,6 +100,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: {
           <dl>
             <div><dt>{study.team ? 'What we built' : t.dialog.contribution}</dt><dd>{study.contribution[language]}</dd></div>
             <div><dt>{t.dialog.decision}</dt><dd>{study.decision[language]}</dd></div>
+            {study.impact && <div><dt>{t.dialog.impact}</dt><dd>{study.impact[language]}</dd></div>}
             <div><dt>{t.dialog.tryIt}</dt><dd>{study.tryIt[language]}</dd></div>
           </dl>
         </section>}
