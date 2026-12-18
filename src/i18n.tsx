@@ -116,6 +116,7 @@ const content = {
     contribution: 'What I built',
     decision: 'Design decision',
     tryIt: 'How to try it',
+    impact: 'Impact',
     copyLink: 'Copy project link',
     copiedLink: 'Project link copied',
     copyFailed: 'Could not copy. You can copy the address from your browser.',
