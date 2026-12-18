@@ -3,7 +3,9 @@ import { resolve } from 'node:path';
 import { createServer, loadEnv } from 'vite';
 
 const env = loadEnv('production', process.cwd());
-const origin = env.VITE_SITE_URL ? new URL(env.VITE_SITE_URL) : null;
+// Keep production SEO complete even when the hosting provider does not expose
+// VITE_SITE_URL during a build. The env var still overrides this canonical origin.
+const origin = new URL(env.VITE_SITE_URL || 'https://felipeve.vercel.app/');
 if (origin && (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash)) {
   throw new Error('VITE_SITE_URL must be the HTTPS origin of the site, without a path.');
 }
