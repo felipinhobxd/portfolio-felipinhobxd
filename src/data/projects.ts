@@ -42,6 +42,10 @@ export const projects: Project[] = [
         'pt-BR': 'Usei Pyodide em um Web Worker para o código Python rodar sem travar o editor.',
         en: 'I put the Python runtime in a Web Worker so a running example can leave the editor responsive. The trace records changes for replay at the reader’s pace.',
       },
+      impact: {
+        'pt-BR': 'O resultado transforma uma saída invisível em uma experiência que estudantes podem pausar, inspecionar e entender no próprio ritmo.',
+        en: 'The result turns invisible execution into an experience students can pause, inspect and understand at their own pace.',
+      },
       tryIt: {
         'pt-BR': 'Abra a demo, execute Bubble Sort e avance um passo por vez para ver as comparações e trocas.',
         en: 'Open the demo, run Bubble Sort, then step through the replay to follow a comparison and the resulting swap.',
@@ -89,6 +93,10 @@ export const projects: Project[] = [
       decision: {
         'pt-BR': 'Mantive o Stockfish no navegador para permitir a análise local da partida.',
         en: 'I run Stockfish in the browser so the game can be analyzed locally. The interface translates engine evaluations into a review you can navigate move by move.',
+      },
+      impact: {
+        'pt-BR': 'A análise deixa de ser apenas uma sequência de números e vira um caminho claro para encontrar momentos decisivos e estudar alternativas.',
+        en: 'The analysis becomes more than a stream of numbers: it gives players a clear path to find turning points and study alternatives.',
       },
       tryIt: {
         'pt-BR': 'Abra a demo, analise uma partida e volte ao lance em que a avaliação mais mudou.',
@@ -138,6 +146,10 @@ export const projects: Project[] = [
       decision: {
         'pt-BR': 'Usamos Supabase e PostgreSQL para reunir tipos de publicação e manter regras de acesso no banco.',
         en: 'We used Supabase and PostgreSQL to support several kinds of posts with shared profiles, while keeping access rules in the database.',
+      },
+      impact: {
+        'pt-BR': 'O produto reúne cinco colaboradores e diferentes necessidades locais em uma experiência pública única para Curitiba.',
+        en: 'The product brings five contributors and several local needs together in one public experience for Curitiba.',
       },
       tryIt: {
         'pt-BR': 'Abra a versão pública, vá ao mapa e alterne entre relatos, eventos e vagas.',
