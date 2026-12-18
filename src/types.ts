@@ -21,7 +21,7 @@ export interface Project {
   description: Localized;
   overview: Localized;
   problem: Localized;
-  caseStudy?: { contribution: Localized; decision: Localized; tryIt: Localized; team?: boolean };
+  caseStudy?: { contribution: Localized; decision: Localized; impact?: Localized; tryIt: Localized; team?: boolean };
   features: Record<Language, string[]>;
   technical: Record<Language, string[]>;
   technologies: string[];
