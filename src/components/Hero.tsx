@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowUpRight, Zap } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail, Zap } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { GITHUB_PROFILE_URL } from '../lib/github';
+import { CONTACT_EMAIL } from '../lib/contact';
 import { Constellation } from './Constellation';
 import { Github } from './GithubIcon';
 import { BlackHoleCanvas } from './BlackHoleCanvas';
@@ -35,6 +36,16 @@ export function Hero() {
             <a className="button button-ghost hero-github" href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer">
               <Github size={18} aria-hidden="true" />{t.hero.github}<ArrowUpRight size={15} aria-hidden="true" />
             </a>
+          </div>
+          <a className="hero-contact-link" href={`mailto:${CONTACT_EMAIL}`}>
+            <Mail size={15} aria-hidden="true" />
+            {t.hero.contact}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <div className="hero-proof" aria-label={t.hero.proofLabel}>
+            <span><strong>7</strong>{t.hero.proof.projects}</span>
+            <span><strong>16</strong>{t.hero.proof.repositories}</span>
+            <span><strong>CI + A11y</strong>{t.hero.proof.quality}</span>
           </div>
         </div>
 
